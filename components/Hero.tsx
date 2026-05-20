@@ -56,24 +56,18 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 pb-16 pt-14 sm:px-6 md:flex-row md:items-center md:gap-12 md:pb-24 md:pt-20">
         <div className="min-w-0 flex-1 text-center md:text-left">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#7ED0FF]">
-            Umzugskosten realistisch einordnen
-          </p>
           <h1
-            className="mt-3 font-black uppercase leading-[0.92] tracking-tight text-white"
-            style={{ fontFamily: '"Arial Black", Impact, sans-serif', fontSize: "clamp(2.4rem, 6.5vw, 80px)" }}
+            className="font-black uppercase leading-[0.92] tracking-tight text-white"
+            style={{ fontFamily: '"Arial Black", Impact, sans-serif', fontSize: "clamp(2.2rem, 6vw, 72px)" }}
           >
-            <span className="block">Dein Umzug.</span>
-            <span className="block whitespace-nowrap">Deine Kosten.</span>
-            <span className="block">Deine Daten.</span>
-            <span className="mt-1 block" style={{ color: "#FFCC00" }}>
-              Kostenlos berechnet.
-            </span>
+            <span className="block">Umzugskosten</span>
+            <span className="block">berechnen.</span>
+            <span className="block" style={{ color: "#FFCC00" }}>Kostenlos.</span>
+            <span className="block" style={{ color: "#FFCC00" }}>Ohne Spam.</span>
           </h1>
 
           <p className="mx-auto mt-6 max-w-xl text-base text-white/80 md:mx-0 md:text-lg">
-            Berechnen Sie online einen nachvollziehbaren Preisrahmen für Ihren Umzug in Deutschland
-            — ohne Registrierung und ohne Datenweitergabe an Dritte.
+            Transparenter Preisrahmen für deinen Umzug — deine Daten bleiben bei dir.
           </p>
 
           <div className="mt-8 flex flex-col items-center gap-4 md:flex-row md:items-center">
