@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useState } from "react";
 
 type NavItem = { href: string; label: string };
-type NavEntry = { href: string; label: string; items: NavItem[] };
+type NavGroup = { label: string; items: NavItem[] };
+type NavEntry = { href: string; label: string; items: NavItem[]; groups?: NavGroup[] };
 
 const NAV_STRUCTURE: NavEntry[] = [
   {
@@ -23,60 +24,55 @@ const NAV_STRUCTURE: NavEntry[] = [
   },
   {
     href: "/ratgeber/",
-    label: "Ratgeber",
-    items: [
-      { href: "/ratgeber/entruempelung/", label: "Entrümpelung vor dem Umzug" },
-      { href: "/ratgeber/ergonomie/", label: "Ergonomie & Heben" },
-      { href: "/ratgeber/erste-eigene-wohnung/", label: "Erste eigene Wohnung" },
-      { href: "/ratgeber/firmenumzug/", label: "Firmenumzug" },
-      { href: "/ratgeber/halteverbot/", label: "Halteverbot beantragen" },
-      { href: "/ratgeber/moderne-umzugslogistik/", label: "Moderne Umzugslogistik" },
-      { href: "/ratgeber/nachsendeauftrag/", label: "Nachsendeauftrag" },
-      { href: "/ratgeber/lkw-mieten/", label: "LKW mieten" },
-      { href: "/ratgeber/moebel-einlagern/", label: "Möbel einlagern" },
-      { href: "/ratgeber/profi-guide-verpacken/", label: "Profi-Guide Verpacken" },
-      { href: "/ratgeber/renovierungspflicht/", label: "Renovierungspflicht" },
-      { href: "/ratgeber/selbst-vs-profi/", label: "Selbst oder Profi?" },
-      { href: "/ratgeber/seniorenumzug/", label: "Seniorenumzug" },
-      { href: "/ratgeber/sonderurlaub/", label: "Sonderurlaub" },
-      { href: "/ratgeber/sperrgut/", label: "Sperrgut transportieren" },
-      { href: "/ratgeber/steuerspartipps/", label: "Steuern sparen" },
-      { href: "/ratgeber/studentenumzug/", label: "Studentenumzug" },
-      { href: "/ratgeber/teilumzug/", label: "Teilumzug" },
-      { href: "/ratgeber/ummelden/", label: "Ummelden nach Umzug" },
-      { href: "/ratgeber/haustiere/", label: "Umzug mit Haustieren" },
-      { href: "/ratgeber/umzug-mit-kindern/", label: "Umzug mit Kindern" },
-      { href: "/ratgeber/umzugsfirma-finden/", label: "Umzugsfirma finden" },
-      { href: "/ratgeber/umzugshelfer/", label: "Umzugshelfer organisieren" },
-      { href: "/ratgeber/wohnungsaufloesung/", label: "Wohnungsauflösung" },
-    ],
-  },
-  {
-    href: "/checklisten/",
-    label: "Checklisten",
-    items: [
-      { href: "/checklisten/umzugscheckliste/", label: "Vollständige Checkliste" },
-      { href: "/checklisten/umzugs-countdown/", label: "Umzugs-Countdown" },
-      { href: "/checklisten/essential-kit/", label: "Essential-Kit" },
-      { href: "/checklisten/standort-vorbereitung/", label: "Standort & Catering" },
-      { href: "/checklisten/adressaenderung/", label: "Adressänderung" },
-      { href: "/checklisten/uebergabeprotokoll/", label: "Übergabeprotokoll" },
+    label: "Wissenswertes",
+    items: [],
+    groups: [
+      {
+        label: "Ratgeber",
+        items: [
+          { href: "/ratgeber/entruempelung/", label: "Entrümpelung vor dem Umzug" },
+          { href: "/ratgeber/ergonomie/", label: "Ergonomie & Heben" },
+          { href: "/ratgeber/erste-eigene-wohnung/", label: "Erste eigene Wohnung" },
+          { href: "/ratgeber/firmenumzug/", label: "Firmenumzug" },
+          { href: "/ratgeber/halteverbot/", label: "Halteverbot beantragen" },
+          { href: "/ratgeber/moderne-umzugslogistik/", label: "Moderne Umzugslogistik" },
+          { href: "/ratgeber/nachsendeauftrag/", label: "Nachsendeauftrag" },
+          { href: "/ratgeber/lkw-mieten/", label: "LKW mieten" },
+          { href: "/ratgeber/moebel-einlagern/", label: "Möbel einlagern" },
+          { href: "/ratgeber/profi-guide-verpacken/", label: "Profi-Guide Verpacken" },
+          { href: "/ratgeber/renovierungspflicht/", label: "Renovierungspflicht" },
+          { href: "/ratgeber/selbst-vs-profi/", label: "Selbst oder Profi?" },
+          { href: "/ratgeber/seniorenumzug/", label: "Seniorenumzug" },
+          { href: "/ratgeber/sonderurlaub/", label: "Sonderurlaub" },
+          { href: "/ratgeber/sperrgut/", label: "Sperrgut transportieren" },
+          { href: "/ratgeber/steuerspartipps/", label: "Steuern sparen" },
+          { href: "/ratgeber/studentenumzug/", label: "Studentenumzug" },
+          { href: "/ratgeber/teilumzug/", label: "Teilumzug" },
+          { href: "/ratgeber/ummelden/", label: "Ummelden nach Umzug" },
+          { href: "/ratgeber/haustiere/", label: "Umzug mit Haustieren" },
+          { href: "/ratgeber/umzug-mit-kindern/", label: "Umzug mit Kindern" },
+          { href: "/ratgeber/umzugsfirma-finden/", label: "Umzugsfirma finden" },
+          { href: "/ratgeber/umzugshelfer/", label: "Umzugshelfer organisieren" },
+          { href: "/ratgeber/wohnungsaufloesung/", label: "Wohnungsauflösung" },
+        ],
+      },
+      {
+        label: "Checklisten",
+        items: [
+          { href: "/checklisten/umzugscheckliste/", label: "Vollständige Checkliste" },
+          { href: "/checklisten/umzugs-countdown/", label: "Umzugs-Countdown" },
+          { href: "/checklisten/essential-kit/", label: "Essential-Kit" },
+          { href: "/checklisten/standort-vorbereitung/", label: "Standort & Catering" },
+          { href: "/checklisten/adressaenderung/", label: "Adressänderung" },
+          { href: "/checklisten/uebergabeprotokoll/", label: "Übergabeprotokoll" },
+        ],
+      },
     ],
   },
   {
     href: "/materialtipps/",
     label: "Materialtipps",
     items: [{ href: "/materialtipps/", label: "Material & Verpackung" }],
-  },
-  {
-    href: "/partner/",
-    label: "Partner",
-    items: [{ href: "/partner/", label: "Partnernetzwerk" }],
-  },
-  {
-    href: "/ueber-uns/",
-    label: "Über uns",
-    items: [{ href: "/ueber-uns/", label: "Über meinumzugsrechner.de" }],
   },
 ];
 
@@ -92,7 +88,10 @@ function DesktopNavLink({ entry }: { entry: NavEntry }) {
 }
 
 function DesktopNavDropdown({ entry }: { entry: NavEntry }) {
-  if (entry.items.length <= 1) return <DesktopNavLink entry={entry} />;
+  const hasGroups = entry.groups && entry.groups.length > 0;
+  const hasItems = entry.items.length > 1;
+
+  if (!hasGroups && !hasItems) return <DesktopNavLink entry={entry} />;
 
   return (
     <div className="relative group hidden md:block">
@@ -115,20 +114,41 @@ function DesktopNavDropdown({ entry }: { entry: NavEntry }) {
         </svg>
       </Link>
       <div
-        className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-opacity absolute left-0 top-full pt-1 z-[60] min-w-[220px]"
+        className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-opacity absolute left-0 top-full pt-1 z-[60]"
         style={{ pointerEvents: "auto" }}
       >
-        <div className="rounded-xl border border-slate-100 bg-white py-2 shadow-lg max-h-[min(70vh,600px)] overflow-y-auto">
-          {entry.items.map((item) => (
-            <Link
-              key={item.href + item.label}
-              href={item.href}
-              className="block px-4 py-2 text-sm text-[#0D2137] hover:bg-[#EBF6FD] hover:text-[#0088CC]"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
+        {hasGroups ? (
+          <div className="flex rounded-xl border border-slate-100 bg-white shadow-lg max-h-[min(70vh,600px)] overflow-y-auto">
+            {entry.groups!.map((group) => (
+              <div key={group.label} className="min-w-[220px] py-2">
+                <p className="px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#5A7A8A]">
+                  {group.label}
+                </p>
+                {group.items.map((item) => (
+                  <Link
+                    key={item.href + item.label}
+                    href={item.href}
+                    className="block px-4 py-2 text-sm text-[#0D2137] hover:bg-[#EBF6FD] hover:text-[#0088CC]"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-xl border border-slate-100 bg-white py-2 shadow-lg min-w-[220px] max-h-[min(70vh,600px)] overflow-y-auto">
+            {entry.items.map((item) => (
+              <Link
+                key={item.href + item.label}
+                href={item.href}
+                className="block px-4 py-2 text-sm text-[#0D2137] hover:bg-[#EBF6FD] hover:text-[#0088CC]"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -157,7 +177,7 @@ export function Header() {
 
         <nav className="flex items-center gap-0.5 text-sm ml-4" aria-label="Hauptnavigation">
           {NAV_STRUCTURE.map((entry) => (
-            <DesktopNavDropdown key={entry.href} entry={entry} />
+            <DesktopNavDropdown key={entry.label} entry={entry} />
           ))}
           <Link
             href="/rechner/"
@@ -191,30 +211,56 @@ export function Header() {
       {mobileOpen && (
         <div className="absolute top-full left-0 w-full border-t border-slate-200 bg-white shadow-lg md:hidden z-50 max-h-[min(80vh,calc(100dvh-4rem))] overflow-y-auto">
           <nav className="flex flex-col px-4 py-2" aria-label="Mobilmenü">
-            {NAV_STRUCTURE.map((entry) => (
-              <div key={entry.href} className="border-b border-slate-100 py-3 last:border-0">
-                <Link
-                  href={entry.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="text-sm font-semibold text-[#0D2137] hover:text-[#0088CC]"
-                >
-                  {entry.label} — Übersicht
-                </Link>
-                <ul className="mt-2 space-y-1.5 pl-2 border-l-2 border-[#EBF6FD]">
-                  {entry.items.map((item) => (
-                    <li key={item.href + item.label}>
-                      <Link
-                        href={item.href}
-                        onClick={() => setMobileOpen(false)}
-                        className="block text-sm text-[#5A7A8A] hover:text-[#0088CC]"
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            {NAV_STRUCTURE.map((entry) => {
+              const hasGroups = entry.groups && entry.groups.length > 0;
+              return (
+                <div key={entry.label} className="border-b border-slate-100 py-3 last:border-0">
+                  <Link
+                    href={entry.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="text-sm font-semibold text-[#0D2137] hover:text-[#0088CC]"
+                  >
+                    {entry.label} — Übersicht
+                  </Link>
+                  {hasGroups ? (
+                    entry.groups!.map((group) => (
+                      <div key={group.label} className="mt-2">
+                        <p className="text-xs font-bold uppercase tracking-wider text-[#5A7A8A] pl-2 mb-1">
+                          {group.label}
+                        </p>
+                        <ul className="space-y-1.5 pl-2 border-l-2 border-[#EBF6FD]">
+                          {group.items.map((item) => (
+                            <li key={item.href + item.label}>
+                              <Link
+                                href={item.href}
+                                onClick={() => setMobileOpen(false)}
+                                className="block text-sm text-[#5A7A8A] hover:text-[#0088CC]"
+                              >
+                                {item.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))
+                  ) : (
+                    <ul className="mt-2 space-y-1.5 pl-2 border-l-2 border-[#EBF6FD]">
+                      {entry.items.map((item) => (
+                        <li key={item.href + item.label}>
+                          <Link
+                            href={item.href}
+                            onClick={() => setMobileOpen(false)}
+                            className="block text-sm text-[#5A7A8A] hover:text-[#0088CC]"
+                          >
+                            {item.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              );
+            })}
             <Link
               href="/rechner/"
               onClick={() => setMobileOpen(false)}
@@ -229,4 +275,3 @@ export function Header() {
     </header>
   );
 }
-
