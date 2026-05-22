@@ -52,6 +52,7 @@ const ROUTES = [
   "/datenschutz/",
   "/agb/",
   "/umzugskosten/",
+  "/firmenumzug/",
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -74,7 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
               ? 0.75
               : path.startsWith("/checklisten/") && path !== "/checklisten/"
                 ? 0.7
-                : path === "/umzugskosten/"
+                : path === "/umzugskosten/" || path === "/firmenumzug/"
                   ? 0.85
                   : 0.65;
     return {

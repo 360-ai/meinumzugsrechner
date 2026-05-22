@@ -7,9 +7,9 @@ import { RECHNER_FAQS } from "@/lib/tool-faq";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-const PAGE_TITLE = "Umzugskostenrechner online — kostenlos & ohne Anmeldung berechnen | meinumzugsrechner.de";
+const PAGE_TITLE = "Umzugskosten berechnen 2026 – kostenlos & ohne Anmeldung | meinumzugsrechner.de";
 const PAGE_DESC =
-  "Was kostet mein Umzug? Umzugskosten jetzt kostenlos berechnen — ohne Registrierung, ohne Datenweitergabe. Schnellschätzung oder Detailmodus mit Möbelliste und regionalen Preisen.";
+  "Ø 800–2.500 € für eine 3-Zimmer-Wohnung. Kostenlos in 2 Minuten berechnen – ohne Anmeldung, ohne Datenweitergabe. Mit regionalen Preisen und Möbelliste.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -17,9 +17,9 @@ export const metadata: Metadata = {
   keywords: ["Umzugskostenrechner", "Umzugskostenrechner online", "Umzugskosten berechnen", "was kostet ein Umzug", "Umzugskosten berechnen ohne Anmeldung", "Umzug Kosten berechnen kostenlos"],
   ...pageCanonical("/rechner/"),
   openGraph: {
-    title: "Umzugskostenrechner online — kostenlos & ohne Anmeldung",
+    title: "Umzugskosten berechnen 2026 – kostenlos & ohne Anmeldung",
     description:
-      "Was kostet mein Umzug? Jetzt kostenlos berechnen — ohne Registrierung, ohne Datenweitergabe. Schnellschätzung oder Detailmodus mit regionalen Preisen.",
+      "Ø 800–2.500 € für eine 3-Zimmer-Wohnung. Kostenlos in 2 Minuten berechnen – ohne Anmeldung, ohne Datenweitergabe. Mit regionalen Preisen und Möbelliste.",
     url: "/rechner/",
   },
   robots: { index: true, follow: true },
