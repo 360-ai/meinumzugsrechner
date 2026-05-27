@@ -41,17 +41,10 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-// ─── Amazon Partnerprogramm ──────────────────────────────────────────────────
-// 1. Account anlegen: https://affiliate-program.amazon.de/
-// 2. Tracking-ID (z. B. "meinumzug-21") hier eintragen:
-const AMAZON_TAG = "360ai-21";
-// 3. Für jedes Produkt die ASIN aus der Amazon-URL holen (amazon.de/dp/ASIN/...)
-//    und in das href-Feld eintragen: `${amazonLink("ASIN")}`
+// ─── Amazon Partnerprogramm (Tag: 360ai07-21) ────────────────────────────────
+// Links via SiteStripe generiert — bei Produktwechsel neuen Link aus SiteStripe
+// holen und href direkt ersetzen.
 // ─────────────────────────────────────────────────────────────────────────────
-
-function amazonLink(asin: string) {
-  return `https://www.amazon.de/dp/${asin}/?tag=${AMAZON_TAG}`;
-}
 
 export default function MaterialtippsPage() {
   const categories = [
@@ -64,19 +57,19 @@ export default function MaterialtippsPage() {
           name: "Umzugskartons (25er-Set, zweiwellig)",
           description: "Stabile doppelwellige Kartons mit Grifflöchern — bewährt für Haushaltsumzüge aller Größen.",
           tag: "Bestseller",
-          href: amazonLink("B00PB03S5S"),
+          href: "https://www.amazon.de/dp/B00PB03S5S?th=1&linkCode=ll2&tag=360ai07-21&linkId=daf33927954badc9c41f9b6f511f8880&ref_=as_li_ss_tl",
         },
         {
           name: "Packpapier / Einschlagpapier",
           description: "Unbedrucktes Papier in Industriequalität für Glas, Porzellan und Keramik. Schützt besser als Zeitungspapier.",
           tag: "Empfohlen",
-          href: amazonLink("B00EZNLETE"),
+          href: "https://www.amazon.de/dp/B00EZNLETE?th=1&linkCode=ll2&tag=360ai07-21&linkId=c6f0137dec88e55dad4d8d7cd4340dfe&ref_=as_li_ss_tl",
         },
         {
           name: "Paketband-Abroller (tesa-Set)",
           description: "Abroller mit Paketbändern im Set — macht das Verschließen schwerer Kartons deutlich schneller und sicherer.",
           tag: "Zeitsparend",
-          href: amazonLink("B000Z6F7IY"),
+          href: "https://www.amazon.de/dp/B000Z6F7IY?th=1&linkCode=ll2&tag=360ai07-21&linkId=f267f7b78cfc1ab09414ffdbda3816a5&ref_=as_li_ss_tl",
         },
       ],
     },
@@ -89,25 +82,25 @@ export default function MaterialtippsPage() {
           name: "Möbelschutzdecken (Set)",
           description: "Gepolsterte Decken für Holzmöbel, Türfronten und empfindliche Oberflächen beim Transport.",
           tag: "Top-Qualität",
-          href: amazonLink("B01MRO5PDS"),
+          href: "https://www.amazon.de/dp/B01MRO5PDS?th=1&linkCode=ll2&tag=360ai07-21&linkId=2b97ce31d5c7d6ee19188b2c2040391f&ref_=as_li_ss_tl",
         },
         {
           name: "Stretchfolie transparent",
           description: "Hält Schubladen und Türen geschlossen, bündelt Stangen, schützt Polstermöbel vor Schmutz.",
           tag: "Vielseitig",
-          href: amazonLink("B08GNNDDWH"),
+          href: "https://www.amazon.de/dp/B08GNNDDWH?th=1&linkCode=ll2&tag=360ai07-21&linkId=a921fd7ec6200dd0cad0d1d9d5953c12&ref_=as_li_ss_tl",
         },
         {
           name: "Luftpolsterfolie (40 cm Breite)",
           description: "Für zerbrechliche Gegenstände, die kein Papier ausreichend schützt — Figuren, Elektronik, Vasen.",
           tag: "Stoßschutz",
-          href: amazonLink("B09685PW98"),
+          href: "https://www.amazon.de/dp/B09685PW98?th=1&linkCode=ll2&tag=360ai07-21&linkId=3a53e6122d5c2dfeabdf434fbb895015&ref_=as_li_ss_tl",
         },
         {
           name: "Matratzenhülle / Matratzenfolie",
           description: "Schützt die Matratze vor Schmutz, Feuchtigkeit und Beschädigungen beim Transport — unverzichtbar bei jedem Umzug.",
           tag: "Hygieneschutz",
-          href: amazonLink("B0C4LJ1G2L"),
+          href: "https://www.amazon.de/dp/B0C4LJ1G2L?th=1&linkCode=ll2&tag=360ai07-21&linkId=8173093651701ca711fa75799aec885b&ref_=as_li_ss_tl",
         },
       ],
     },
@@ -120,31 +113,31 @@ export default function MaterialtippsPage() {
           name: "Möbeltransportgurt (Schultertragegurt)",
           description: "Verteilt das Gewicht auf Schultern und Hüfte statt auf den Rücken — unverzichtbar für schwere Möbel.",
           tag: "Rückenschonend",
-          href: amazonLink("B0CFPP9GW2"),
+          href: "https://www.amazon.de/dp/B0CFPP9GW2?linkCode=ll2&tag=360ai07-21&linkId=188da7fdeee4cbc5b3e808bff4206bf5&ref_=as_li_ss_tl",
         },
         {
           name: "Möbelheber / Möbelroller",
           description: "Für glatten Untergrund: Kühlschrank, Waschmaschine oder Schrank mühelos alleine bewegen.",
           tag: "Zeitsparer",
-          href: amazonLink("B0B3XTLW16"),
+          href: "https://www.amazon.de/dp/B0B3XTLW16?th=1&linkCode=ll2&tag=360ai07-21&linkId=39f564236de8640276eac05f420c0dbb&ref_=as_li_ss_tl",
         },
         {
           name: "Spanngurte / Zurrgurte mit Ratsche",
           description: "Sichern Ladung im LKW gegen Verrutschen. Bei Eigenumzug mit Mietfahrzeug Pflicht.",
           tag: "Ladungssicherung",
-          href: amazonLink("B09VPD324B"),
+          href: "https://www.amazon.de/dp/B09VPD324B?th=1&linkCode=ll2&tag=360ai07-21&linkId=dfa24ee1f8e33eac4c802ff050fabb11&ref_=as_li_ss_tl",
         },
         {
           name: "Werkzeugkoffer (bestückt, Alu)",
           description: "Beim Umzug unverzichtbar: Möbel zerlegen, aufbauen, Haken montieren — alles Nötige in einem Koffer.",
           tag: "Komplett-Set",
-          href: amazonLink("B005ERFK9U"),
+          href: "https://www.amazon.de/dp/B005ERFK9U?th=1&linkCode=ll2&tag=360ai07-21&linkId=070920e6d3ff97c656e9ba8eaef38d3c&ref_=as_li_ss_tl",
         },
         {
           name: "Arbeitshandschuhe (ATG MaxiFlex)",
           description: "Rutschfeste Montagehandschuhe für sicheren Grip beim Tragen schwerer Kartons und Möbel.",
           tag: "Griffsicher",
-          href: amazonLink("B07B8TNL1J"),
+          href: "https://www.amazon.de/dp/B07B8TNL1J?th=1&linkCode=ll2&tag=360ai07-21&linkId=94694481e16023b6ada3f7dbba3fa38e&ref_=as_li_ss_tl",
         },
       ],
     },

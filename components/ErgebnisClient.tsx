@@ -538,47 +538,42 @@ export function ErgebnisClient() {
   );
 }
 
-const AMAZON_TAG = "360ai-21";
-function amzn(asin: string) {
-  return `https://www.amazon.de/dp/${asin}/?tag=${AMAZON_TAG}`;
-}
-
 const AFFILIATE_PRODUCTS = [
   {
-    name: "Umzugskartons (10er Set)",
+    name: "Umzugskartons (25er Set)",
     desc: "Stabile Kartons in Standardgröße",
     emoji: "📦",
-    href: amzn("B00PB03S5S"),
+    href: "https://www.amazon.de/dp/B00PB03S5S?th=1&linkCode=ll2&tag=360ai07-21&linkId=daf33927954badc9c41f9b6f511f8880&ref_=as_li_ss_tl",
   },
   {
-    name: "Packband (6 Rollen)",
-    desc: "Reißfestes Klebeband für Kartons",
+    name: "Packpapier / Einschlagpapier",
+    desc: "Schützt Glas & Porzellan beim Transport",
+    emoji: "📰",
+    href: "https://www.amazon.de/dp/B00EZNLETE?th=1&linkCode=ll2&tag=360ai07-21&linkId=c6f0137dec88e55dad4d8d7cd4340dfe&ref_=as_li_ss_tl",
+  },
+  {
+    name: "Tesaband-Abroller",
+    desc: "Set mit Abroller — Kartons schnell verschließen",
     emoji: "🎀",
-    href: amzn("B00EZNLETE"),
+    href: "https://www.amazon.de/dp/B000Z6F7IY?th=1&linkCode=ll2&tag=360ai07-21&linkId=f267f7b78cfc1ab09414ffdbda3816a5&ref_=as_li_ss_tl",
   },
   {
-    name: "Luftpolsterfolie",
-    desc: "Schutz für Gläser & Elektrogeräte",
-    emoji: "🫧",
-    href: amzn("B000Z6F7IY"),
-  },
-  {
-    name: "Stretchfolie für Möbel",
-    desc: "Schützt Möbel vor Kratzern & Schmutz",
+    name: "Umzugsdecke / Möbelschutz",
+    desc: "Schützt Möbel vor Kratzern beim Transport",
     emoji: "🛋️",
-    href: amzn("B01MRO5PDS"),
+    href: "https://www.amazon.de/dp/B01MRO5PDS?th=1&linkCode=ll2&tag=360ai07-21&linkId=2b97ce31d5c7d6ee19188b2c2040391f&ref_=as_li_ss_tl",
   },
   {
-    name: "Beschriftungsaufkleber-Set",
-    desc: "Farbige Aufkleber für Raumzuordnung",
-    emoji: "🏷️",
-    href: amzn("B0C4LJ1G2L"),
+    name: "Matratzenhülle",
+    desc: "Schützt die Matratze vor Schmutz & Feuchtigkeit",
+    emoji: "🛏️",
+    href: "https://www.amazon.de/dp/B0C4LJ1G2L?th=1&linkCode=ll2&tag=360ai07-21&linkId=8173093651701ca711fa75799aec885b&ref_=as_li_ss_tl",
   },
   {
-    name: "Cuttermesser",
-    desc: "Zum Öffnen und Schließen von Kartons",
-    emoji: "🔪",
-    href: amzn("B005ERFK9U"),
+    name: "Möbelroller / Möbelheber",
+    desc: "Schwere Möbel einfach verschieben",
+    emoji: "🔧",
+    href: "https://www.amazon.de/dp/B0B3XTLW16?th=1&linkCode=ll2&tag=360ai07-21&linkId=39f564236de8640276eac05f420c0dbb&ref_=as_li_ss_tl",
   },
 ];
 
