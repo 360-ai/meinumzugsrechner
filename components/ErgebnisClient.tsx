@@ -598,8 +598,8 @@ function AffiliateProdukte() {
         ))}
       </div>
       <p className="text-xs text-muted">
-        * Mit * gekennzeichnete Links sind Affiliate-Links. Wir erhalten eine kleine Provision,
-        für dich entstehen keine Mehrkosten.
+        Anzeige · Als Amazon-Partner verdiene ich an qualifizierten Käufen. Mit * gekennzeichnete
+        Links sind Affiliate-Links — für dich entstehen keine Mehrkosten.
       </p>
     </section>
   );

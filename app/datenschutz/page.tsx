@@ -107,9 +107,9 @@ export default function DatenschutzPage() {
 
         <Section num="5" title="Affiliate-Links (Amazon Partnerprogramm)">
           <p>
-            Diese Website nimmt am Amazon-Partnerprogramm teil. Auf der Seite /materialtipps/ sind Produkte
-            bei Amazon verlinkt. Beim Klick auf einen solchen Link und bei einem anschließenden Kauf erhalten
-            wir eine Provision; der Preis für Sie ändert sich dadurch nicht.
+            Diese Website nimmt am Amazon-Partnerprogramm teil. Auf den Seiten /materialtipps/ und /ergebnis/
+            sind Produkte bei Amazon verlinkt. Beim Klick auf einen solchen Link und bei einem anschließenden
+            Kauf erhalten wir eine Provision; der Preis für Sie ändert sich dadurch nicht.
           </p>
           <p>
             Technischer Hintergrund: Wenn Sie auf einen Affiliate-Link klicken, wird durch Amazon ein
@@ -128,9 +128,8 @@ export default function DatenschutzPage() {
             .
           </p>
           <p>
-            Die Affiliate-Links sind auf der Seite als &bdquo;Anzeige&ldquo; gekennzeichnet. Amazon-Partner-Links
-            werden nur auf der Materialtipps-Seite eingesetzt; es findet keine Verbindung zu Ihren
-            Umzugsdaten aus dem Rechner statt.
+            Die Affiliate-Links sind auf den jeweiligen Seiten als &bdquo;Anzeige&ldquo; gekennzeichnet.
+            Es findet keine Verbindung zu Ihren Umzugsdaten aus dem Rechner statt.
           </p>
           <p className="text-slate-400">
             Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Monetarisierung
