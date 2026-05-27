@@ -538,42 +538,47 @@ export function ErgebnisClient() {
   );
 }
 
+const AMAZON_TAG = "360ai-21";
+function amzn(asin: string) {
+  return `https://www.amazon.de/dp/${asin}/?tag=${AMAZON_TAG}`;
+}
+
 const AFFILIATE_PRODUCTS = [
   {
     name: "Umzugskartons (10er Set)",
     desc: "Stabile Kartons in Standardgröße",
     emoji: "📦",
-    href: "#",
+    href: amzn("B00PB03S5S"),
   },
   {
     name: "Packband (6 Rollen)",
     desc: "Reißfestes Klebeband für Kartons",
     emoji: "🎀",
-    href: "#",
+    href: amzn("B00EZNLETE"),
   },
   {
     name: "Luftpolsterfolie",
     desc: "Schutz für Gläser & Elektrogeräte",
     emoji: "🫧",
-    href: "#",
+    href: amzn("B000Z6F7IY"),
   },
   {
-    name: "Möbelschutzdecken (2er Set)",
-    desc: "Schützt Möbel vor Kratzern",
+    name: "Stretchfolie für Möbel",
+    desc: "Schützt Möbel vor Kratzern & Schmutz",
     emoji: "🛋️",
-    href: "#",
+    href: amzn("B01MRO5PDS"),
   },
   {
     name: "Beschriftungsaufkleber-Set",
     desc: "Farbige Aufkleber für Raumzuordnung",
     emoji: "🏷️",
-    href: "#",
+    href: amzn("B0C4LJ1G2L"),
   },
   {
     name: "Cuttermesser",
     desc: "Zum Öffnen und Schließen von Kartons",
     emoji: "🔪",
-    href: "#",
+    href: amzn("B005ERFK9U"),
   },
 ];
 
