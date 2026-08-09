@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { organizationAndWebsiteSchema } from "@/lib/schema";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, getSiteUrl } from "@/lib/site";
 
-const GA_ID = "G-BJ9P59VDGC";
+const UMAMI_WEBSITE_ID = "c2d72767-77ec-443b-b374-aa3bb4972e8b";
 
 const comfortaa = Comfortaa({ subsets: ["latin"], variable: "--font-comfortaa", weight: ["400", "700"] });
 
@@ -48,13 +48,12 @@ export default function RootLayout({
   return (
     <html lang="de" className={comfortaa.variable}>
       <head>
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-        <Script id="ga4-init" strategy="afterInteractive">{`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', '${GA_ID}');
-        `}</Script>
+        <Script
+          defer
+          src="https://stats.360-ai.org/script.js"
+          data-website-id={UMAMI_WEBSITE_ID}
+          strategy="afterInteractive"
+        />
       </head>
       <body className="min-h-screen bg-white font-sans antialiased">
         <JsonLd id="ld-global-org-website" data={organizationAndWebsiteSchema()} />
