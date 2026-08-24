@@ -92,6 +92,29 @@ export default function EntruempelungsRechnerPage() {
             </span>
           </div>
 
+          {/* Anbieter-Empfehlung */}
+          <div
+            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
+            style={{ borderLeft: "4px solid #0088CC" }}
+          >
+            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">
+              Anbieter für Haushaltsauflösungen
+            </h2>
+            <p className="text-sm text-[#5A7A8A] leading-relaxed">
+              Für eine professionelle Haushaltsauflösung oder Entrümpelung
+              durch eine Fachfirma:{" "}
+              <a
+                href="https://www.auktionshaus-fritsch.de/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#0088CC] hover:underline"
+              >
+                Haushaltsauflösung Peter Fritsch
+              </a>
+              .
+            </p>
+          </div>
+
           {/* FAQ */}
           <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
             <h2 className="mb-4 text-lg font-bold text-[#0D2137]">
