@@ -1,7 +1,0 @@
-﻿User-Agent: *
-Allow: /
-Disallow: /home/
-Disallow: /cdn-cgi/
-
-Sitemap: https://meinumzugsrechner.de/sitemap.xml
-

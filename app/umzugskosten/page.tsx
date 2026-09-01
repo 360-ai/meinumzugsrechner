@@ -6,9 +6,9 @@ import { estimateMarketBenchmark } from "@/lib/market-benchmark";
 import { webPageOnlySchema } from "@/lib/schema";
 import { pageCanonical } from "@/lib/site";
 
-const PAGE_TITLE = "Umzugskosten nach Stadt — Was kostet ein Umzug in Berlin, München, Hamburg? | meinumzugsrechner.de";
+const PAGE_TITLE = "Umzugskosten nach Stadt — 50 Städte im Vergleich | meinumzugsrechner.de";
 const PAGE_DESC =
-  "Was kostet ein Umzug in meiner Stadt? Umzugskosten für 50 Städte vergleichen — Berlin, München, Hamburg, Köln, Frankfurt und mehr. Regionale Preiskorridore kostenlos einsehen.";
+  "Was kostet ein Umzug in Ihrer Stadt? Regionale Preiskorridore für 50 deutsche Städte, kostenlos und ohne Anmeldung einsehen.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,

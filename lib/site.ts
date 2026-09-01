@@ -6,13 +6,13 @@ export const SITE_HOST = "meinumzugsrechner.de";
 export const SITE_NAME = "meinumzugsrechner.de";
 
 export const DEFAULT_TITLE =
-  "Umzugskosten berechnen — kostenlos, ohne Anmeldung & ohne Datenweitergabe | meinumzugsrechner.de";
+  "Umzugskosten berechnen — kostenlos & ohne Anmeldung | meinumzugsrechner.de";
 
 export const DEFAULT_DESCRIPTION =
-  "Umzugskosten online berechnen — sofort, kostenlos und ohne Registrierung. Detaillierter Umzugskostenrechner mit regionalen Preisen, Kartonrechner, LKW-Rechner und 25+ Ratgeber. Keine Datenweitergabe an Firmen.";
+  "Umzugskosten sofort berechnen — kostenlos, ohne Anmeldung, ohne Datenweitergabe an Firmen. Mit Kartonrechner, LKW-Rechner und 25+ Ratgebern.";
 
-/** ISO date for editorial / Article schema (Launch-Pflege) */
-export const SITE_CONTENT_DATE = "2026-04-21";
+/** ISO date for editorial / Article schema — bei jeder inhaltlichen Site-weiten Pflege aktualisieren */
+export const SITE_CONTENT_DATE = "2026-09-01";
 
 export function getSiteUrl(): URL {
   const raw = (process.env.NEXT_PUBLIC_APP_URL ?? `https://${SITE_HOST}`).trim();
