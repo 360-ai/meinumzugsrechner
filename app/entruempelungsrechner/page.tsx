@@ -104,7 +104,7 @@ export default function EntruempelungsRechnerPage() {
               Für eine professionelle Haushaltsauflösung oder Entrümpelung
               durch eine Fachfirma:{" "}
               <a
-                href="https://www.auktionshaus-fritsch.de/"
+                href="https://www.fritsch-haushaltsaufloesung.de/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-[#0088CC] hover:underline"
