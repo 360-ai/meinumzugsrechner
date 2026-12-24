@@ -14,11 +14,11 @@ test("calculates cartons from pack zones with reserve", () => {
     storageLevel: "some",
   });
 
-  assert.equal(result.baseTotal, 35);
-  assert.equal(result.reserve, 5);
-  assert.equal(result.total, 40);
+  assert.equal(result.baseTotal, 44);
+  assert.equal(result.reserve, 6);
+  assert.equal(result.total, 50);
   assert.deepEqual(result.breakdown, {
-    allround: 21,
+    allround: 30,
     heavy: 7,
     wardrobe: 2,
     fragile: 5,

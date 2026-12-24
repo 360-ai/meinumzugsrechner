@@ -25,8 +25,8 @@ test("describes move volume with everyday comparisons", () => {
   const description = describeVolume(32);
 
   assert.equal(description.bandLabel, "3-Zimmer-Wohnung");
-  assert.equal(description.cartonRange, "ca. 65-80 Kartons plus Möbel");
-  assert.equal(description.vehicleLabel, "1x LKW 12t oder 2x LKW 7,5t");
+  assert.equal(description.cartonRange, "ca. 50 bis 75 Kartons plus Möbel");
+  assert.equal(description.vehicleLabel, "1x LKW 7,5t oder 2x Transporter 3,5t");
 });
 
 test("quick volume estimate increases for larger households", () => {
@@ -48,7 +48,7 @@ test("quick volume estimate increases for larger households", () => {
 test("describes selected room counts with concrete examples", () => {
   const description = describeRoomSelection(4);
 
-  assert.equal(description.volumeM3, 38);
+  assert.equal(description.volumeM3, 48);
   assert.equal(description.example, "Familienwohnung mit mehreren Schränken");
-  assert.equal(description.details, "Wohnzimmer, Schlafzimmer, 1-2 Kinder-/Arbeitszimmer, Keller oft relevant");
+  assert.equal(description.details, "Wohnzimmer, Schlafzimmer, 1 bis 2 Kinder- oder Arbeitszimmer, Keller oft relevant");
 });

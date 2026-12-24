@@ -34,8 +34,8 @@ function quickForm({ km = 42, household = "2" } = {}) {
 test("quick estimate uses market benchmark ranges in calculateUmzug", () => {
   const result = calculateUmzug(quickForm());
 
-  assert.deepEqual([result.korridorUnten, result.korridorOben], [900, 1500]);
-  assert.equal(result.netto, 1200);
+  assert.deepEqual([result.korridorUnten, result.korridorOben], [1000, 1900]);
+  assert.equal(result.mittelwert, 1450);
   assert.equal(result.meta.volumenM3Schaetzung, 34.1);
 });
 

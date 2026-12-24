@@ -17,7 +17,7 @@ Module._resolveFilename = function resolveAlias(request, parent, isMain, options
 const jiti = require("jiti")(path.join(process.cwd(), "tests", "jiti-entry.cjs"));
 const { estimateMarketBenchmark } = jiti("../lib/market-benchmark.ts");
 
-test("retains the provisional local three-room model anchor", () => {
+test("retains the local three-room model anchor", () => {
   const result = estimateMarketBenchmark({
     bundesland: "HE",
     wohnflaecheM2: 75,
@@ -28,7 +28,7 @@ test("retains the provisional local three-room model anchor", () => {
 
   assert.equal(result.distanceClass, "local");
   assert.equal(result.sizeClass, "3_rooms");
-  assert.deepEqual([result.korridorUnten, result.korridorOben], [900, 1500]);
+  assert.deepEqual([result.korridorUnten, result.korridorOben], [1000, 1900]);
   assert.equal(result.volumenM3Schaetzung, 34.1);
 });
 

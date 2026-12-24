@@ -1,8 +1,11 @@
-import { estimateInventoryVolume } from "./inventory-volume";
 import preismatrix from "@/data/preismatrix.json";
-import { estimateMarketBenchmark } from "./market-benchmark";
-import { HELFER_VOLUMEN_SCHWELLE_M3 } from "./shared-constants";
+import { isNationwideHoliday } from "./holidays";
+import { estimateInventoryVolume } from "./inventory-volume";
+import { REGION_FACTOR, estimateMarketBenchmark } from "./market-benchmark";
+import { ENTRUEMPELUNG_PRO_M3, teamSizeForVolume } from "./shared-constants";
 import type { CalculateResult, UmzugFormData } from "./types";
+
+export const DETAIL_MODEL_NOTICE = "Unverbindlicher Richtwert aus Ihrer Möbelliste, kein Angebot. Maßgeblich sind Leistungsumfang und Preis im individuellen Angebot des Umzugsunternehmens.";
 
 type Matrix = typeof preismatrix;
 
@@ -35,8 +38,8 @@ function parkToZuschlag(
 function dayMultiplier(z: Matrix["zuschlage"], isoDate: string): number {
   const d = new Date(isoDate + "T12:00:00");
   const day = d.getDay();
+  if (day === 0 || isNationwideHoliday(isoDate)) return 1 + z.sonntag_feiertag;
   if (day === 6) return 1 + z.samstag;
-  if (day === 0) return 1 + z.sonntag_feiertag;
   if (day === 1) return 1 + (z.werktag_montag ?? 0);
   return 1;
 }
@@ -57,53 +60,52 @@ function sumCounterMinutes(
 
 type RegionRow = Matrix["regions"][keyof Matrix["regions"]];
 
+function truckBasePrice(volumenM3: number): number {
+  const tier = preismatrix.lkw_grundpauschale.find((t) => t.bis_m3 === null || volumenM3 <= t.bis_m3);
+  return tier?.preis ?? 0;
+}
+
+/** Erschwernisse verlängern die Arbeit. Deshalb wirken sie auf die Zeit und nicht nur auf den Preis. */
+function accessFactor(form: UmzugFormData): number {
+  const z = preismatrix.zuschlage;
+  let factor = 1;
+  for (const b of [form.buildingA, form.buildingB]) {
+    if (b.aufzug === "nein") factor += etageToFloors(b.etage) * z.etage_ohne_aufzug_pro_etage;
+    if (b.treppenhaus === "eng") factor += z.enger_treppenflur;
+    if (b.gebaeudetyp === "altbau") factor += z.altbau;
+    factor += parkToZuschlag(z, b.parkentfernung);
+  }
+  return factor;
+}
+
 function finalizeKorridor(
   form: UmzugFormData,
   region: RegionRow,
   regionKeyOut: string,
-  minuten: number,
+  rohMinuten: number,
   volumenM3: number,
 ): CalculateResult {
   const z = preismatrix.zuschlage;
   const zx = preismatrix.zusatzleistungen;
 
-  let helfer = preismatrix.anzahl_helfer_basis;
-  const volThreshold =
-    (preismatrix as Matrix & { volumen_m3_fuer_dritter_helfer?: number })
-      .volumen_m3_fuer_dritter_helfer ?? HELFER_VOLUMEN_SCHWELLE_M3;
-  if (volumenM3 >= volThreshold) helfer = 3;
-  if (minuten > 720) helfer = 3;
+  const minuten = rohMinuten * preismatrix.handhabung_faktor * accessFactor(form);
+  const helfer = teamSizeForVolume(volumenM3);
+  const mindestzeit = preismatrix.mindestzeit_stunden;
+  const zeitStunden = minuten / 60 / helfer;
+  const kalkulationsStunden = Math.max(zeitStunden, mindestzeit);
 
-  const mindestzeit = preismatrix.mindestzeit_stunden ?? 3;
-  const zeitStunden = minuten / 60 / helfer; const kalkulationsStunden = Math.max(zeitStunden, mindestzeit);
+  // Hin- und Rückfahrt des Umzugswagens: bezahlt werden Fahrer und Beifahrer.
+  // Kleine Mengen fahren meist als Beiladung oder mit nur einem Fahrer und tragen die Strecke nur anteilig.
+  const streckenAnteil = Math.min(1, 0.28 + volumenM3 / 30);
+  const fahrzeitStunden = (form.distance.km * 2) / preismatrix.fahrzeit.kmh;
+  const stundensatz = region.stundensatz_helfer * (REGION_FACTOR[form.buildingA.bundesland] ?? 1);
+  const lohn =
+    (kalkulationsStunden * helfer + fahrzeitStunden * preismatrix.fahrzeit.personen * streckenAnteil) * stundensatz;
 
-  let stundenlohn = kalkulationsStunden * region.stundensatz_helfer * helfer;
-
-  const etageA = etageToFloors(form.buildingA.etage);
-  const etageB = etageToFloors(form.buildingB.etage);
-  const fEtage =
-    z.etage_ohne_aufzug_pro_etage ?? 0.08;
-  if (form.buildingA.aufzug === "nein") {
-    stundenlohn *= 1 + etageA * fEtage;
-  }
-  if (form.buildingB.aufzug === "nein") {
-    stundenlohn *= 1 + etageB * fEtage;
-  }
-
-  let zuschlagSum = 0;
-  if (form.buildingA.treppenhaus === "eng") zuschlagSum += z.enger_treppenflur;
-  if (form.buildingB.treppenhaus === "eng") zuschlagSum += z.enger_treppenflur;
-  if (form.buildingA.gebaeudetyp === "altbau") zuschlagSum += z.altbau;
-  if (form.buildingB.gebaeudetyp === "altbau") zuschlagSum += z.altbau;
-
-  zuschlagSum += parkToZuschlag(z, form.buildingA.parkentfernung);
-  zuschlagSum += parkToZuschlag(z, form.buildingB.parkentfernung);
-
-  stundenlohn *= 1 + zuschlagSum;
-  stundenlohn *= dayMultiplier(z, form.distance.umzugsdatum);
-
-  let basis = stundenlohn + region.lkw_grundpauschale;
-  basis += form.distance.km * region.km_pauschale;
+  const basis =
+    lohn * dayMultiplier(z, form.distance.umzugsdatum) +
+    truckBasePrice(volumenM3) +
+    form.distance.km * region.km_pauschale * streckenAnteil;
 
   const ex = form.extras;
   let addFix = 0;
@@ -120,7 +122,7 @@ function finalizeKorridor(
       zx.zwischenlagerung_pro_tag_pro_m3;
   }
   if (ex.entruempelung) {
-    addFix += ex.entruempelung_m3 * zx.entruempelung_pro_m3;
+    addFix += (ex.entruempelung_m3 * (ENTRUEMPELUNG_PRO_M3[0] + ENTRUEMPELUNG_PRO_M3[1])) / 2;
   }
 
   let prozentAufschlag = 0;
@@ -130,21 +132,22 @@ function finalizeKorridor(
   if (ex.moebelmontage) prozentAufschlag += zx.moebelmontage;
   if (ex.verpackungsmaterial) prozentAufschlag += zx.verpackungsmaterial_lieferung;
 
-  let netto = basis * (1 + prozentAufschlag) + addFix;
+  let mittelwert = basis * (1 + prozentAufschlag) + addFix;
 
   if (ex.transportversicherung) {
-    netto += (netto * zx.transportversicherung_promille) / 1000;
+    // Prämie richtet sich nach dem Wert des Umzugsguts, nicht nach dem Umzugspreis.
+    mittelwert += (volumenM3 * zx.transportversicherung_warenwert_pro_m3 * zx.transportversicherung_promille_warenwert) / 1000;
   }
 
   const puffer = 1 + (preismatrix.puffer_prozent ?? 15) / 100;
-  netto *= puffer;
+  mittelwert *= puffer;
 
   const ku = preismatrix.korridor_unten ?? 0.9;
   const ko = preismatrix.korridor_oben ?? 1.15;
   const rnd = preismatrix.rundung_euro ?? 50;
 
-  let unten = netto * ku;
-  let oben = netto * ko;
+  let unten = mittelwert * ku;
+  let oben = mittelwert * ko;
 
   const round50 = (x: number) => Math.round(x / rnd) * rnd;
   unten = round50(unten);
@@ -154,8 +157,8 @@ function finalizeKorridor(
   if (oben < unten) oben = unten + rnd;
 
   return {
-    modelNotice: "Vorläufige Detailberechnung. Möbelvolumen, Arbeitszeiten und Preise beruhen auf Modellannahmen, nicht auf vermessenen Gegenständen oder einem bestätigten Firmenangebot. Die Zeitwerte enthalten keine Fahrzeit; Zugangs- und Leistungszuschläge verändern den Preis, sind aber kein vollständiger Zeitplan. Prüfen Sie Leistungsumfang und Umsatzsteuer im individuellen Angebot.",
-    netto: Math.round(netto),
+    modelNotice: DETAIL_MODEL_NOTICE,
+    mittelwert: Math.round(mittelwert),
     korridorUnten: unten,
     korridorOben: oben,
     regionKey: regionKeyOut,
@@ -163,10 +166,11 @@ function finalizeKorridor(
     mindestauftrag: region.mindestauftrag,
     meta: {
       gesamtMinuten: Math.round(minuten),
-      kalkulationsStunden: Math.round(kalkulationsStunden * 100) / 100,
+      kalkulationsStunden: Math.round(kalkulationsStunden * 10) / 10,
       mindestzeitStunden: mindestzeit,
       helfer,
-      zeitStunden: Math.round(zeitStunden * 100) / 100,
+      zeitStunden: Math.round(zeitStunden * 10) / 10,
+      fahrzeitStunden: Math.round(fahrzeitStunden * 10) / 10,
       volumenM3Schaetzung: volumenM3,
     },
   };
@@ -207,7 +211,7 @@ export function calculateUmzug(form: UmzugFormData): CalculateResult {
 
     return {
       modelNotice: benchmark.modelNotice,
-      netto: benchmark.netto,
+      mittelwert: benchmark.mittelwert,
       korridorUnten: Math.max(benchmark.korridorUnten, region.mindestauftrag),
       korridorOben: Math.max(benchmark.korridorOben, region.mindestauftrag + 50),
       regionKey: regionKeyOut,

@@ -16,8 +16,8 @@ export function validateStepForm(form: UmzugFormData, step: number): string | nu
     }
   }
   if (step === 3) {
-    if (!Number.isFinite(form.distance.km) || form.distance.km <= 0 || form.distance.km > 50_000)
-      return "Bitte eine gültige Entfernung über 0 und bis 50.000 km angeben.";
+    if (!Number.isFinite(form.distance.km) || form.distance.km <= 0 || form.distance.km > 2_000)
+      return "Bitte eine gültige Entfernung über 0 und bis 2.000 km angeben.";
     const date = form.distance.umzugsdatum;
     const parsed = new Date(date + "T12:00:00Z");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date)

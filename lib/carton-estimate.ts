@@ -67,7 +67,7 @@ export function calculateCartonEstimate(input: CartonEstimateInput): CartonEstim
   const wohndauerMultiplier = WOHNDAUER_MULTIPLIER[input.wohndauer];
 
   const allround = roundCartons(
-    (rooms * 4 + input.kitchenCabinets + STORAGE_BOXES[input.storageLevel]) *
+    (rooms * 7 + input.kitchenCabinets + STORAGE_BOXES[input.storageLevel]) *
       householdMultiplier *
       wohndauerMultiplier,
   );

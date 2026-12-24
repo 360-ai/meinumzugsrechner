@@ -113,7 +113,7 @@ export interface UmzugFormData {
 
 export interface CalculateResult {
   modelNotice?: string;
-  netto: number;
+  mittelwert: number;
   korridorUnten: number;
   korridorOben: number;
   regionKey: string;
@@ -125,6 +125,8 @@ export interface CalculateResult {
     mindestzeitStunden?: number;
     helfer: number;
     zeitStunden: number;
+    /** Hin- und Rückfahrt des Umzugswagens, nur Detailmodus. */
+    fahrzeitStunden?: number;
     volumenM3Schaetzung: number;
   };
 }

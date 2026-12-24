@@ -1,126 +1,109 @@
 {
-  "version": "1.0",
-  "last_updated": "2026-04",
-  "kalibrierung_hinweis": "Je Bundesland eigener Satz (16 Angebote eintragen). Platzhalter: 42/110/0.85/280 außer HE (Pilot). DEFAULT = Fallback. region_overrides_by_ags: feinere Sätze pro Landkreis (AGS), optional.",
+  "version": "2.0",
+  "last_updated": "2026-12",
+  "kalibrierung_hinweis": "Einheitliche Grundsätze, regionale Unterschiede über REGION_FACTOR in lib/market-benchmark.ts. Abgleich siehe docs/preisquellen-2026-12.md. tests/mode-consistency.test.mjs hält Detail- und Schnellmodus zusammen. region_overrides_by_ags: optional eigene Sätze pro Landkreis (AGS).",
   "regions": {
     "BW": {
       "name": "Baden-Württemberg",
-      "stundensatz_helfer": 42,
-      "lkw_grundpauschale": 110,
+      "stundensatz_helfer": 43,
       "km_pauschale": 0.85,
-      "mindestauftrag": 280
+      "mindestauftrag": 350
     },
     "BY": {
       "name": "Bayern",
-      "stundensatz_helfer": 42,
-      "lkw_grundpauschale": 110,
+      "stundensatz_helfer": 43,
       "km_pauschale": 0.85,
-      "mindestauftrag": 280
+      "mindestauftrag": 350
     },
     "BE": {
       "name": "Berlin",
-      "stundensatz_helfer": 42,
-      "lkw_grundpauschale": 110,
+      "stundensatz_helfer": 43,
       "km_pauschale": 0.85,
-      "mindestauftrag": 280
+      "mindestauftrag": 350
     },
     "BB": {
       "name": "Brandenburg",
-      "stundensatz_helfer": 42,
-      "lkw_grundpauschale": 110,
+      "stundensatz_helfer": 43,
       "km_pauschale": 0.85,
-      "mindestauftrag": 280
+      "mindestauftrag": 350
     },
     "HB": {
       "name": "Bremen",
-      "stundensatz_helfer": 42,
-      "lkw_grundpauschale": 110,
+      "stundensatz_helfer": 43,
       "km_pauschale": 0.85,
-      "mindestauftrag": 280
+      "mindestauftrag": 350
     },
     "HH": {
       "name": "Hamburg",
-      "stundensatz_helfer": 42,
-      "lkw_grundpauschale": 110,
+      "stundensatz_helfer": 43,
       "km_pauschale": 0.85,
-      "mindestauftrag": 280
+      "mindestauftrag": 350
     },
     "HE": {
       "name": "Hessen",
-      "stundensatz_helfer": 45,
-      "lkw_grundpauschale": 120,
-      "km_pauschale": 0.9,
-      "mindestauftrag": 300
+      "stundensatz_helfer": 43,
+      "km_pauschale": 0.85,
+      "mindestauftrag": 350
     },
     "MV": {
       "name": "Mecklenburg-Vorpommern",
-      "stundensatz_helfer": 42,
-      "lkw_grundpauschale": 110,
+      "stundensatz_helfer": 43,
       "km_pauschale": 0.85,
-      "mindestauftrag": 280
+      "mindestauftrag": 350
     },
     "NI": {
       "name": "Niedersachsen",
-      "stundensatz_helfer": 42,
-      "lkw_grundpauschale": 110,
+      "stundensatz_helfer": 43,
       "km_pauschale": 0.85,
-      "mindestauftrag": 280
+      "mindestauftrag": 350
     },
     "NW": {
       "name": "Nordrhein-Westfalen",
-      "stundensatz_helfer": 42,
-      "lkw_grundpauschale": 110,
+      "stundensatz_helfer": 43,
       "km_pauschale": 0.85,
-      "mindestauftrag": 280
+      "mindestauftrag": 350
     },
     "RP": {
       "name": "Rheinland-Pfalz",
-      "stundensatz_helfer": 42,
-      "lkw_grundpauschale": 110,
+      "stundensatz_helfer": 43,
       "km_pauschale": 0.85,
-      "mindestauftrag": 280
+      "mindestauftrag": 350
     },
     "SL": {
       "name": "Saarland",
-      "stundensatz_helfer": 42,
-      "lkw_grundpauschale": 110,
+      "stundensatz_helfer": 43,
       "km_pauschale": 0.85,
-      "mindestauftrag": 280
+      "mindestauftrag": 350
     },
     "SN": {
       "name": "Sachsen",
-      "stundensatz_helfer": 42,
-      "lkw_grundpauschale": 110,
+      "stundensatz_helfer": 43,
       "km_pauschale": 0.85,
-      "mindestauftrag": 280
+      "mindestauftrag": 350
     },
     "ST": {
       "name": "Sachsen-Anhalt",
-      "stundensatz_helfer": 42,
-      "lkw_grundpauschale": 110,
+      "stundensatz_helfer": 43,
       "km_pauschale": 0.85,
-      "mindestauftrag": 280
+      "mindestauftrag": 350
     },
     "SH": {
       "name": "Schleswig-Holstein",
-      "stundensatz_helfer": 42,
-      "lkw_grundpauschale": 110,
+      "stundensatz_helfer": 43,
       "km_pauschale": 0.85,
-      "mindestauftrag": 280
+      "mindestauftrag": 350
     },
     "TH": {
       "name": "Thüringen",
-      "stundensatz_helfer": 42,
-      "lkw_grundpauschale": 110,
+      "stundensatz_helfer": 43,
       "km_pauschale": 0.85,
-      "mindestauftrag": 280
+      "mindestauftrag": 350
     },
     "DEFAULT": {
       "name": "Deutschland (Standard)",
-      "stundensatz_helfer": 42,
-      "lkw_grundpauschale": 110,
+      "stundensatz_helfer": 43,
       "km_pauschale": 0.85,
-      "mindestauftrag": 280
+      "mindestauftrag": 350
     }
   },
   "region_overrides_by_ags": {},
@@ -188,15 +171,15 @@
     "einpackservice_teilweise": 0.15,
     "auspackservice": 0.15,
     "moebelmontage": 0.2,
-    "kueche_demontage_montage": 350,
+    "kueche_demontage_montage": 500,
     "elektrogeraete_anschluss": 60,
-    "halteverbot_beantragen": 80,
+    "halteverbot_beantragen": 120,
     "verpackungsmaterial_lieferung": 0.08,
-    "entruempelung_pro_m3": 40,
-    "zwischenlagerung_pro_tag_pro_m3": 2.5,
+    "zwischenlagerung_pro_tag_pro_m3": 1,
     "reinigung_alte_wohnung": 200,
     "moebellift": 250,
-    "transportversicherung_promille": 2.5
+    "transportversicherung_warenwert_pro_m3": 1000,
+    "transportversicherung_promille_warenwert": 3
   },
   "kueche_laufmeter": {
     "bis_2m": 150,
@@ -205,10 +188,27 @@
     "ueber_4m": 500
   },
   "puffer_prozent": 15,
-  "anzahl_helfer_basis": 2,
   "mindestzeit_stunden": 3,
-  "korridor_unten": 0.9,
-  "korridor_oben": 1.15,
+  "korridor_unten": 0.85,
+  "korridor_oben": 1.25,
   "rundung_euro": 50,
-  "volumen_m3_fuer_dritter_helfer": 35
+  "lkw_grundpauschale": [
+    {
+      "bis_m3": 20,
+      "preis": 110
+    },
+    {
+      "bis_m3": 45,
+      "preis": 170
+    },
+    {
+      "bis_m3": null,
+      "preis": 240
+    }
+  ],
+  "fahrzeit": {
+    "kmh": 70,
+    "personen": 2
+  },
+  "handhabung_faktor": 1.4
 }

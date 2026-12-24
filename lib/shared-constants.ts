@@ -43,47 +43,25 @@ export function estimateVolumeFromQuickInput(
   return Math.round(Math.min(VOLUME_MAX_M3, Math.max(VOLUME_MIN_M3, raw)) * 10) / 10;
 }
 
-// ── Helfer-Schwelle ──
+// ── Team und Arbeitszeit ──
 
-export const HELFER_VOLUMEN_SCHWELLE_M3 = 35;
+/** Laden, Tragen und Entladen einschließlich Ab- und Aufbau einfacher Möbel. */
+export const PERSON_HOURS_PER_M3 = 0.55;
+
+export function teamSizeForVolume(volumenM3: number): number {
+  if (volumenM3 < 20) return 2;
+  if (volumenM3 < 45) return 3;
+  if (volumenM3 < 80) return 4;
+  return 5;
+}
+
+// ── Entrümpelung ──
+
+/** Preisspanne einer Firma je m³. Gilt für den Entrümpelungsrechner und die Zusatzleistung im Detailmodus. */
+export const ENTRUEMPELUNG_PRO_M3: [number, number] = [80, 160];
 
 // ── Rundung ──
 
 export function roundTo50(value: number): number {
   return Math.round(value / 50) * 50;
-}
-
-// ── DIY-Kostenschätzung ──
-
-export const DIY_LKW_MIETE: [number, number][] = [
-  [10, 150],
-  [20, 220],
-  [35, 320],
-];
-export const DIY_LKW_MIETE_MAX = 420;
-
-export const DIY_KRAFTSTOFF_PRO_KM = 0.35;
-export const DIY_HELFER_VERPFLEGUNG = 25;
-
-export function estimateDiyLkwMiete(volumenM3: number): number {
-  for (const [maxVol, preis] of DIY_LKW_MIETE) {
-    if (volumenM3 <= maxVol) return preis;
-  }
-  return DIY_LKW_MIETE_MAX;
-}
-
-export function estimateDiyKosten(
-  volumenM3: number,
-  km: number,
-  helfer: number,
-): { lkwMiete: number; kraftstoff: number; helferVerpflegung: number; gesamt: number } {
-  const lkwMiete = estimateDiyLkwMiete(volumenM3);
-  const kraftstoff = Math.round(km * 2 * DIY_KRAFTSTOFF_PRO_KM);
-  const helferVerpflegung = helfer * DIY_HELFER_VERPFLEGUNG;
-  return {
-    lkwMiete,
-    kraftstoff,
-    helferVerpflegung,
-    gesamt: lkwMiete + kraftstoff + helferVerpflegung,
-  };
 }

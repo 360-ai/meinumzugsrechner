@@ -1,4 +1,4 @@
-import { HELFER_VOLUMEN_SCHWELLE_M3, estimateVolumeFromQuickInput, roundTo50 } from "./shared-constants";
+import { PERSON_HOURS_PER_M3, teamSizeForVolume, estimateVolumeFromQuickInput, roundTo50 } from "./shared-constants";
 import type { BundeslandCode, HaushaltGroesse } from "./types";
 
 export type BenchmarkDistanceClass = "local" | "regional" | "long_distance";
@@ -16,7 +16,7 @@ export type MarketBenchmarkResult = {
   modelNotice: string;
   korridorUnten: number;
   korridorOben: number;
-  netto: number;
+  mittelwert: number;
   volumenM3Schaetzung: number;
   helfer: number;
   gesamtMinuten: number;
@@ -27,32 +27,39 @@ export type MarketBenchmarkResult = {
 
 const SIZE_ORDER: BenchmarkSizeClass[] = ["1_room", "2_rooms", "3_rooms", "4_rooms", "house"];
 
+/**
+ * Preisbänder in Euro (Endpreis für Privatkunden) an den Stützpunkten 50, 200 und 400 km.
+ * Abgeglichen im Dezember 2026 mit veröffentlichten Preisspannen, siehe docs/preisquellen-2026-12.md.
+ */
 const BENCHMARK_RANGES: Record<
   BenchmarkDistanceClass,
   Record<BenchmarkSizeClass, [number, number]>
 > = {
   local: {
-    "1_room": [400, 700],
-    "2_rooms": [600, 1000],
-    "3_rooms": [900, 1500],
-    "4_rooms": [1200, 2000],
-    house: [2000, 3500],
+    "1_room": [450, 900],
+    "2_rooms": [750, 1400],
+    "3_rooms": [1000, 1900],
+    "4_rooms": [1500, 2700],
+    house: [2200, 4000],
   },
   regional: {
-    "1_room": [700, 1200],
-    "2_rooms": [1000, 1800],
-    "3_rooms": [1300, 2200],
-    "4_rooms": [1900, 3200],
-    house: [3200, 5500],
+    "1_room": [700, 1300],
+    "2_rooms": [1100, 2000],
+    "3_rooms": [1500, 2700],
+    "4_rooms": [2100, 3700],
+    house: [2900, 5300],
   },
   long_distance: {
-    "1_room": [1200, 2000],
-    "2_rooms": [1800, 3000],
-    "3_rooms": [2500, 4500],
-    "4_rooms": [3500, 6000],
-    house: [5500, 9500],
+    "1_room": [1100, 2000],
+    "2_rooms": [1600, 2900],
+    "3_rooms": [2000, 3700],
+    "4_rooms": [2700, 4700],
+    house: [3700, 6600],
   },
 };
+
+/** Ab 400 km steigt der Preis je Kilometer nur noch halb so stark (weniger Fixanteil, bessere Auslastung). */
+const LONG_DISTANCE_SLOPE = 0.5;
 
 const HOUSEHOLD_FACTOR: Record<HaushaltGroesse, number> = {
   "1": 0.92,
@@ -61,7 +68,8 @@ const HOUSEHOLD_FACTOR: Record<HaushaltGroesse, number> = {
   "5plus": 1.2,
 };
 
-const REGION_FACTOR: Partial<Record<BundeslandCode, number>> = {
+/** Pauschale Annahme je Bundesland. Gilt für Schnell- und Detailmodus. */
+export const REGION_FACTOR: Partial<Record<BundeslandCode, number>> = {
   BW: 1.06,
   BY: 1.06,
   BE: 1.04,
@@ -82,9 +90,9 @@ function distanceClass(km: number): BenchmarkDistanceClass {
   return "long_distance";
 }
 
-// Engineering assumptions, not empirically validated market anchors.
+// Technische Stützpunkte für die Interpolation zwischen den Wohnungsgrößen.
 const AREA_ANCHORS = [30, 55, 75, 100, 130];
-export const QUICK_MODEL_NOTICE = "Vorläufige Modellschätzung, kein geprüftes aktuelles Marktangebot. Etagen, Zugänge, Termin und Zusatzleistungen sind im Schnellmodus nicht berücksichtigt. Holen Sie individuelle Angebote ein.";
+export const QUICK_MODEL_NOTICE = "Unverbindlicher Richtwert, kein Angebot. Etage, Zugang, Termin und Zusatzleistungen fragt die Schnellschätzung nicht ab. Sie können den Preis deutlich verändern.";
 
 function sizePosition(area: number, rooms: number): number {
   let areaPosition = 4 + Math.max(0, area - 130) / 30;
@@ -122,14 +130,15 @@ export function estimateMarketBenchmark(input: MarketBenchmarkInput): MarketBenc
   const position = sizePosition(input.wohnflaecheM2, input.zimmer);
   const sizeClass = SIZE_ORDER[Math.min(4, Math.ceil(position))];
   const dc = distanceClass(input.km);
-  // Existing ranges now anchor 50, 200 and 600 km. Above 600 km the same slope continues.
   const from = rangeForSize(input.km <= 200 ? "local" : "regional", position);
   const to = rangeForSize(input.km <= 200 ? "regional" : "long_distance", position);
-  const distanceFraction = input.km <= 200 ? Math.max(0, input.km - 50) / 150 : (input.km - 200) / 400;
+  const distanceFraction = input.km <= 200
+    ? Math.max(0, input.km - 50) / 150
+    : Math.min(1, (input.km - 200) / 200) + Math.max(0, input.km - 400) / 200 * LONG_DISTANCE_SLOPE;
   const [baseLow, baseHigh] = from.map((value, i) => value + (to[i] - value) * distanceFraction);
   const extrapolated = position > 4 || input.km > 600;
   const modelNotice = QUICK_MODEL_NOTICE + (extrapolated
-    ? " Für mehr als 130 m², mehr als 5 Zimmer oder über 600 km wird das Modell fortgeschrieben. Dafür fehlen belegte Preisgrundlagen; die Unsicherheit ist besonders hoch."
+    ? " Bei mehr als 130 m², mehr als 5 Zimmern oder über 600 km ist die Unsicherheit besonders hoch. Lassen Sie den Umfang hier vor Ort oder per Video aufnehmen."
     : "");
   const householdFactor = HOUSEHOLD_FACTOR[input.haushaltGroesse] ?? 1;
   const regionFactor = REGION_FACTOR[input.bundesland] ?? 1;
@@ -137,15 +146,15 @@ export function estimateMarketBenchmark(input: MarketBenchmarkInput): MarketBenc
   const korridorUnten = roundTo50(baseLow * factor);
   const korridorOben = Math.max(korridorUnten + 50, roundTo50(baseHigh * factor));
   const volumenM3Schaetzung = estimateBenchmarkVolume(input);
-  const helfer = volumenM3Schaetzung >= HELFER_VOLUMEN_SCHWELLE_M3 || sizeClass === "house" ? 3 : 2;
-  const zeitStunden = Math.round(Math.max(3, volumenM3Schaetzung / 7.5) * 100) / 100;
+  const helfer = teamSizeForVolume(volumenM3Schaetzung);
+  const zeitStunden = Math.round(Math.max(3, (volumenM3Schaetzung * PERSON_HOURS_PER_M3) / helfer) * 10) / 10;
   const gesamtMinuten = Math.round(zeitStunden * 60 * helfer);
 
   return {
     modelNotice,
     korridorUnten,
     korridorOben,
-    netto: Math.round((korridorUnten + korridorOben) / 2),
+    mittelwert: Math.round((korridorUnten + korridorOben) / 2),
     volumenM3Schaetzung,
     helfer,
     gesamtMinuten,

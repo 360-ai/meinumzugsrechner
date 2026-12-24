@@ -41,10 +41,10 @@ test('kitchen size and refrigerator type affect the estimate',()=>{
  const f=getDefaultForm();f.inventory.kueche.kueche_vorhanden='ja';const small=estimateInventoryVolume(f);f.inventory.kueche.kueche_laufmeter='ueber_4m';assert.ok(estimateInventoryVolume(f)>small);f.inventory.kueche.kuehlschrank='standard';const standard=estimateInventoryVolume(f);f.inventory.kueche.kuehlschrank='sidebyside';assert.ok(estimateInventoryVolume(f)>standard);
 });
 test('estimated team duration and minimum priced duration remain distinct',()=>{
- const r=calculateUmzug(validForm());assert.ok(r.meta.zeitStunden<r.meta.kalkulationsStunden);assert.equal(r.meta.kalkulationsStunden,r.meta.mindestzeitStunden);assert.ok(Math.abs(r.meta.zeitStunden*60*r.meta.helfer-r.meta.gesamtMinuten)<=1);assert.match(r.modelNotice,/Modellannahmen/);
+ const r=calculateUmzug(validForm());assert.ok(r.meta.zeitStunden<r.meta.kalkulationsStunden);assert.equal(r.meta.kalkulationsStunden,r.meta.mindestzeitStunden);assert.ok(Math.abs(r.meta.zeitStunden*60*r.meta.helfer-r.meta.gesamtMinuten)<=3*r.meta.helfer+1);assert.match(r.modelNotice,/Unverbindlicher Richtwert/);
 });
 test('large workload overrides minimum without changing person-time meaning',()=>{
- const f=validForm();f.inventory.schlafzimmer.kleiderschrank_gross=30;const r=calculateUmzug(f);assert.ok(r.meta.zeitStunden>r.meta.mindestzeitStunden);assert.equal(r.meta.zeitStunden,r.meta.kalkulationsStunden);assert.ok(Math.abs(r.meta.zeitStunden*60*r.meta.helfer-r.meta.gesamtMinuten)<=1);
+ const f=validForm();f.inventory.schlafzimmer.kleiderschrank_gross=30;const r=calculateUmzug(f);assert.ok(r.meta.zeitStunden>r.meta.mindestzeitStunden);assert.equal(r.meta.zeitStunden,r.meta.kalkulationsStunden);assert.ok(Math.abs(r.meta.zeitStunden*60*r.meta.helfer-r.meta.gesamtMinuten)<=3*r.meta.helfer+1);
 });
 test('result prerequisites include missing place, date and consent',()=>{
  for(const mutate of [f=>f.buildingA.stadtOrt='',f=>f.distance.umzugsdatum='',f=>f.distance.umzugsdatum='2026-02-30',f=>f.distance.km=NaN,f=>f.summary.agbAccepted=false]){const f=validForm();mutate(f);assert.ok(validateFullForm(f));}

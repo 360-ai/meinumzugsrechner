@@ -134,7 +134,7 @@ export function sanitizeUmzugForm(raw: unknown): UmzugFormData {
       gebaeudetyp: pick<GebaeudeTyp>(b.gebaeudetyp, GEB, d.buildingB.gebaeudetyp),
     },
     distance: {
-      km: clampFloatNonNeg(dist.km, 50_000),
+      km: clampFloatNonNeg(dist.km, 2_000),
       umzugsdatum,
     },
     inventory: {
@@ -186,14 +186,14 @@ export function sanitizeUmzugForm(raw: unknown): UmzugFormData {
       const qe = sum.quickEstimate;
       if (qe && typeof qe === "object") {
         const q = qe as Record<string, unknown>;
-        const m2 = clampFloatNonNeg(q.wohnflaecheM2, 2000);
-        const zi = clampInt(q.zimmer, 1, 20);
+        const m2 = clampFloatNonNeg(q.wohnflaecheM2, 500);
+        const zi = clampInt(q.zimmer, 1, 15);
         const hh = pick<HaushaltGroesse>(q.haushaltGroesse, HAUSHALT, "2");
         if (m2 >= 10 && zi >= 1) {
           return {
             nutzungsart,
             agbAccepted,
-            quickEstimate: { wohnflaecheM2: Math.min(m2, 800), zimmer: zi, haushaltGroesse: hh },
+            quickEstimate: { wohnflaecheM2: m2, zimmer: zi, haushaltGroesse: hh },
           };
         }
       }

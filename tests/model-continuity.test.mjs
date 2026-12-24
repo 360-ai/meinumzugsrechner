@@ -24,7 +24,7 @@ const { buildMailtoLink } = jiti('../lib/export-summary.ts');
 const base = { bundesland: 'HE', wohnflaecheM2: 75, zimmer: 3, haushaltGroesse: '2', km: 50 };
 const estimate = changes => estimateMarketBenchmark({ ...base, ...changes });
 test('technical distance anchors retain documented ranges', () => {
-  for (const [km, low, high] of [[50,900,1500],[200,1300,2200],[600,2500,4500]]) {
+  for (const [km, low, high] of [[50,1000,1900],[200,1500,2700],[400,2000,3700],[600,2250,4200]]) {
     const r=estimate({km}); assert.deepEqual([r.korridorUnten,r.korridorOben],[low,high]);
   }
 });

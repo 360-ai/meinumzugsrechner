@@ -97,7 +97,7 @@ test("quick exports mark unasked details as unknown instead of exporting default
   assert.doesNotMatch(url.searchParams.get("body"), /2026-10-14|Erdgeschoss/);
 });
 
-for (const capacity of [10, 16, 30, 45]) {
+for (const capacity of [10, 16, 35, 50]) {
   test(`truck capacity ${capacity} respects fractional overflow`, () => {
     const exact = estimateTruckTrips(capacity).find(e => e.truck.m3 === capacity);
     const overflow = estimateTruckTrips(capacity + 0.1).find(e => e.truck.m3 === capacity);

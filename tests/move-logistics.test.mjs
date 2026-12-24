@@ -28,8 +28,8 @@ test("uses one shared truck table for all calculator views", () => {
     [
       ["Sprinter", 10, "B"],
       ["Transporter 3,5t", 16, "B"],
-      ["LKW 7,5t", 30, "C1"],
-      ["LKW 12t", 45, "C"],
+      ["LKW 7,5t", 35, "C1"],
+      ["LKW 12t", 50, "C"],
     ],
   );
 });
@@ -42,20 +42,20 @@ test("calculates truck trips from the shared vehicle capacities", () => {
     [
       ["Sprinter", 4],
       ["Transporter 3,5t", 2],
-      ["LKW 7,5t", 2],
+      ["LKW 7,5t", 1],
       ["LKW 12t", 1],
     ],
   );
 });
 
 test("room based volume estimates keep growing up to large homes", () => {
-  assert.equal(describeRoomSelection(6).volumeM3, 65);
+  assert.equal(describeRoomSelection(6).volumeM3, 72);
   assert.ok(describeRoomSelection(15).volumeM3 > describeRoomSelection(6).volumeM3);
 });
 
 test("volume descriptions do not recommend an impossible one-trip truck", () => {
-  const description = describeVolume(32);
+  const description = describeVolume(38);
 
   assert.equal(description.vehicleLabel, "1x LKW 12t oder 2x LKW 7,5t");
-  assert.equal(description.cartonRange, "ca. 65-80 Kartons plus M\u00f6bel");
+  assert.equal(description.cartonRange, "ca. 50 bis 75 Kartons plus M\u00f6bel");
 });

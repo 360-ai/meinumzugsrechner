@@ -53,36 +53,35 @@ export const MOVING_TRUCKS: MovingTruck[] = [
     m3: 16,
     fsk: "B",
     color: "#0088CC",
-    label: "1-2-Zi.-Wohnung",
+    label: "1- bis 2-Zi.-Wohnung",
     example: "Paar oder kleiner Haushalt",
   },
   {
     name: "LKW 7,5t",
-    m3: 30,
+    m3: 35,
     fsk: "C1",
     color: "#FF7700",
-    label: "2-3-Zi.-Wohnung",
+    label: "2- bis 3-Zi.-Wohnung",
     example: "Familie, mehr Möbel",
   },
   {
     name: "LKW 12t",
-    m3: 45,
+    m3: 50,
     fsk: "C",
     color: "#0D2137",
-    label: "3-4-Zi.-Wohnung",
+    label: "3- bis 4-Zi.-Wohnung",
     example: "Großer Haushalt",
   },
 ];
 
-// Haushalt-Faktoren jetzt zentral in shared-constants.ts
-
+/** Typisches Volumen je Zimmerzahl, passend zur Schnellschätzung im Umzugskosten-Rechner. */
 const ROOM_VOLUME_M3: Record<number, number> = {
-  1: 8,
-  2: 16,
-  3: 28,
-  4: 38,
-  5: 50,
-  6: 65,
+  1: 11,
+  2: 23,
+  3: 34,
+  4: 48,
+  5: 60,
+  6: 72,
 };
 
 function normalizeVolume(volumenM3: number): number {
@@ -140,8 +139,8 @@ export function describeRoomSelection(zimmer: number): RoomSelectionDescription 
   if (rooms <= 1) {
     return {
       volumeM3,
-      example: "WG-Zimmer oder kleines Studio",
-      details: "Bett, Schreibtisch, wenige Regale und ca. 15-30 Kartons",
+      example: "WG-Zimmer oder 1-Zimmer-Wohnung",
+      details: "Bett, Schreibtisch, wenige Regale und Kartons",
     };
   }
 
@@ -149,7 +148,7 @@ export function describeRoomSelection(zimmer: number): RoomSelectionDescription 
     return {
       volumeM3,
       example: "Single- oder Paar-Haushalt",
-      details: "Wohn-/Schlafbereich, Küche, erste größere Möbel und ca. 30-45 Kartons",
+      details: "Wohn-/Schlafbereich, Küche, erste größere Möbel",
     };
   }
 
@@ -157,7 +156,7 @@ export function describeRoomSelection(zimmer: number): RoomSelectionDescription 
     return {
       volumeM3,
       example: "klassische 3-Zimmer-Wohnung",
-      details: "Wohnzimmer, Schlafzimmer, Büro/Kinderzimmer und ca. 45-65 Kartons",
+      details: "Wohnzimmer, Schlafzimmer, Büro oder Kinderzimmer",
     };
   }
 
@@ -165,7 +164,7 @@ export function describeRoomSelection(zimmer: number): RoomSelectionDescription 
     return {
       volumeM3,
       example: "Familienwohnung mit mehreren Schränken",
-      details: "Wohnzimmer, Schlafzimmer, 1-2 Kinder-/Arbeitszimmer, Keller oft relevant",
+      details: "Wohnzimmer, Schlafzimmer, 1 bis 2 Kinder- oder Arbeitszimmer, Keller oft relevant",
     };
   }
 
@@ -173,7 +172,7 @@ export function describeRoomSelection(zimmer: number): RoomSelectionDescription 
     return {
       volumeM3,
       example: "große Wohnung oder kleines Haus",
-      details: "Mehrere Schlaf-/Arbeitszimmer, viel Stauraum und ca. 80-110 Kartons",
+      details: "Mehrere Schlaf-/Arbeitszimmer, viel Stauraum",
     };
   }
 
@@ -181,7 +180,7 @@ export function describeRoomSelection(zimmer: number): RoomSelectionDescription 
     return {
       volumeM3,
       example: "Haus oder sehr großer Haushalt",
-      details: "Viele Möbel, Keller/Garage/Garten möglich und oft 110+ Kartons",
+      details: "Viele Möbel, Keller/Garage/Garten möglich",
     };
   }
 
@@ -196,19 +195,19 @@ export function describeVolume(volumenM3: number): VolumeDescription {
   const volume = normalizeVolume(volumenM3);
   const vehicleLabel = vehicleLabelForVolume(volume);
 
-  if (volume <= 10) {
+  if (volume <= 8) {
     return {
       bandLabel: "WG-Zimmer oder kleines Studio",
-      cartonRange: "ca. 15-30 Kartons plus wenige Möbel",
+      cartonRange: "ca. 10 bis 20 Kartons plus wenige Möbel",
       vehicleLabel,
       note: "Meist überschaubar, aber sperrige Einzelstücke können trotzdem mehr Platz brauchen.",
     };
   }
 
-  if (volume <= 18) {
+  if (volume <= 16) {
     return {
       bandLabel: "1-Zimmer-Wohnung",
-      cartonRange: "ca. 30-45 Kartons plus Möbel",
+      cartonRange: "ca. 20 bis 35 Kartons plus Möbel",
       vehicleLabel,
       note: "Typisch für einen Single-Haushalt mit normaler Möblierung.",
     };
@@ -217,7 +216,7 @@ export function describeVolume(volumenM3: number): VolumeDescription {
   if (volume <= 28) {
     return {
       bandLabel: "2-Zimmer-Wohnung",
-      cartonRange: "ca. 45-65 Kartons plus Möbel",
+      cartonRange: "ca. 35 bis 55 Kartons plus Möbel",
       vehicleLabel,
       note: "Passt häufig zu einem Paar-Haushalt oder einer gut gefüllten kleineren Wohnung.",
     };
@@ -226,16 +225,16 @@ export function describeVolume(volumenM3: number): VolumeDescription {
   if (volume <= 40) {
     return {
       bandLabel: "3-Zimmer-Wohnung",
-      cartonRange: "ca. 65-80 Kartons plus Möbel",
+      cartonRange: "ca. 50 bis 75 Kartons plus Möbel",
       vehicleLabel,
       note: "Typischer Bereich für kleine Familien oder Haushalte mit mehreren großen Möbeln.",
     };
   }
 
-  if (volume <= 55) {
+  if (volume <= 54) {
     return {
       bandLabel: "4-Zimmer-Wohnung",
-      cartonRange: "ca. 80-110 Kartons plus Möbel",
+      cartonRange: "ca. 75 bis 110 Kartons plus Möbel",
       vehicleLabel,
       note: "Hier werden Keller, Kinderzimmer oder Homeoffice beim Platzbedarf schnell relevant.",
     };
@@ -244,7 +243,7 @@ export function describeVolume(volumenM3: number): VolumeDescription {
   if (volume <= 70) {
     return {
       bandLabel: "Haus oder 5+ Zimmer",
-      cartonRange: "ca. 110-140 Kartons plus Möbel",
+      cartonRange: "ca. 100 bis 140 Kartons plus Möbel",
       vehicleLabel,
       note: "Bei Haus, Garage oder Garten lohnt sich meist eine genauere Inventaraufnahme.",
     };
@@ -252,7 +251,7 @@ export function describeVolume(volumenM3: number): VolumeDescription {
 
   return {
     bandLabel: "großes Haus mit viel Inventar",
-    cartonRange: "ca. 140+ Kartons plus Möbel",
+    cartonRange: "über 140 Kartons plus Möbel",
     vehicleLabel,
     note: "Das ist ein großer Umzug; Sonderflächen wie Keller, Dachboden und Garage sollten genau geprüft werden.",
   };
