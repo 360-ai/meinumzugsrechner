@@ -1,3 +1,4 @@
+import { TrackedTool } from "@/components/TrackedTool";
 import { EntruempelungsRechner } from "@/components/EntruempelungsRechner";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
@@ -75,7 +76,7 @@ export default function EntruempelungsRechnerPage() {
         </div>
 
         {/* Rechner */}
-        <EntruempelungsRechner />
+        <TrackedTool tool="clearance"><EntruempelungsRechner /></TrackedTool>
 
         {/* Tipps + FAQ + CTA */}
         <div className="mt-8 space-y-6">
@@ -104,6 +105,8 @@ export default function EntruempelungsRechnerPage() {
               Anzeige, Raum Baden-Württemberg:{" "}
               <a
                 href="https://www.fritsch-haushaltsaufloesung.de/"
+                data-umami-event="partner_click"
+                data-umami-event-partner="fritsch"
                 target="_blank"
                 rel="noopener noreferrer sponsored"
                 className="font-medium text-[#0088CC] hover:underline"

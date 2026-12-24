@@ -1,7 +1,7 @@
 "use client";
 
 import { calculateUmzug } from "@/lib/calculate";
-import { trackCalculatorEvent } from "@/lib/calculator-analytics";
+import { trackAction, trackCalculatorEvent } from "@/lib/calculator-analytics";
 import { buildMailtoLink } from "@/lib/export-summary";
 import { STORAGE_KEY } from "@/lib/form-defaults";
 import { sanitizeUmzugForm } from "@/lib/form-sanitize";
@@ -78,7 +78,7 @@ function OfferCheck({ mailto }: { mailto: string }) {
         <li>Liegt ein Angebot weit unter dem Rahmen, fragen Sie nach, was fehlt.</li>
       </ul>
       <div className="flex flex-wrap gap-3">
-        <a href={mailto} className={BUTTON_OUTLINE}>E-Mail-Vorlage öffnen</a>
+        <a href={mailto} onClick={() => trackAction("offer_mail")} className={BUTTON_OUTLINE}>E-Mail-Vorlage öffnen</a>
         <Link href="/ratgeber/umzugsfirma-finden/" className="self-center font-medium text-[#0088CC] hover:underline">
           Seriöse Umzugsfirma erkennen
         </Link>
@@ -96,7 +96,7 @@ function ClearancePartners({ form }: { form: UmzugFormData }) {
       <p className="text-xs">Anzeige</p>
       {partners.map((p) => (
         <p key={p.id}>
-          <a href={p.url} target="_blank" rel="noopener noreferrer sponsored" className="font-bold text-[#0088CC] hover:underline">{p.name}</a>
+          <a href={p.url} data-umami-event="partner_click" data-umami-event-partner={p.id} target="_blank" rel="noopener noreferrer sponsored" className="font-bold text-[#0088CC] hover:underline">{p.name}</a>
           <span className="block">{p.tagline}</span>
         </p>
       ))}
@@ -250,6 +250,9 @@ function AffiliateProdukte() {
           <li key={p.name}>
             <a
               href={p.href}
+              data-umami-event="affiliate_click"
+              data-umami-event-product={p.name}
+              data-umami-event-place="ergebnis"
               target="_blank"
               rel="noopener noreferrer sponsored"
               className="block h-full rounded-xl border border-slate-200 p-4 hover:border-[#0088CC] hover:bg-[#FAFCFE]"

@@ -1,3 +1,4 @@
+import { TrackedTool } from "@/components/TrackedTool";
 import { JsonLd } from "@/components/JsonLd";
 import { VergleichClient } from "@/components/VergleichClient";
 import { webPageOnlySchema } from "@/lib/schema";
@@ -37,7 +38,7 @@ export default function VergleichPage() {
         </p>
       </div>
       <Suspense fallback={<p className="py-12 text-center text-[#5A7A8A]">Lädt…</p>}>
-        <VergleichClient />
+        <TrackedTool tool="compare"><VergleichClient /></TrackedTool>
       </Suspense>
     </div>
     </>

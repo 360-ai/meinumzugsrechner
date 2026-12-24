@@ -19,7 +19,7 @@ const { calculateUmzug } = jiti("../lib/calculate.ts");
 const { getDefaultForm } = jiti("../lib/form-defaults.ts");
 
 
-const {trackCalculatorEvent}=jiti('../lib/calculator-analytics.ts');
+const {trackCalculatorEvent,trackAction,trackToolUse}=jiti('../lib/calculator-analytics.ts');
 test('analytics sends only allowlisted categories and ignores local previews',async()=>{
  const old=global.window,enabled=process.env.NEXT_PUBLIC_CALCULATOR_EVENTS;const calls=[];
  try {
@@ -31,6 +31,8 @@ test('analytics sends only allowlisted categories and ignores local previews',as
  trackCalculatorEvent('calculator_result','quick',999);
  trackCalculatorEvent('private-address','detail');trackCalculatorEvent('calculator_start','secret-city');
  assert.deepEqual(calls,[['calculator_step',{mode:'detail',step:4}],['calculator_result',{mode:'quick'}]]);
+ trackAction('result_pdf');trackToolUse('truck');trackAction('secret');trackToolUse('secret');
+ assert.deepEqual(calls.splice(2),[['result_pdf',{}],['tool_use',{tool:'truck'}]]);
  process.env.NEXT_PUBLIC_CALCULATOR_EVENTS='false';trackCalculatorEvent('calculator_start','quick');assert.equal(calls.length,2);
  process.env.NEXT_PUBLIC_CALCULATOR_EVENTS='true';window.umami.track=()=>{throw Error('blocked')};assert.doesNotThrow(()=>trackCalculatorEvent('calculator_start','quick'));
  window.umami.track=()=>Promise.reject(Error('offline'));trackCalculatorEvent('calculator_start','quick');await new Promise(resolve=>setImmediate(resolve));

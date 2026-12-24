@@ -1,3 +1,4 @@
+import { TrackedTool } from "@/components/TrackedTool";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { LkwRechnerClient } from "@/components/LkwRechnerClient";
@@ -46,7 +47,7 @@ export default function LkwRechnerPage() {
           </p>
         </div>
         <Suspense fallback={<p className="py-12 text-center text-[#5A7A8A]">Lädt…</p>}>
-          <LkwRechnerClient />
+          <TrackedTool tool="truck"><LkwRechnerClient /></TrackedTool>
         </Suspense>
 
         <section className="mt-10 space-y-4">

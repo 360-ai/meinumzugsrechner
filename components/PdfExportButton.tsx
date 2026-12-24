@@ -1,5 +1,6 @@
 "use client";
 
+import { trackAction } from "@/lib/calculator-analytics";
 import { getExportSections } from "@/lib/export-summary";
 import { describeVolume } from "@/lib/move-logistics";
 import type { CalculateResult, UmzugFormData } from "@/lib/types";
@@ -88,6 +89,7 @@ export function PdfExportButton({ form, result }: Props) {
     addText("Fragen Sie zwei bis drei Umzugsunternehmen mit denselben Angaben an. Verbindlich ist erst deren schriftliches Angebot.");
 
     doc.save(pdfFilename(form));
+    trackAction("result_pdf");
   };
 
   return (

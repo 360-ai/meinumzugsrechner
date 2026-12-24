@@ -202,8 +202,11 @@ export default function MaterialtippsPage() {
                 <a
                   key={p.name}
                   href={p.href}
+                  data-umami-event="affiliate_click"
+                  data-umami-event-product={p.name}
+                  data-umami-event-place="materialtipps"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="noopener noreferrer sponsored"
                   className="group rounded-2xl border border-slate-100 bg-white p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-3"
                 >
                   <div className="flex items-start justify-between gap-2">

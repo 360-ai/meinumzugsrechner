@@ -140,7 +140,7 @@ export default function DatenschutzPage() {
         <Section num="7" title="Datensparsame Webanalyse mit Umami">
           <p>
             Diese Website nutzt die selbst gehostete Open-Source-Software <strong>Umami</strong> zur
-            statistischen Auswertung von Seitenaufrufen. Die Umami-Instanz wird von 360ai unter{" "}
+            statistischen Auswertung von Seitenaufrufen und einzelnen Nutzungsschritten. Die Umami-Instanz wird von 360ai unter{" "}
             <strong>stats.360-ai.org</strong> auf eigener Infrastruktur betrieben.
           </p>
           <p>
@@ -151,6 +151,12 @@ export default function DatenschutzPage() {
             Sitzungs- und Standortermittlung verarbeitet und nicht gespeichert. Ihre Eingaben im
             Umzugsrechner, Namen, E-Mail-Adressen oder andere direkte Identifikatoren werden nicht an Umami
             übermittelt.
+          </p>
+          <p>
+            Zusätzlich zählen wir, ob ein Rechner gestartet, welcher Schritt erreicht, eine Eingabe als
+            unvollständig gemeldet oder ein Ergebnis angezeigt wurde, ob ein PDF gespeichert oder die
+            E-Mail-Vorlage geöffnet wurde und welcher Amazon- oder Partnerlink angeklickt wurde. Übertragen
+            wird nur die jeweilige Kategorie, nicht der Inhalt Ihrer Eingaben und nicht der berechnete Preis.
           </p>
           <p>
             Es werden dabei keine Cookies gesetzt und keine Informationen im Browser gespeichert. Eine

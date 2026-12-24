@@ -34,7 +34,7 @@ export default function PartnerPage() {
         <ul className="mt-3 space-y-3 text-sm text-[#5A7A8A]">
           {listed.map((p) => (
             <li key={p.id}>
-              <a href={p.url} target="_blank" rel="noopener noreferrer sponsored" className="font-bold text-[#0088CC] hover:underline">{p.name}</a>
+              <a href={p.url} data-umami-event="partner_click" data-umami-event-partner={p.id} target="_blank" rel="noopener noreferrer sponsored" className="font-bold text-[#0088CC] hover:underline">{p.name}</a>
               <span className="block">{p.tagline}</span>
             </li>
           ))}

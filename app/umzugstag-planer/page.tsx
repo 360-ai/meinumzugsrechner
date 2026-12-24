@@ -1,3 +1,4 @@
+import { TrackedTool } from "@/components/TrackedTool";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { UmzugstagPlaner } from "@/components/UmzugstagPlaner";
@@ -75,7 +76,7 @@ export default function UmzugstagPlanerPage() {
         </div>
 
         {/* Planer */}
-        <UmzugstagPlaner />
+        <TrackedTool tool="moving_day"><UmzugstagPlaner /></TrackedTool>
 
         {/* Tipps */}
         <div className="mt-8 space-y-6">

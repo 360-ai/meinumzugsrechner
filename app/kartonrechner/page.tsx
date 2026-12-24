@@ -1,3 +1,4 @@
+import { TrackedTool } from "@/components/TrackedTool";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { KartonrechnerClient } from "@/components/KartonrechnerClient";
@@ -48,7 +49,7 @@ export default function KartonrechnerPage() {
           </p>
         </div>
         <Suspense fallback={<p className="py-12 text-center text-[#5A7A8A]">Lädt…</p>}>
-          <KartonrechnerClient />
+          <TrackedTool tool="carton"><KartonrechnerClient /></TrackedTool>
         </Suspense>
 
         <section className="mt-10 space-y-4">

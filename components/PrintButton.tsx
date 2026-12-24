@@ -1,5 +1,6 @@
 "use client";
 
+import { trackAction } from "@/lib/calculator-analytics";
 import type { GuideSection } from "@/lib/generateGuidePdf";
 
 type Props = {
@@ -11,6 +12,7 @@ type Props = {
 
 export function PrintButton({ title, category, categoryLabel, sections }: Props) {
   const handleClick = async () => {
+    trackAction("guide_pdf");
     if (sections && title && category && categoryLabel) {
       const { generateGuidePdf } = await import("@/lib/generateGuidePdf");
       generateGuidePdf(title, category, categoryLabel, sections);
