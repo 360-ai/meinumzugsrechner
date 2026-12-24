@@ -3,14 +3,13 @@
 import { trackCalculatorEvent } from "@/lib/calculator-analytics";
 import { useCalculatorTracking } from "@/lib/use-calculator-tracking";
 
-import landkreiseData from "@/data/landkreise.json";
 import { getDefaultForm, STORAGE_KEY } from "@/lib/form-defaults";
 import { prepareDetailForm } from "@/lib/detail-form";
 import { validateFullForm, validateStepForm } from "@/lib/form-validation";
 import type { BundeslandCode, UmzugFormData } from "@/lib/types";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
 import { MoebelZaehler } from "./MoebelZaehler";
 import { Stepper } from "./Stepper";
@@ -95,8 +94,6 @@ const BUNDESLAENDER: { value: BundeslandCode; label: string }[] = [
 
 const TOTAL_STEPS = 6;
 
-type Lk = { ags: string; name: string; bl: string };
-
 export function RechnerForm() {
   const router = useRouter();
   const trackInteraction = useCalculatorTracking("detail");
@@ -150,12 +147,6 @@ export function RechnerForm() {
       formTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 0);
   }, [step]);
-
-  const lkFor = useCallback((bl: BundeslandCode) => {
-    return (landkreiseData as Lk[]).filter(
-      (x) => x.bl === bl || x.ags === "00000",
-    );
-  }, []);
 
   useEffect(() => {
     if (!form.buildingB.gleicheStadt) return;
@@ -213,8 +204,6 @@ export function RechnerForm() {
     setStep((x) => Math.max(1, x - 1));
   };
 
-  const lkA = useMemo(() => lkFor(form.buildingA.bundesland), [form.buildingA.bundesland, lkFor]);
-  const lkB = useMemo(() => lkFor(form.buildingB.bundesland), [form.buildingB.bundesland, lkFor]);
 
   const goErgebnis = () => {
     setStorageError(null);
@@ -248,13 +237,14 @@ export function RechnerForm() {
             <p className="text-xs font-black uppercase tracking-wide text-[#0088CC]">
               Schritt 1 von 6 · Auszug
             </p>
-            <h1 className="mt-1 text-2xl font-black text-[#0D2137]">Gebäude A</h1>
+            <h2 className="mt-1 text-2xl font-black text-[#0D2137]">Auszugsadresse</h2>
             <p className="mt-1 text-sm text-[#5A7A8A]">
-              Alte Adresse, Zugang und Parkweg. Diese Angaben beschreiben den Startpunkt des Umzugs.
+              Wie kommt das Umzugsteam an Ihre alte Wohnung? Straße und Hausnummer brauchen wir nicht.
             </p>
           </div>
-          <label className="block text-sm font-medium">Bundesland</label>
+          <label htmlFor="rf-1" className="block text-sm font-medium">Bundesland</label>
           <select
+            id="rf-1"
             className="w-full rounded-md border border-slate-300 p-3 text-base"
             value={form.buildingA.bundesland}
             onChange={(e) =>
@@ -270,20 +260,9 @@ export function RechnerForm() {
               </option>
             ))}
           </select>
-          <label className="block text-sm font-medium">Landkreis / kreisfreie Stadt</label>
-          <select
-            className="w-full rounded-md border border-slate-300 p-3 text-base"
-            value={form.buildingA.landkreisAgs}
-            onChange={(e) => setA({ landkreisAgs: e.target.value })}
-          >
-            {lkA.map((l) => (
-              <option key={l.ags} value={l.ags}>
-                {l.name}
-              </option>
-            ))}
-          </select>
-          <label className="block text-sm font-medium">Stadt / Ort</label>
+          <label htmlFor="rf-3" className="block text-sm font-medium">Stadt / Ort</label>
           <input
+            id="rf-3"
             className="w-full rounded-md border border-slate-300 p-3 text-base"
             value={form.buildingA.stadtOrt}
             onChange={(e) => setA({ stadtOrt: e.target.value })}
@@ -307,9 +286,9 @@ export function RechnerForm() {
             <p className="text-xs font-black uppercase tracking-wide text-[#FF7700]">
               Schritt 2 von 6 · Einzug
             </p>
-            <h1 className="mt-1 text-2xl font-black text-[#0D2137]">Gebäude B</h1>
+            <h2 className="mt-1 text-2xl font-black text-[#0D2137]">Einzugsadresse</h2>
             <p className="mt-1 text-sm text-[#5A7A8A]">
-              Neue Adresse, Zugang und Parkweg. Ab hier geht es um den Zielort des Umzugs.
+              Dieselben Fragen für Ihre neue Wohnung.
             </p>
           </div>
           <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
@@ -318,12 +297,13 @@ export function RechnerForm() {
               checked={form.buildingB.gleicheStadt}
               onChange={(e) => setB({ gleicheStadt: e.target.checked })}
             />
-            <span className="text-sm font-medium">Selbe Stadt / Region wie Gebäude A</span>
+            <span className="text-sm font-medium">Neue Wohnung liegt im selben Ort</span>
           </label>
           {!form.buildingB.gleicheStadt && (
             <>
-              <label className="block text-sm font-medium">Bundesland</label>
+              <label htmlFor="rf-4" className="block text-sm font-medium">Bundesland</label>
               <select
+                id="rf-4"
                 className="w-full rounded-md border border-slate-300 p-3 text-base"
                 value={form.buildingB.bundesland}
                 onChange={(e) =>
@@ -339,20 +319,9 @@ export function RechnerForm() {
                   </option>
                 ))}
               </select>
-              <label className="block text-sm font-medium">Landkreis / kreisfreie Stadt</label>
-              <select
-                className="w-full rounded-md border border-slate-300 p-3 text-base"
-                value={form.buildingB.landkreisAgs}
-                onChange={(e) => setB({ landkreisAgs: e.target.value })}
-              >
-                {lkB.map((l) => (
-                  <option key={l.ags} value={l.ags}>
-                    {l.name}
-                  </option>
-                ))}
-              </select>
-              <label className="block text-sm font-medium">Stadt / Ort</label>
+              <label htmlFor="rf-6" className="block text-sm font-medium">Stadt / Ort</label>
               <input
+                id="rf-6"
                 className="w-full rounded-md border border-slate-300 p-3 text-base"
                 value={form.buildingB.stadtOrt}
                 onChange={(e) => setB({ stadtOrt: e.target.value })}
@@ -373,7 +342,7 @@ export function RechnerForm() {
 
       {step === 3 && (
         <section className="space-y-4">
-          <h1 className="text-xl font-semibold text-primary">Distanz & Termin</h1>
+          <h2 className="text-xl font-semibold text-primary">Distanz & Termin</h2>
           <label htmlFor="move-distance" className="block text-sm font-medium">Entfernung (km)</label>
           <input
             id="move-distance"
@@ -388,8 +357,8 @@ export function RechnerForm() {
               }))
             }
           />
-          <p className="text-sm text-muted">Kürzeste Fahrstrecke (z. B. laut Karten-App).</p>
-          <label htmlFor="move-date" className="block text-sm font-medium">Umzugsdatum</label>
+          <p className="text-sm text-muted">Einfache Fahrstrecke laut Karten-App. Die Rückfahrt des Umzugswagens rechnen wir mit ein.</p>
+          <label htmlFor="move-date" className="block text-sm font-medium">Umzugsdatum (optional)</label>
           <input
             id="move-date"
             type="date"
@@ -407,7 +376,7 @@ export function RechnerForm() {
 
       {step === 4 && (
         <section className="space-y-6">
-          <h1 className="text-xl font-semibold text-primary">Möbel & Inventar</h1>
+          <h2 className="text-xl font-semibold text-primary">Möbel & Inventar</h2>
           <CounterGroup
             title="Schlafzimmer"
             icon={<BedIcon />}
@@ -462,15 +431,15 @@ export function RechnerForm() {
             }
           />
           <div className="space-y-3 rounded-xl border border-slate-200 p-4">
-            <h2 className="flex items-center gap-2 font-semibold text-primary">
+            <h3 className="flex items-center gap-2 font-semibold text-primary">
               <span style={{ color: "#0088CC" }}><KitchenIcon /></span>
               Küche
-            </h2>
+            </h3>
             <RadioRow
               label="Einbauküche vorhanden?"
               value={form.inventory.kueche.kueche_vorhanden}
               options={[
-                { v: "ja", l: "Ja (Abbau + Aufbau)" },
+                { v: "ja", l: "Ja, zieht mit um" },
                 { v: "nein", l: "Nein" },
               ]}
               onChange={(v) =>
@@ -485,7 +454,8 @@ export function RechnerForm() {
             />
             {form.inventory.kueche.kueche_vorhanden === "ja" && (
               <select
-                className="w-full rounded-md border border-slate-300 p-2"
+                aria-label="Länge der Küchenzeile"
+                className="w-full rounded-md border border-slate-300 p-3 text-base"
                 value={form.inventory.kueche.kueche_laufmeter}
                 onChange={(e) =>
                   setForm((f) => ({
@@ -501,14 +471,15 @@ export function RechnerForm() {
                 }
               >
                 <option value="bis_2m">bis 2 m</option>
-                <option value="2_3m">2–3 m</option>
-                <option value="3_4m">3–4 m</option>
+                <option value="2_3m">2 bis 3 m</option>
+                <option value="3_4m">3 bis 4 m</option>
                 <option value="ueber_4m">über 4 m</option>
               </select>
             )}
-            <label className="block text-sm font-medium">Kühlschrank</label>
+            <label htmlFor="rf-7" className="block text-sm font-medium">Kühlschrank</label>
             <select
-              className="w-full rounded-md border border-slate-300 p-2"
+              id="rf-7"
+              className="w-full rounded-md border border-slate-300 p-3 text-base"
               value={form.inventory.kueche.kuehlschrank}
               onChange={(e) =>
                 setForm((f) => ({
@@ -618,10 +589,10 @@ export function RechnerForm() {
             }
           />
           <div className="space-y-3 rounded-xl border border-slate-200 p-4">
-            <h2 className="flex items-center gap-2 font-semibold text-primary">
+            <h3 className="flex items-center gap-2 font-semibold text-primary">
               <span style={{ color: "#0088CC" }}><WarehouseIcon /></span>
               Keller / Garage
-            </h2>
+            </h3>
             <CounterGroup
               title=""
               labelMap={{
@@ -642,9 +613,10 @@ export function RechnerForm() {
                 }))
               }
             />
-            <label className="block text-sm font-medium">Gartengeräte (Menge)</label>
+            <label htmlFor="rf-8" className="block text-sm font-medium">Gartengeräte (Menge)</label>
             <select
-              className="w-full rounded-md border border-slate-300 p-2"
+              id="rf-8"
+              className="w-full rounded-md border border-slate-300 p-3 text-base"
               value={form.inventory.gartengeraete}
               onChange={(e) =>
                 setForm((f) => ({
@@ -663,10 +635,10 @@ export function RechnerForm() {
             </select>
           </div>
           <div className="space-y-3 rounded-xl border border-slate-200 p-4">
-            <h2 className="flex items-center gap-2 font-semibold text-primary">
+            <h3 className="flex items-center gap-2 font-semibold text-primary">
               <span style={{ color: "#0088CC" }}><AlertIcon /></span>
               Sperrgut &amp; Besonderes
-            </h2>
+            </h3>
             <MoebelZaehler
               label="Klavier"
               value={form.inventory.sperrgut.klavier}
@@ -737,7 +709,8 @@ export function RechnerForm() {
             </label>
             {form.inventory.sperrgut.kunst_antik && (
               <input
-                className="w-full rounded-md border border-slate-300 p-2 text-sm"
+                className="w-full rounded-md border border-slate-300 p-3 text-base"
+                aria-label="Kurzbeschreibung Kunst oder Antikes"
                 placeholder="Kurzbeschreibung (optional)"
                 value={form.inventory.sperrgut.kunst_antik_text}
                 onChange={(e) =>
@@ -752,6 +725,10 @@ export function RechnerForm() {
               />
             )}
           </div>
+          <p className="rounded-xl bg-[#EBF6FD] p-4 text-sm leading-relaxed text-[#5A7A8A]">
+            <strong className="text-[#0D2137]">Kartons nicht vergessen.</strong> Eine 3-Zimmer-Wohnung braucht oft 50 bis 75 Stück. Den eigenen Bedarf ermittelt der{" "}
+            <Link href="/kartonrechner/" target="_blank" className="font-medium text-[#0088CC] underline">Kartonrechner</Link>.
+          </p>
           <CounterGroup
             title="Umzugskartons"
             icon={<PackageIcon />}
@@ -777,20 +754,20 @@ export function RechnerForm() {
 
       {step === 5 && (
         <section className="space-y-4">
-          <h1 className="flex items-center gap-2 text-xl font-semibold text-primary">
+          <h2 className="flex items-center gap-2 text-xl font-semibold text-primary">
             <span style={{ color: "#0088CC" }}><ListIcon /></span>
             Zusatzleistungen
-          </h1>
+          </h2>
           <CheckboxList form={form} setForm={setForm} />
         </section>
       )}
 
       {step === 6 && (
         <section className="space-y-4">
-          <h1 className="text-xl font-semibold text-primary">Zusammenfassung</h1>
+          <h2 className="text-xl font-semibold text-primary">Berechnung starten</h2>
           <p className="text-sm text-muted">
-            Der Richtwert ist unverbindlich und beruht auf vorläufigen Modellannahmen. Wir speichern
-            keine Ihrer Umzugsdaten auf unseren Servern.
+            Fast fertig. Das Ergebnis ist ein unverbindlicher Richtwert. Ihre Angaben bleiben in Ihrem
+            Browser.
           </p>
           <RadioRow
             label="Nutzung"
@@ -809,30 +786,10 @@ export function RechnerForm() {
               }))
             }
           />
-          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 p-4">
-            <input
-              type="checkbox"
-              checked={form.summary.agbAccepted}
-              onChange={(e) =>
-                setForm((f) => ({
-                  ...f,
-                  summary: { ...f.summary, agbAccepted: e.target.checked },
-                }))
-              }
-              className="mt-1"
-            />
-            <span className="text-sm">
-              Ich habe die{" "}
-              <Link href="/agb/" className="text-accent underline">
-                AGB
-              </Link>{" "}
-              und die{" "}
-              <Link href="/datenschutz/" className="text-accent underline">
-                Datenschutzerklärung
-              </Link>{" "}
-              gelesen.
-            </span>
-          </label>
+          <p className="text-sm leading-relaxed text-muted">
+            Es gelten unsere <Link href="/agb/" className="text-[#0088CC] underline">Nutzungsbedingungen</Link> und die{" "}
+            <Link href="/datenschutz/" className="text-[#0088CC] underline">Datenschutzhinweise</Link>.
+          </p>
         </section>
       )}
 
@@ -842,7 +799,7 @@ export function RechnerForm() {
           <button
             type="button"
             onClick={back}
-            className="touch-target rounded-md border border-slate-300 px-5 py-3 font-medium hover:bg-slate-50"
+            className="touch-target rounded-full border border-slate-300 px-6 py-3 font-medium hover:bg-slate-50"
           >
             Zurück
           </button>
@@ -851,7 +808,7 @@ export function RechnerForm() {
           <button
             type="button"
             onClick={next}
-            className="touch-target rounded-md bg-primary px-5 py-3 font-medium text-white hover:opacity-95"
+            className="touch-target rounded-full bg-[#FFCC00] px-8 py-3 font-bold text-[#0D2137] hover:opacity-95"
           >
             Weiter
           </button>
@@ -860,9 +817,9 @@ export function RechnerForm() {
           <button
             type="button"
             onClick={goErgebnis}
-            className="touch-target rounded-md bg-accent px-5 py-3 font-semibold text-white hover:opacity-95"
+            className="touch-target rounded-full bg-[#FFCC00] px-8 py-3 font-bold text-[#0D2137] hover:opacity-95"
           >
-            Kostenlos berechnen
+            Preisrahmen anzeigen
           </button>
         )}
       </div>
@@ -889,9 +846,10 @@ function EtageBlock({
 }) {
   return (
     <>
-      <label className="block text-sm font-medium">Etage</label>
+      <label htmlFor="rf-9" className="block text-sm font-medium">Etage</label>
       <select
-        className="w-full rounded-md border border-slate-300 p-3"
+        id="rf-9"
+        className="w-full rounded-md border border-slate-300 p-3 text-base"
         value={etage}
         onChange={(e) => set({ etage: e.target.value as UmzugFormData["buildingA"]["etage"] })}
       >
@@ -922,17 +880,18 @@ function EtageBlock({
         ]}
         onChange={(v) => set({ treppenhaus: v as UmzugFormData["buildingA"]["treppenhaus"] })}
       />
-      <label className="block text-sm font-medium">Entfernung Haustür → LKW</label>
+      <label htmlFor="rf-10" className="block text-sm font-medium">Laufweg von der Haustür zum LKW</label>
       <select
-        className="w-full rounded-md border border-slate-300 p-3"
+        id="rf-10"
+        className="w-full rounded-md border border-slate-300 p-3 text-base"
         value={parkentfernung}
         onChange={(e) =>
           set({ parkentfernung: e.target.value as UmzugFormData["buildingA"]["parkentfernung"] })
         }
       >
-        <option value="0_10">0–10 m</option>
-        <option value="10_30">10–30 m</option>
-        <option value="30_50">30–50 m</option>
+        <option value="0_10">0 bis 10 m</option>
+        <option value="10_30">10 bis 30 m</option>
+        <option value="30_50">30 bis 50 m</option>
         <option value="50plus">über 50 m</option>
       </select>
       <RadioRow
@@ -978,8 +937,8 @@ function RadioRow({
         {options.map((o) => (
           <label
             key={o.v}
-            className={`cursor-pointer rounded-lg border px-3 py-2 text-sm ${
-              value === o.v ? "border-accent bg-orange-50" : "border-slate-200"
+            className={`cursor-pointer rounded-lg border px-4 py-3 text-sm focus-within:ring-2 focus-within:ring-[#0088CC] ${
+              value === o.v ? "border-[#0088CC] bg-[#EBF6FD] font-bold text-[#0D2137]" : "border-slate-200"
             }`}
           >
             <input
@@ -1013,10 +972,10 @@ function CounterGroup({
   return (
     <div className={title ? "space-y-3 rounded-xl border border-slate-200 p-4" : "space-y-2"}>
       {title ? (
-        <h2 className="flex items-center gap-2 font-semibold text-primary">
+        <h3 className="flex items-center gap-2 font-semibold text-primary">
           {icon && <span style={{ color: "#0088CC" }}>{icon}</span>}
           {title}
-        </h2>
+        </h3>
       ) : null}
       <div className="grid gap-2">
         {entries.map(([k, v]) => (
@@ -1049,18 +1008,18 @@ function CheckboxList({
 
   const items: { key: keyof UmzugFormData["extras"]; label: string }[] = [
     { key: "einpackservice_komplett", label: "Einpackservice (alles)" },
-    { key: "einpackservice_teilweise", label: "Einpackservice (nur Küche / Porzellan)" },
+    { key: "einpackservice_teilweise", label: "Einpackservice (nur Küche und Porzellan)" },
     { key: "auspackservice", label: "Auspackservice am Zielort" },
-    { key: "moebelmontage", label: "Möbelabbau & Aufbau" },
-    { key: "kueche_demo_montage", label: "Küche demontieren & montieren (zusätzlich)" },
+    { key: "moebelmontage", label: "Möbel ab- und aufbauen" },
+    { key: "kueche_demo_montage", label: "Küche ab- und aufbauen" },
     { key: "elektro_anschluss", label: "Elektrogeräte ab-/anklemmen" },
-    { key: "halteverbot_service", label: "Halteverbotsschild beantragen (Service)" },
+    { key: "halteverbot_service", label: "Halteverbot durch die Firma" },
     { key: "verpackungsmaterial", label: "Verpackungsmaterial liefern" },
     { key: "entruempelung", label: "Entrümpelung vor dem Umzug" },
     { key: "zwischenlagerung", label: "Zwischenlagerung" },
     { key: "reinigung_alt", label: "Reinigung alte Wohnung" },
-    { key: "moebellift", label: "Möbellift / Kran" },
-    { key: "transportversicherung", label: "Transportversicherung (Erweiterung)" },
+    { key: "moebellift", label: "Möbellift" },
+    { key: "transportversicherung", label: "Zusätzliche Transportversicherung" },
   ];
 
   return (
@@ -1082,11 +1041,12 @@ function CheckboxList({
       {ex.zwischenlagerung && (
         <div className="grid gap-2 sm:grid-cols-2">
           <div>
-            <label className="text-xs text-muted">Zwischenlagerung: Tage</label>
+            <label htmlFor="rf-11" className="text-xs text-muted">Zwischenlagerung: Tage</label>
             <input
+              id="rf-11"
               type="number"
               min={0}
-              className="w-full rounded border border-slate-300 p-2"
+              className="w-full rounded border border-slate-300 p-3 text-base"
               value={ex.zwischenlagerung_tage}
               onChange={(e) =>
                 setForm((f) => ({
@@ -1100,11 +1060,12 @@ function CheckboxList({
             />
           </div>
           <div>
-            <label className="text-xs text-muted">geschätzte m³</label>
+            <label htmlFor="rf-12" className="text-xs text-muted">geschätzte m³</label>
             <input
+              id="rf-12"
               type="number"
               min={0}
-              className="w-full rounded border border-slate-300 p-2"
+              className="w-full rounded border border-slate-300 p-3 text-base"
               value={ex.zwischenlagerung_m3}
               onChange={(e) =>
                 setForm((f) => ({
@@ -1121,11 +1082,12 @@ function CheckboxList({
       )}
       {ex.entruempelung && (
         <div>
-          <label className="text-xs text-muted">Entrümpelung: geschätzte m³</label>
+          <label htmlFor="rf-13" className="text-xs text-muted">Entrümpelung: geschätzte m³</label>
           <input
+            id="rf-13"
             type="number"
             min={0}
-            className="w-full rounded border border-slate-300 p-2"
+            className="w-full rounded border border-slate-300 p-3 text-base"
             value={ex.entruempelung_m3}
             onChange={(e) =>
               setForm((f) => ({

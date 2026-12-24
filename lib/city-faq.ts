@@ -1,51 +1,30 @@
-import type { CityData } from "./city-data";
-import { estimateMarketBenchmark } from "./market-benchmark";
+import { type CityData, exampleRoutes } from "./city-data";
+import { HOME_SIZES, priceFor } from "./price-table";
+import { CONTENT_YEAR } from "./site";
 
-export function generateCityFaqs(
-  city: CityData,
-): { question: string; answer: string }[] {
-  const local1 = estimateMarketBenchmark({
-    bundesland: city.bundesland,
-    wohnflaecheM2: 30,
-    zimmer: 1,
-    haushaltGroesse: "1",
-    km: city.lokalKm,
-  });
-  const local3 = estimateMarketBenchmark({
-    bundesland: city.bundesland,
-    wohnflaecheM2: 75,
-    zimmer: 3,
-    haushaltGroesse: "2",
-    km: city.lokalKm,
-  });
-  const fern3 = estimateMarketBenchmark({
-    bundesland: city.bundesland,
-    wohnflaecheM2: 75,
-    zimmer: 3,
-    haushaltGroesse: "2",
-    km: city.fernKm,
-  });
+export function generateCityFaqs(city: CityData): { question: string; answer: string }[] {
+  const [one, , three, , house] = HOME_SIZES;
+  const p = (size: (typeof HOME_SIZES)[number], km: number) => priceFor(size, km, city.bundesland).range;
+  const route = exampleRoutes(city)[0];
 
   return [
     {
-      question: `Was kostet ein Umzug in ${city.name}?`,
-      answer: `Unser vorläufiges Modell ergibt für lokale Umzüge in ${city.name} je nach Wohnungsgröße ca. ${local1.korridorUnten.toLocaleString("de-DE")} € (1 Zimmer) und ${local3.korridorOben.toLocaleString("de-DE")} € (3 Zimmer). Dies sind keine erhobenen lokalen Marktpreise. Die genauen Kosten hängen von Faktoren wie Etage, Zugang und Zusatzleistungen ab. Nutzen Sie unseren Rechner für eine individuelle Schätzung.`,
+      question: `Was kostet ein Umzug innerhalb von ${city.name}?`,
+      answer: `Richtwerte für ${CONTENT_YEAR} mit Umzugsfirma: ${p(one, 50)} für 1 Zimmer, ${p(three, 50)} für 3 Zimmer und ${p(house, 50)} für ein Haus mit 5 Zimmern. Etage, Laufweg und Zusatzleistungen können den Preis verändern.`,
+    },
+    ...(route
+      ? [{
+          question: `Was kostet ein Umzug von ${city.name} nach ${route.target.name}?`,
+          answer: `Bei rund ${route.km} km liegt der Richtwert für 3 Zimmer bei ${p(three, route.km)}, für 1 Zimmer bei ${p(one, route.km)}.`,
+        }]
+      : []),
+    {
+      question: `Brauche ich in ${city.name} ein Halteverbot?`,
+      answer: `Pflicht ist es nicht. Es lohnt sich, wenn vor dem Haus selten ein Platz für den LKW frei ist. Den Antrag stellen Sie oder Ihre Umzugsfirma bei der Straßenverkehrsbehörde. Fragen Sie dort nach Vorlauf und Gebühren. Über einen Dienstleister kostet eine Zone erfahrungsgemäß 80 bis 200 € je Adresse.`,
     },
     {
-      question: `Was kostet ein Umzug von ${city.name} nach ${city.fernZiel}?`,
-      answer: `Ein Fernumzug einer 3-Zimmer-Wohnung von ${city.name} nach ${city.fernZiel} (ca. ${city.fernKm} km) ergibt im vorläufigen Modell zwischen ${fern3.korridorUnten.toLocaleString("de-DE")} € und ${fern3.korridorOben.toLocaleString("de-DE")} €. Dies ist kein geprüftes Marktangebot. Bei größeren Haushalten oder Zusatzleistungen wie Einpackservice kann der Preis höher liegen.`,
-    },
-    {
-      question: `Wann ist ein Umzug in ${city.name} am günstigsten?`,
-      answer: `Umzüge unter der Woche (Dienstag bis Donnerstag) und außerhalb der Hauptsaison (Oktober bis März) sind in ${city.name} in der Regel günstiger. Monatsanfang und -ende sowie Ferienbeginn sind besonders gefragt und daher teurer.`,
-    },
-    {
-      question: `Brauche ich ein Halteverbot für meinen Umzug in ${city.name}?`,
-      answer: `In ${city.name} ist eine Halteverbotszone besonders in dicht bebauten Vierteln empfehlenswert. Die Kosten liegen ${city.halteverbotKosten} (Genehmigungsgebühr). Ohne Halteverbot riskieren Sie längere Laufwege und deutlich höhere Umzugskosten durch Zeitverzögerungen.`,
-    },
-    {
-      question: `Wie finde ich eine seriöse Umzugsfirma in ${city.name}?`,
-      answer: `Achten Sie auf eine gültige Gewerbelizenz, eine Transportversicherung und transparente Preisangaben. Holen Sie mindestens drei Angebote ein und vergleichen Sie nicht nur den Preis, sondern auch den Leistungsumfang. Unser Rechner gibt Ihnen vorab einen Richtwert, damit Sie Angebote besser einordnen können.`,
+      question: `Sind das echte Marktpreise aus ${city.name}?`,
+      answer: `Nein. Die Beträge kommen aus unserem bundesweiten Rechenmodell mit einem Faktor für ${city.bundeslandName}. Eine eigene Preiserhebung für ${city.name} haben wir nicht. Verbindlich ist nur ein Angebot.`,
     },
   ];
 }

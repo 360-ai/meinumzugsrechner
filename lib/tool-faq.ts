@@ -1,3 +1,7 @@
+import { HOME_SIZES, priceFor } from "./price-table";
+
+const EIGHTY = { ...HOME_SIZES[2], flaeche: 80 };
+
 export const KARTONRECHNER_FAQS: { question: string; answer: string }[] = [
   {
     question: "Wie genau ist der Kartonrechner?",
@@ -19,8 +23,7 @@ export const KARTONRECHNER_FAQS: { question: string; answer: string }[] = [
 export const LKW_RECHNER_FAQS: { question: string; answer: string }[] = [
   {
     question: "Reicht ein Transporter für meinen Umzug?",
-    answer:
-      "Für kleine Haushalte oder 1- bis 2-Zimmer-Wohnungen reicht häufig ein Transporter. Ab größerem Volumen, vielen Möbeln oder langen Fahrstrecken lohnt sich oft ein größeres Fahrzeug oder eine professionelle Umzugsfirma.",
+    answer: "Für ein WG-Zimmer oder eine kleine 1-Zimmer-Wohnung meist ja. Ein 3,5-Tonner fasst je nach Aufbau etwa 10 bis 20 m³. Bei 2 Zimmern sind oft zwei Fahrten nötig, bei 3 Zimmern (rund 34 m³) lohnt sich ein größerer LKW oder eine Firma. Achten Sie auch auf die Nutzlast.",
   },
   {
     question: "Was ist besser: größerer LKW oder mehrere Fahrten?",
@@ -29,8 +32,7 @@ export const LKW_RECHNER_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "Welche Führerscheinklasse brauche ich?",
-    answer:
-      "Viele private Umzüge lassen sich mit Fahrzeugen bis 3,5 Tonnen und damit mit Klasse B abdecken. Für größere LKW werden in der Regel C1 oder C benötigt.",
+    answer: "Klasse B gilt bis 3,5 Tonnen zulässige Gesamtmasse. Für 7,5-Tonner brauchen Sie C1 oder den alten Führerschein der Klasse 3, für 12-Tonner Klasse C.",
   },
 ];
 
@@ -43,12 +45,12 @@ export const HAUSTIERE_FAQS: { question: string; answer: string }[] = [
   {
     question: "Darf ich meinen Hund im Umzugstransporter mitnehmen?",
     answer:
-      "Grundsätzlich ja, aber der Hund muss gesichert sein und ausreichend Frischluftzufuhr haben. Besser ist es, den Hund im privaten PKW mitzunehmen oder ihn für den Umzugstag bei Freunden oder in einer Tierpension unterzubringen — dort ist er dem Trubel nicht ausgesetzt.",
+      "Grundsätzlich ja, aber der Hund muss gesichert sein und ausreichend Frischluftzufuhr haben. Besser ist es, den Hund im privaten PKW mitzunehmen oder ihn für den Umzugstag bei Freunden oder in einer Tierpension unterzubringen. Dort ist er dem Trubel nicht ausgesetzt.",
   },
   {
     question: "Was muss ich beim Transport eines Aquariums beachten?",
     answer:
-      "Fische 24 Stunden vor dem Umzug nicht füttern, um die Wasserqualität zu stabilisieren. Für den Transport Styroporboxen oder Fischtransportbeutel mit Sauerstoff nutzen. Temperaturschwankungen von mehr als 2–3 Grad sind für viele Fischarten kritisch. Das Filterwasser nicht komplett tauschen, da die Bakterienkulturen im Filter wichtig für das biologische Gleichgewicht sind.",
+      "Fische 24 Stunden vor dem Umzug nicht füttern, um die Wasserqualität zu stabilisieren. Für den Transport Styroporboxen oder Fischtransportbeutel mit Sauerstoff nutzen. Temperaturschwankungen von mehr als 2 bis 3 Grad sind für viele Fischarten kritisch. Das Filterwasser nicht komplett tauschen, da die Bakterienkulturen im Filter wichtig für das biologische Gleichgewicht sind.",
   },
   {
     question: "Wann sollte ich den Tierarzt wegen des Umzugs aufsuchen?",
@@ -121,46 +123,40 @@ export const HALTEVERBOT_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "Wie früh muss ich das Halteverbot beantragen?",
-    answer:
-      "Als Faustregel gilt: mindestens eine Woche vor dem Umzug, in manchen Städten sogar zwei Wochen. Die genaue Vorlaufzeit hängt von der Bearbeitungszeit des jeweiligen Amtes ab. Zu kurzfristige Anträge werden oft abgelehnt. Wer auf Nummer sicher gehen will, stellt den Antrag zwei Wochen im Voraus.",
+    answer: "Rechnen Sie mit mindestens zwei Wochen, in Großstädten besser mit drei bis vier. Die Behörde braucht Bearbeitungszeit, und die Schilder müssen mehrere Tage vorher stehen. Die genaue Frist nennt Ihre Straßenverkehrsbehörde.",
   },
   {
     question: "Was kostet ein temporäres Halteverbot?",
-    answer:
-      "Die Gebühren variieren je nach Gemeinde und liegen meist zwischen 30 und 100 Euro, zuzüglich der Kosten für das Aufstellen der Schilder. In manchen Städten werden die Schilder vom Amt gestellt, in anderen muss man sie selbst besorgen oder über einen Schilderverleih organisieren. Manche Umzugsfirmen übernehmen den gesamten Prozess als Serviceleistung.",
+    answer: "Mit einem Dienstleister, der Antrag und Schilder übernimmt, sind 80 bis 200 Euro je Adresse üblich. Wer selbst beantragt, zahlt die Gebühr der Behörde und die Leihschilder. Beides ist je nach Ort verschieden.",
   },
   {
     question: "Wie viel Platz brauche ich für den Umzugs-LKW?",
-    answer:
-      "Als Richtwert gilt: ein Transporter braucht ca. 6 Meter, ein mittelgroßer LKW ca. 8–10 Meter, ein großer Sattelzug bis zu 20 Meter. Lieber etwas mehr Fläche beantragen als zu wenig — wer eng parkt, blockiert oft die eigene Arbeit. Auch genug Abstand zur Haustür einplanen, damit Möbel direkt vom Fahrzeug hineingetragen werden können.",
+    answer: "Rechnen Sie Fahrzeuglänge plus Platz zum Laden: rund 10 Meter für einen Transporter, 12 bis 15 Meter für einen 7,5- bis 12-Tonner. Mit Anhänger entsprechend mehr. Fragen Sie Ihre Umzugsfirma nach der Länge.",
   },
   {
     question: "Was passiert, wenn jemand trotzdem in der Halteverbotszone parkt?",
-    answer:
-      "Fahrzeuge, die in einer genehmigten Halteverbotszone stehen, können abgeschleppt werden. Die Kosten trägt der Halter des falsch geparkten Fahrzeugs. Ist das Abschleppen nicht möglich oder zeitlich nicht sinnvoll, bleibt oft nur das Warten oder Umorganisieren. Deshalb empfiehlt es sich, die Schilder rechtzeitig — mindestens 3 volle Tage (72 Stunden) vorher — aufzustellen, damit sich Anwohner darauf einstellen können.",
+    answer: "Rufen Sie das Ordnungsamt oder die Polizei. Nur sie dürfen ein Abschleppen von der öffentlichen Straße veranlassen. Halten Sie Genehmigung und Aufstellprotokoll mit den notierten Kennzeichen bereit. Damit der Halter zahlt, müssen die Schilder in der Regel mindestens drei volle Tage vorher gestanden haben.",
   },
   {
     question: "Brauche ich das Halteverbot an beiden Adressen?",
     answer:
-      "Idealerweise ja. An der alten Adresse, um den LKW zum Einladen direkt vor der Haustür zu parken, und an der neuen Adresse für das Ausladen. Wer nur an einer Adresse eine Zone beantragt, muss oft mit längeren Trageabständen rechnen — das kostet Zeit und Kraft.",
+      "Idealerweise ja. An der alten Adresse, um den LKW zum Einladen direkt vor der Haustür zu parken, und an der neuen Adresse für das Ausladen. Wer nur an einer Adresse eine Zone beantragt, muss oft mit längeren Trageabständen rechnen. Das kostet Zeit und Kraft.",
   },
 ];
 
 export const SONDERURLAUB_FAQS: { question: string; answer: string }[] = [
   {
     question: "Habe ich beim Umzug gesetzlichen Anspruch auf Sonderurlaub?",
-    answer:
-      "Nein. Das deutsche Gesetz sieht keinen allgemeinen Anspruch auf bezahlten Sonderurlaub beim privaten Umzug vor. Ein Anspruch entsteht nur, wenn er im Arbeitsvertrag, in einer Betriebsvereinbarung oder im geltenden Tarifvertrag geregelt ist. Ausnahme: Dienstlich angeordnete Umzüge — nach dem BUKG haben Bundesbeamte, Soldaten und über § 44 TVöD auch Tarifbeschäftigte des Bundes Anspruch auf einen bezahlten Umzugstag plus Kostenerstattung. Auf Landesebene gelten eigene Regelungen.",
+    answer: "Nein, für private Umzüge gibt es keinen allgemeinen gesetzlichen Anspruch. Er kann sich aus Arbeitsvertrag, Betriebsvereinbarung oder Tarifvertrag ergeben. Fragen Sie sonst nach einer freiwilligen Freistellung.",
   },
   {
     question: "Was regeln Tarifverträge beim Thema Sonderurlaub?",
-    answer:
-      "Viele Tarifverträge — darunter TVöD, TV-L und zahlreiche Branchen-Tarifverträge — gewähren einen bezahlten Sonderurlaubstag für einen eigenen Haushalt. Manchmal auch zwei. Voraussetzung ist meist, dass man einen eigenen Hausstand führt und tatsächlich in eine neue Wohnung umzieht, nicht nur innerhalb desselben Hauses. Wer tarifgebunden beschäftigt ist, sollte den eigenen Vertrag oder die Gewerkschaft prüfen.",
+    answer: "Das ist je nach Tarifvertrag verschieden. Im öffentlichen Dienst gibt § 29 TVöD einen bezahlten Arbeitstag nur bei einem Umzug aus dienstlichem oder betrieblichem Grund an einen anderen Ort. Ein privater Umzug zählt dort nicht. Andere Tarifverträge können großzügiger sein.",
   },
   {
     question: "Wie beantrage ich Sonderurlaub für den Umzug?",
     answer:
-      "Rechtzeitig beim direkten Vorgesetzten oder der Personalabteilung anfragen — schriftlich, damit es dokumentiert ist. Einige Arbeitgeber verlangen einen Nachweis über den tatsächlichen Umzug (z. B. Ummeldebescheinigung, Mietvertrag). Wer keinen Anspruch auf Sonderurlaub hat, kann regulären Urlaub nehmen oder — wenn der Arbeitgeber zustimmt — einen unbezahlten freien Tag.",
+      "Rechtzeitig beim direkten Vorgesetzten oder der Personalabteilung anfragen, schriftlich, damit es dokumentiert ist. Einige Arbeitgeber verlangen einen Nachweis über den tatsächlichen Umzug (z. B. Ummeldebescheinigung, Mietvertrag). Wer keinen Anspruch auf Sonderurlaub hat, kann regulären Urlaub nehmen oder, wenn der Arbeitgeber zustimmt, einen unbezahlten freien Tag.",
   },
   {
     question: "Gilt Sonderurlaub auch für die Begleitung eines Familienangehörigen beim Umzug?",
@@ -169,41 +165,38 @@ export const SONDERURLAUB_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "Kann der Arbeitgeber den Sonderurlaub verweigern?",
-    answer:
-      "Besteht ein tarifvertraglicher oder vertraglicher Anspruch, kann der Arbeitgeber diesen nicht einfach verweigern. Gibt es keinen Anspruch, liegt die Entscheidung allein beim Arbeitgeber. Wer seinen Umzug rechtzeitig ankündigt und den Termin möglichst auf einen arbeitsruhigen Tag legt, hat in der Praxis oft bessere Chancen auf Entgegenkommen.",
+    answer: "Besteht ein Anspruch aus Vertrag oder Tarif, darf er ihn nicht ohne Grund ablehnen. Ohne Anspruch entscheidet der Arbeitgeber. Eine frühe Anfrage hilft.",
   },
   {
     question: "Was ist der Unterschied zwischen Sonderurlaub und Urlaub?",
     answer:
-      "Sonderurlaub wird zusätzlich zum regulären Jahresurlaub gewährt und verringert diesen nicht. Er ist in der Regel bezahlt. Regulärer Urlaub zählt dagegen auf das Jahreskontingent. Wer keinen Sonderurlaubsanspruch hat, muss also seinen regulären Urlaub nutzen — oder mit dem Arbeitgeber eine unbezahlte Freistellung vereinbaren.",
+      "Sonderurlaub wird zusätzlich zum regulären Jahresurlaub gewährt und verringert diesen nicht. Er ist in der Regel bezahlt. Regulärer Urlaub zählt dagegen auf das Jahreskontingent. Wer keinen Sonderurlaubsanspruch hat, muss also seinen regulären Urlaub nutzen, oder mit dem Arbeitgeber eine unbezahlte Freistellung vereinbaren.",
   },
 ];
 
 export const STUDENTENUMZUG_FAQS: { question: string; answer: string }[] = [
   {
     question: "Was kostet ein Studentenumzug durchschnittlich?",
-    answer:
-      "Ein typischer Studentenumzug mit Transporter und ein bis zwei Helfern kostet zwischen 200 und 600 Euro — je nach Entfernung, Menge und ob Profis oder Freunde helfen. Wer wenig Gepäck hat und flexibel bei der Terminwahl ist, kann per Beiladung oft unter 200 Euro bleiben. Die größten Kostenhebel sind Transportermiete, Kraftstoff und Verpflegung der Helfer.",
+    answer: "In Eigenregie mit gemietetem Transporter und Freunden sind je nach Strecke 100 bis 400 Euro ein grober Rahmen. Eine Firma verlangt für ein Zimmer in der Nähe meist ab etwa 400 Euro. Bei weiten Strecken und flexiblem Termin lohnt sich eine Beiladung.",
   },
   {
     question: "Muss ich mich beim BAföG-Amt extra ummelden?",
     answer:
-      "Ja, und das wird häufig vergessen. Die Ummeldung beim Einwohnermeldeamt informiert das BAföG-Amt nicht automatisch. Wer BAföG bezieht, muss die Adressänderung separat beim zuständigen Amt melden — sonst kann es zu Problemen mit der Auszahlung kommen. Das gilt auch bei einem Wechsel in eine andere Stadt, bei der sich das zuständige Amt ändern kann.",
+      "Ja, und das wird häufig vergessen. Die Ummeldung beim Einwohnermeldeamt informiert das BAföG-Amt nicht automatisch. Wer BAföG bezieht, muss die Adressänderung separat beim zuständigen Amt melden, sonst kann es zu Problemen mit der Auszahlung kommen. Das gilt auch bei einem Wechsel in eine andere Stadt, bei der sich das zuständige Amt ändern kann.",
   },
   {
     question: "Kann ich als Student Wohngeld beantragen?",
     answer:
-      "Nur unter bestimmten Bedingungen. Studenten haben in der Regel keinen Anspruch auf Wohngeld, solange sie BAföG-berechtigt sind — auch wenn sie selbst keinen Antrag gestellt haben. Ausnahmen gelten, wenn das BAföG ausschließlich als Darlehen gewährt wird oder wenn in der WG Mitbewohner leben, die selbst nicht BAföG-berechtigt sind. Im Zweifelsfall lohnt eine Beratung beim Studentenwerk.",
+      "Nur unter bestimmten Bedingungen. Studenten haben in der Regel keinen Anspruch auf Wohngeld, solange sie BAföG-berechtigt sind, auch wenn sie selbst keinen Antrag gestellt haben. Ausnahmen gelten, wenn das BAföG ausschließlich als Darlehen gewährt wird oder wenn in der WG Mitbewohner leben, die selbst nicht BAföG-berechtigt sind. Im Zweifelsfall lohnt eine Beratung beim Studierendenwerk.",
   },
   {
     question: "Reicht ein Transporter für einen Studentenumzug?",
-    answer:
-      "In den meisten Fällen ja. Ein WG-Zimmer oder eine kleine Einzimmerwohnung passt fast immer in einen Transporter mit 10–15 m³ Laderaum. Wer noch keine eigenen Möbel hat und nur Kleidung, Technik und Bücher transportiert, kommt oft sogar mit einem größeren PKW und einem Anhänger aus. Erst ab einer vollständig möblierten 2-Zimmer-Wohnung wird ein LKW sinnvoll.",
+    answer: "Meistens ja. Ein WG-Zimmer passt fast immer in einen Transporter mit 10 bis 15 m³. Wer nur Kleidung, Technik und Bücher mitnimmt, kommt oft mit einem Kombi oder Anhänger aus.",
   },
   {
     question: "Wo bekomme ich günstig Umzugskartons?",
     answer:
-      "Schwarzes Brett und Aushänge an der Universität sind die erste Anlaufstelle — dort werden Kartons nach Umzügen oft kostenlos abgegeben. Auch Kleinanzeigenportale und lokale Facebook-Gruppen sind ergiebig. Supermärkte und Getränkemärkte geben stabile Kartons oft gratis ab. Wer auf Nummer sicher gehen will, kauft oder mietet neue Kartons — für einen kleinen Haushalt sind 20–30 Stück ausreichend.",
+      "Schwarzes Brett und Aushänge an der Universität sind die erste Anlaufstelle. Dort werden Kartons nach Umzügen oft kostenlos abgegeben. Auch Kleinanzeigenportale und lokale Facebook-Gruppen sind ergiebig. Supermärkte und Getränkemärkte geben stabile Kartons oft gratis ab. Wer auf Nummer sicher gehen will, kauft oder mietet neue Kartons, für einen kleinen Haushalt sind 20 bis 30 Stück ausreichend.",
   },
   {
     question: "Was brauche ich wirklich für die erste eigene Wohnung?",
@@ -216,17 +209,17 @@ export const SENIORENUMZUG_FAQS: { question: string; answer: string }[] = [
   {
     question: "Wann sollte man mit der Planung eines Seniorenumzugs beginnen?",
     answer:
-      "Mindestens drei bis sechs Monate im Voraus. Anders als bei jüngeren Menschen sind Seniorenumzüge oft mit mehr Entscheidungen verbunden — Wohnform, Ausstattung, Barrierefreiheit, Aussortieren von Jahrzehnte altem Hausrat. Wer ausreichend Zeit einplant, vermeidet Zeitdruck und kann die Entscheidungen in Ruhe treffen.",
+      "Mindestens drei bis sechs Monate im Voraus. Anders als bei jüngeren Menschen sind Seniorenumzüge oft mit mehr Entscheidungen verbunden, Wohnform, Ausstattung, Barrierefreiheit, Aussortieren von Jahrzehnte altem Hausrat. Wer ausreichend Zeit einplant, vermeidet Zeitdruck und kann die Entscheidungen in Ruhe treffen.",
   },
   {
     question: "Worauf achte ich bei der neuen Wohnung auf Barrierefreiheit?",
     answer:
-      "Wichtige Punkte: ebener Zugang ohne Stufen, Aufzug im Gebäude (oder Erdgeschosslage), bodengleiche Dusche, Haltegriffe im Bad, breite Türen (mindestens 80 cm für Rollator), rutschfeste Böden. Vor der Entscheidung sollte die Wohnung persönlich besichtigt werden — Fotos zeigen Barrieren oft nicht zuverlässig.",
+      "Wichtige Punkte: ebener Zugang ohne Stufen, Aufzug im Gebäude (oder Erdgeschosslage), bodengleiche Dusche, Haltegriffe im Bad, breite Türen (mindestens 80 cm für Rollator), rutschfeste Böden. Vor der Entscheidung sollte die Wohnung persönlich besichtigt werden, Fotos zeigen Barrieren oft nicht zuverlässig.",
   },
   {
     question: "Wie gehe ich mit dem Aussortieren um, wenn ich Jahrzehnte angesammelt habe?",
     answer:
-      "Am besten früh anfangen und in kleinen Schritten vorgehen — nicht alles auf einmal. Familienmitglieder einbeziehen, damit Lieblingsstücke an die nächste Generation weitergegeben werden können. Was niemand möchte, kann gespendet, verschenkt oder über Kleinanzeigen verkauft werden. Das Ziel ist kein steriles Ergebnis, sondern ein übersichtlicheres Zuhause ohne Stolperquellen.",
+      "Am besten früh anfangen und in kleinen Schritten vorgehen, nicht alles auf einmal. Familienmitglieder einbeziehen, damit Lieblingsstücke an die nächste Generation weitergegeben werden können. Was niemand möchte, kann gespendet, verschenkt oder über Kleinanzeigen verkauft werden. Das Ziel ist kein steriles Ergebnis, sondern ein übersichtlicheres Zuhause ohne Stolperquellen.",
   },
   {
     question: "Sollten Senioren eine Umzugsfirma beauftragen?",
@@ -235,13 +228,12 @@ export const SENIORENUMZUG_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "Gibt es finanzielle Unterstützung für einen Seniorenumzug?",
-    answer:
-      "Unter bestimmten Umständen ja. Wer aus gesundheitlichen Gründen umziehen muss, kann beim Sozialamt oder der Pflegekasse Unterstützung beantragen — zum Beispiel wenn der Umzug pflegebedingt ist. Auch das Jobcenter kann in bestimmten Fällen helfen. Außerdem: Umzugskosten können in der Steuererklärung geltend gemacht werden, wenn der Umzug beruflich bedingt ist oder aus gesundheitlichen Gründen notwendig war.",
+    answer: "Unter bestimmten Voraussetzungen. Bei einem Pflegegrad kann die Pflegekasse einen Umzug in eine besser geeignete Wohnung als wohnumfeldverbessernde Maßnahme mit bis zu 4.180 Euro bezuschussen. Bei geringem Einkommen kommt das Sozialamt infrage. Stellen Sie den Antrag, bevor Sie eine Firma beauftragen.",
   },
   {
     question: "Wie unterstütze ich ältere Eltern beim Umzug am besten?",
     answer:
-      "Nicht alles übernehmen — Selbstbestimmung ist wichtig. Besser: gemeinsam planen, Entscheidungen nicht abnehmen sondern begleiten. Am Umzugstag selbst für Rückzugsmöglichkeit sorgen, damit die Person nicht mitten im Chaos stehen muss. Nach dem Umzug Zeit mitbringen, um die neue Umgebung gemeinsam zu erkunden und beim Einrichten zu helfen.",
+      "Nicht alles übernehmen, Selbstbestimmung ist wichtig. Besser: gemeinsam planen, Entscheidungen nicht abnehmen sondern begleiten. Am Umzugstag selbst für Rückzugsmöglichkeit sorgen, damit die Person nicht mitten im Chaos stehen muss. Nach dem Umzug Zeit mitbringen, um die neue Umgebung gemeinsam zu erkunden und beim Einrichten zu helfen.",
   },
 ];
 
@@ -253,28 +245,26 @@ export const FIRMENUMZUG_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "Was ist beim Gewerbe-Mietvertrag zu beachten?",
-    answer:
-      "Gewerbemietverträge haben gesetzlich keine festen Kündigungsfristen — was im Vertrag steht, gilt. Üblich sind sechs Monate zum Quartalsende. Wer zu spät kündigt, zahlt weiter Miete für leere Räume. Den Vertrag frühzeitig prüfen und den Kündigungstermin verbindlich vormerken — am besten schriftlich kündigen und Empfang bestätigen lassen.",
+    answer: "Ein befristeter Vertrag endet zum vereinbarten Termin und lässt sich vorher meist nicht ordentlich kündigen. Bei unbefristeten Verträgen über Geschäftsräume gilt ohne andere Vereinbarung § 580a BGB: Kündigung bis zum dritten Werktag eines Quartals zum Ende des nächsten Quartals. Prüfen Sie auch Rückbaupflichten.",
   },
   {
     question: "Wie informiere ich Kunden und Lieferanten über den Firmenumzug?",
     answer:
-      "Per E-Mail-Rundschreiben, angepasster Signatur, Hinweis auf der Website und — bei langen Geschäftsbeziehungen — auch persönlich. Das Impressum und alle Geschäftsunterlagen müssen die neue Adresse enthalten. Außerdem: Gewerbeamt, Finanzamt, Krankenkassen, Berufsgenossenschaft und alle Banken informieren.",
+      "Per E-Mail-Rundschreiben, angepasster Signatur, Hinweis auf der Website und bei langen Geschäftsbeziehungen auch persönlich. Das Impressum und alle Geschäftsunterlagen müssen die neue Adresse enthalten. Außerdem: Gewerbeamt, Finanzamt, Krankenkassen, Berufsgenossenschaft und alle Banken informieren.",
   },
   {
     question: "Was passiert mit der IT beim Firmenumzug?",
     answer:
-      "IT ist oft der kritischste Punkt. Internetzugang an der neuen Adresse muss rechtzeitig bestellt werden — Vorlaufzeiten von sechs bis acht Wochen sind je nach Anbieter normal. Server, Workstations und Netzwerkinfrastruktur sollten von Fachleuten transportiert und neu aufgesetzt werden. Am Umzugstag selbst ist ein dediziertes IT-Team oder ein externer Dienstleister sinnvoll.",
+      "IT ist oft der kritischste Punkt. Internetzugang an der neuen Adresse muss rechtzeitig bestellt werden, Vorlaufzeiten von sechs bis acht Wochen sind je nach Anbieter normal. Server, Workstations und Netzwerkinfrastruktur sollten von Fachleuten transportiert und neu aufgesetzt werden. Am Umzugstag selbst ist ein dediziertes IT-Team oder ein externer Dienstleister sinnvoll.",
   },
   {
     question: "Muss das Gewerbe beim Umzug umgemeldet werden?",
-    answer:
-      "Ja. Bei einem Ortswechsel muss das Gewerbe am alten Standort abgemeldet und am neuen Standort neu angemeldet werden. Zuständig ist das Gewerbeamt der jeweiligen Gemeinde. Außerdem: Handelsregistereintrag aktualisieren, Finanzamt informieren, neue USt-IdNr. prüfen falls sich das Finanzamt ändert.",
+    answer: "Ja. Innerhalb derselben Gemeinde melden Sie das Gewerbe um. Beim Wechsel in eine andere Gemeinde melden Sie es dort neu an und klären die Abmeldung am alten Ort. Informieren Sie außerdem das Finanzamt, bei Eintragung das Handelsregister und die Berufsgenossenschaft. Die Steuernummer kann sich ändern.",
   },
   {
     question: "Wie binde ich Mitarbeiter in die Umzugsplanung ein?",
     answer:
-      "So früh wie möglich informieren — Gerüchte entstehen schnell und verunsichern. Klare Kommunikation über Termin, neue Adresse und Erreichbarkeit per ÖPNV ist essenziell. Mitarbeiter, die auf ihren eigenen Weg zur Arbeit angewiesen sind, brauchen Zeit, um Anfahrtswege zu planen. Wer den Umzug im Team kommuniziert und bei der Planung einbezieht, reduziert Widerstand und Unsicherheit.",
+      "So früh wie möglich informieren, Gerüchte entstehen schnell und verunsichern. Klare Kommunikation über Termin, neue Adresse und Erreichbarkeit per ÖPNV ist essenziell. Mitarbeiter, die auf ihren eigenen Weg zur Arbeit angewiesen sind, brauchen Zeit, um Anfahrtswege zu planen. Wer den Umzug im Team kommuniziert und bei der Planung einbezieht, reduziert Widerstand und Unsicherheit.",
   },
 ];
 
@@ -282,55 +272,51 @@ export const TEILUMZUG_FAQS: { question: string; answer: string }[] = [
   {
     question: "Was ist ein Teilumzug?",
     answer:
-      "Ein Teilumzug bezeichnet den Transport eines Teils des Hausrats — nicht des gesamten Inventars. Typische Szenarien: Auszug aus einer WG mit nur einem Zimmer voller Sachen, Umzug eines einzelnen Möbelstücks oder einer bestimmten Warenmenge, oder schrittweiser Umzug über mehrere Fahrten. Auch der Transport von Möbeln in ein Lager oder zu Familienangehörigen zählt als Teilumzug.",
+      "Ein Teilumzug bezeichnet den Transport eines Teils des Hausrats, nicht des gesamten Inventars. Typische Szenarien: Auszug aus einer WG mit nur einem Zimmer voller Sachen, Umzug eines einzelnen Möbelstücks oder einer bestimmten Warenmenge, oder schrittweiser Umzug über mehrere Fahrten. Auch der Transport von Möbeln in ein Lager oder zu Familienangehörigen zählt als Teilumzug.",
   },
   {
     question: "Wann lohnt sich eine Beiladung?",
     answer:
-      "Beiladung bedeutet: das eigene Umzugsgut fährt im LKW eines anderen Kunden mit, der in die gleiche Richtung fährt. Das lohnt sich, wenn man wenig Gepäck hat, beim Termin flexibel ist und nicht in Eile umziehen muss. Die Kosten liegen oft bei 30–70 Prozent eines Direkttransports. Anbieter vermitteln Beiladungen über spezialisierte Plattformen — die Vorlaufzeit beträgt meist mehrere Wochen.",
+      "Beiladung bedeutet: das eigene Umzugsgut fährt im LKW eines anderen Kunden mit, der in die gleiche Richtung fährt. Das lohnt sich, wenn man wenig Gepäck hat, beim Termin flexibel ist und nicht in Eile umziehen muss. Die Kosten liegen oft bei 30 bis 70 Prozent eines Direkttransports. Anbieter vermitteln Beiladungen über spezialisierte Plattformen, die Vorlaufzeit beträgt meist mehrere Wochen.",
   },
   {
     question: "Brauche ich für einen Teilumzug eine Umzugsfirma?",
     answer:
-      "Nicht zwingend. Ein Transporter, den man selbst fährt, reicht für kleine Mengen oft aus. Wer schwere Einzelmöbel wie ein Sofa, einen Kleiderschrank oder ein Bett transportieren muss, ist mit mindestens zwei kräftigen Personen gut beraten — oder beauftragt eine Firma nur für den Transport der schweren Teile.",
+      "Nicht zwingend. Ein Transporter, den man selbst fährt, reicht für kleine Mengen oft aus. Wer schwere Einzelmöbel wie ein Sofa, einen Kleiderschrank oder ein Bett transportieren muss, ist mit mindestens zwei kräftigen Personen gut beraten, oder beauftragt eine Firma nur für den Transport der schweren Teile.",
   },
   {
     question: "Wie plane ich den Platzbedarf für einen Teilumzug?",
     answer:
-      "Als Faustregel: ein WG-Zimmer mit Möbeln entspricht ca. 8–15 m³ Ladevolumen. Ein Transporter der gängigen Mietklasse fasst 10–15 m³. Wer nur Kartons transportiert, kommt mit weniger aus. Im Zweifel ein Volumen-Schätztool nutzen oder die Ladung vor dem Transport grob auflisten und mit den Fahrzeugdaten vergleichen.",
+      "Als Faustregel: ein WG-Zimmer mit Möbeln entspricht ca. 8 bis 15 m³ Ladevolumen. Ein Transporter der gängigen Mietklasse fasst 10 bis 15 m³. Wer nur Kartons transportiert, kommt mit weniger aus. Im Zweifel ein Volumen-Schätztool nutzen oder die Ladung vor dem Transport grob auflisten und mit den Fahrzeugdaten vergleichen.",
   },
   {
     question: "Was kostet ein Teilumzug?",
-    answer:
-      "Das hängt stark von Entfernung, Menge und Transportart ab. Transportervermietung kostet ab ca. 40–80 Euro pro Tag zzgl. Kilometerkosten. Eine Beiladung liegt je nach Gewicht und Strecke oft zwischen 150 und 500 Euro. Wer eine kleine Umzugsfirma für einen halben Tag bucht, zahlt in der Regel 200–500 Euro — je nach Region und Leistungsumfang.",
+    answer: "Ein Transporter kostet ab etwa 40 bis 80 Euro am Tag plus Kilometer und Kraftstoff. Eine Beiladung liegt je nach Menge und Strecke oft bei 150 bis 500 Euro. Firmen rechnen für zwei Helfer mit LKW meist 60 bis 90 Euro je Stunde, häufig mit einer Mindestbuchung.",
   },
 ];
 
 export const LKW_MIETEN_FAQS: { question: string; answer: string }[] = [
   {
     question: "Welchen Führerschein brauche ich für einen Umzugstransporter?",
-    answer:
-      "Mit Klasse B dürfen Sie Fahrzeuge bis 3,5 Tonnen Gesamtgewicht fahren — das umfasst die meisten Sprinter und Kastenwagen der gängigen Vermieter. Wichtig: Das Gesamtgewicht beinhaltet das Fahrzeuggewicht plus Beladung. Ein vollgeladener Transporter kann schnell über die 3,5-Tonnen-Grenze rutschen. Wer den alten Führerschein Klasse 3 hat, darf Fahrzeuge bis 7,5 Tonnen fahren. Für größere LKW braucht man C1 oder C.",
+    answer: "Klasse B reicht bis 3,5 Tonnen zulässige Gesamtmasse. Darin steckt das Gewicht von Fahrzeug, Ladung und Insassen, deshalb sind Transporter schnell überladen. Mit dem alten Führerschein der Klasse 3 oder mit C1 dürfen Sie 7,5-Tonner fahren.",
   },
   {
     question: "Welche Transportergröße brauche ich für meinen Umzug?",
-    answer:
-      "Als Faustregel: ein 1-Zimmer-Apartment passt in einen Kleintransporter mit 8–10 m³, eine 2-Zimmer-Wohnung in 12–15 m³, eine 3-Zimmer-Wohnung in 20–25 m³. Wer viele Möbel hat oder nicht sicher ist, sollte eine Nummer größer wählen — das kostet meist nur wenig mehr und spart eine zweite Fahrt.",
+    answer: "Als Orientierung: etwa 11 m³ für 1 Zimmer, 23 m³ für 2 Zimmer und 34 m³ für 3 Zimmer. Ein 3,5-Tonner fasst je nach Aufbau etwa 10 bis 20 m³. Ab 2 Zimmern planen Sie also mehrere Fahrten oder einen größeren LKW ein.",
   },
   {
     question: "Lohnt sich eine Ladebordwand?",
-    answer:
-      "Bei schweren Geräten wie Kühlschrank, Waschmaschine oder Sofas ja. Eine Ladebordwand ist Heckklapp und Hebebühne in einem: Möbel werden ebenerdig aufgestellt und auf Ladenraum-Höhe gehoben — ohne Tragen über eine steile Rampe. Viele Vermieter bieten Transporter mit Ladebordwand als Aufpreisoption an.",
+    answer: "Bei Waschmaschine, Kühlschrank und schweren Möbeln ja. Die Ladebordwand hebt die Stücke auf Ladehöhe, Sie sparen sich die steile Rampe. Achten Sie auf die verringerte Nutzlast.",
   },
   {
     question: "Was sollte ich bei der Beladung beachten?",
     answer:
-      "Schwere Kartons und Möbel nach unten, leichte nach oben. Gewicht gleichmäßig auf beide Fahrzeugseiten verteilen — Schieflage erzeugt beim Fahren gefährliche Fliehkräfte. Möbel mit Packdecken schützen, nicht mit Schnüren, die ins Material einschneiden. Alles mit Spanngurten gegen Verrutschen sichern. Kühlschrank und Waschmaschine immer aufrecht stellen.",
+      "Schwere Kartons und Möbel nach unten, leichte nach oben. Gewicht gleichmäßig auf beide Fahrzeugseiten verteilen, Schieflage erzeugt beim Fahren gefährliche Fliehkräfte. Möbel mit Packdecken schützen, nicht mit Schnüren, die ins Material einschneiden. Alles mit Spanngurten gegen Verrutschen sichern. Kühlschrank und Waschmaschine immer aufrecht stellen.",
   },
   {
     question: "Brauche ich eine Vollkaskoversicherung für den Mietwagen?",
     answer:
-      "Empfehlenswert ja. Die meisten Mietverträge haben eine Haftungsbeschränkung — ohne Vollkasko zahlt man bei Schäden bis zur vereinbarten Selbstbeteiligung selbst. Gerade bei Einparkschäden in engen Höfen oder Tiefgaragen ist das Risiko real. Manche Kreditkarten bieten Mietwagenschutz, aber oft nur für PKW, nicht für Transporter — vorher prüfen.",
+      "Empfehlenswert ja. Die meisten Mietverträge haben eine Haftungsbeschränkung, ohne Vollkasko zahlt man bei Schäden bis zur vereinbarten Selbstbeteiligung selbst. Gerade bei Einparkschäden in engen Höfen oder Tiefgaragen ist das Risiko real. Manche Kreditkarten bieten Mietwagenschutz, aber oft nur für PKW, nicht für Transporter, vorher prüfen.",
   },
   {
     question: "Wie früh sollte ich den Transporter buchen?",
@@ -348,27 +334,24 @@ export const SPERRGUT_FAQS: { question: string; answer: string }[] = [
   {
     question: "Darf man einen Kühlschrank liegend transportieren?",
     answer:
-      "Nur auf der vom Hersteller empfohlenen Seite — nie auf der Rückwand. Dort sitzen die empfindlichen Kältemittelleitungen und der Kompressor. Stehend ist immer die beste Option. Muss der Kühlschrank kurz gelegt werden, mindestens 12 Stunden warten, bevor er wieder eingeschaltet wird. Vor dem Transport 24 Stunden vorher ausschalten und Gefrierfach vollständig abtauen.",
+      "Nur auf der vom Hersteller empfohlenen Seite, nie auf der Rückwand. Dort sitzen die empfindlichen Kältemittelleitungen und der Kompressor. Stehend ist immer die beste Option. Muss der Kühlschrank kurz gelegt werden, mindestens 12 Stunden warten, bevor er wieder eingeschaltet wird. Vor dem Transport 24 Stunden vorher ausschalten und Gefrierfach vollständig abtauen.",
   },
   {
     question: "Was muss ich bei der Waschmaschine vor dem Umzug tun?",
-    answer:
-      "Transportsicherung einbauen — die meisten Waschmaschinen haben Schraublöcher an der Rückseite, in die die beigelegten Transportbolzen gehören. Diese fixieren die Trommel und verhindern Schäden durch Erschütterungen. Restwasser aus der Maschine ablassen (Sieb und Ablaufschlauch), Stecker und Schläuche sichern. Wassermaschinen immer stehend transportieren.",
+    answer: "Setzen Sie die Transportsicherung ein, sie fixiert die Trommel. Lassen Sie Restwasser über das Flusensieb ab und befestigen Sie Schläuche und Kabel. Transportieren Sie die Waschmaschine stehend.",
   },
   {
     question: "Kann ich ein Klavier selbst umziehen?",
-    answer:
-      "Für ein aufrechtes Klavier sind mindestens vier kräftige Personen nötig, ein Möbelroller und Schutzdecken. Treppen machen es zum echten Kraftakt. Für einen Flügel sollte man grundsätzlich Profis beauftragen — er muss auf einer Seite gestellt, zerlegt und mit Spezialequipment bewegt werden. Das Risiko einer Beschädigung oder Verletzung ist beim Selbstversuch zu hoch.",
+    answer: "Davon raten wir ab. Klaviere wiegen meist 200 bis 300 Kilogramm, auf Treppen wird das gefährlich. Ein Klaviertransport kostet oft 150 bis 400 Euro, je nach Etage und Strecke. Für Flügel brauchen Sie in jedem Fall eine Fachfirma.",
   },
   {
     question: "Wie transportiere ich ein Wasserbett?",
     answer:
-      "Wasserbetten müssen vor dem Transport vollständig entleert werden. Dafür braucht man eine Pumpe und ein Ablaufrohr oder einen Gartenschlauch. Das Ablassen dauert je nach Matratzentyp 20–60 Minuten. Wichtig: Die Vinylmatte vorsichtig aufrollen und gut polstern, da sie bei Knicken oder scharfen Kanten Risse bekommt. Den Rahmen getrennt transportieren.",
+      "Wasserbetten müssen vor dem Transport vollständig entleert werden. Dafür braucht man eine Pumpe und ein Ablaufrohr oder einen Gartenschlauch. Das Ablassen dauert je nach Matratzentyp 20 bis 60 Minuten. Wichtig: Die Vinylmatte vorsichtig aufrollen und gut polstern, da sie bei Knicken oder scharfen Kanten Risse bekommt. Den Rahmen getrennt transportieren.",
   },
   {
     question: "Was kostet der Transport von Sperrgut?",
-    answer:
-      "Das hängt stark vom Gegenstand, der Etage und der Strecke ab. Ein Kühlschrank im Erdgeschoss kostet bei einer kleinen Umzugsfirma kaum Extra. Ein Klavier in den dritten Stock ohne Aufzug kann 200–500 Euro extra kosten. Wer ein einzelnes Sperrgut transportieren lassen will, kann eine Beiladung anfragen — dann fährt das Stück im LKW eines ohnehin fahrenden Transports mit.",
+    answer: "Ein Kühlschrank im Erdgeschoss kostet beim Umzug oft kaum extra. Für ein Klavier sind 150 bis 400 Euro üblich, bei vielen Treppen mehr. Ein Möbellift kostet etwa 150 bis 350 Euro am Tag. Einzelstücke können günstig als Beiladung mitfahren.",
   },
 ];
 
@@ -376,17 +359,16 @@ export const MOEBEL_EINLAGERN_FAQS: { question: string; answer: string }[] = [
   {
     question: "Wann ist das Einlagern von Möbeln sinnvoll?",
     answer:
-      "Immer dann, wenn Möbel vorübergehend keinen Platz haben: bei Umzügen mit zeitlicher Lücke zwischen Auszug und Einzug, bei Renovierungen, wenn die neue Wohnung kleiner ist und nicht alles sofort rein soll, oder bei einer Erbschaft, bei der man noch nicht entschieden hat, was bleiben soll. Auch wer saisonal viel Ausrüstung lagert — Fahrräder, Campingausrüstung — nutzt Self-Storage sinnvoll.",
+      "Immer dann, wenn Möbel vorübergehend keinen Platz haben: bei Umzügen mit zeitlicher Lücke zwischen Auszug und Einzug, bei Renovierungen, wenn die neue Wohnung kleiner ist und nicht alles sofort rein soll, oder bei einer Erbschaft, bei der man noch nicht entschieden hat, was bleiben soll. Auch wer saisonal viel Ausrüstung lagert, etwa Fahrräder oder Campingausrüstung, nutzt Self-Storage sinnvoll.",
   },
   {
     question: "Was kostet ein Lagerraum für Möbel?",
-    answer:
-      "Die Kosten hängen von Größe, Standort und Mietdauer ab. Eine kleine Box (ca. 2–3 m²) für ein WG-Zimmer kostet in der Regel 30–60 Euro pro Monat. Für den Inhalt einer 3-Zimmer-Wohnung braucht man ca. 10–15 m² und zahlt 100–200 Euro monatlich. Städte wie München oder Hamburg liegen deutlich über dem Bundesschnitt. Längere Mietdauern sind oft günstiger pro Monat.",
+    answer: "Self-Storage kostet je nach Stadt und Größe grob 10 bis 75 Euro je m² und Monat, kleine Boxen sind pro Quadratmeter teurer. Ein Lagercontainer mit 30 m³ beim Möbelspediteur liegt bei etwa 120 bis 150 Euro im Monat. Dazu kommen Transport und eventuell Versicherung.",
   },
   {
     question: "Was ist der Unterschied zwischen Self-Storage und klassischem Möbellager?",
     answer:
-      "Beim Self-Storage mietet man eine abgeschlossene Box und hat selbst jederzeit Zugang — kein Voran-melden, kein Warten. Beim klassischen Möbellager übernimmt das Unternehmen das Ein- und Auslagern; man hat keinen direkten Zugang zu den eigenen Sachen. Self-Storage ist flexibler und günstiger für kürzere Zeiträume. Das klassische Möbellager eignet sich eher für Langzeitlagerung oder wenn kein eigenes Transportmittel vorhanden ist.",
+      "Beim Self-Storage mietet man eine abgeschlossene Box und hat selbst jederzeit Zugang, ohne Voranmeldung. Beim klassischen Möbellager übernimmt das Unternehmen das Ein- und Auslagern; man hat keinen direkten Zugang zu den eigenen Sachen. Self-Storage ist flexibler und günstiger für kürzere Zeiträume. Das klassische Möbellager eignet sich eher für Langzeitlagerung oder wenn kein eigenes Transportmittel vorhanden ist.",
   },
   {
     question: "Worauf sollte ich bei der Wahl eines Lagerraums achten?",
@@ -401,40 +383,36 @@ export const MOEBEL_EINLAGERN_FAQS: { question: string; answer: string }[] = [
   {
     question: "Wie bereite ich Möbel optimal für die Lagerung vor?",
     answer:
-      "Möbel demontieren wo möglich — spart Platz und verhindert Schäden durch Eigengewicht. Holzmöbel mit Decken einwickeln, nicht in Plastikfolie — die verhindert die Belüftung und fördert Schimmel. Polstermöbel aufrecht stellen, nicht stapeln. Schränke können gestapelt werden, wenn sie stabil genug sind. Einen Lageplan erstellen, damit man später findet, was man sucht.",
+      "Möbel demontieren wo möglich, spart Platz und verhindert Schäden durch Eigengewicht. Holzmöbel mit Decken einwickeln, nicht in Plastikfolie, die verhindert die Belüftung und fördert Schimmel. Polstermöbel aufrecht stellen, nicht stapeln. Schränke können gestapelt werden, wenn sie stabil genug sind. Einen Lageplan erstellen, damit man später findet, was man sucht.",
   },
 ];
 
 export const ENTRUEMPELUNG_FAQS: { question: string; answer: string }[] = [
   {
     question: "Was kostet eine Entrümpelung?",
-    answer:
-      "Die Kosten liegen je nach Objekt und Region zwischen 15 und 55 Euro pro Quadratmeter. Eine 3-Zimmer-Wohnung kostet beim Profi oft 500 bis 800 Euro pro Zimmer. Keller und Garagen starten ab rund 150 Euro. Großstädte wie München oder Hamburg liegen am oberen Rand, ländliche Regionen meist darunter.",
+    answer: "Rechnen Sie grob mit 80 bis 160 Euro je Kubikmeter, inklusive Tragen und Entsorgung. Ein normal gefüllter Keller mit 5 m³ kostet damit etwa 400 bis 800 Euro. Etage, Laufweg und Sondermüll machen es teurer.",
   },
   {
     question: "Was ist der Unterschied zwischen Entrümpelung und Haushaltsauflösung?",
     answer:
-      "Bei einer Entrümpelung wird ausgemistet — Gerümpel, Sperrmüll und überflüssige Gegenstände werden entsorgt. Eine Haushaltsauflösung geht weiter: Der gesamte Haushalt wird komplett geräumt, oft mit Wertermittlung und Verkauf verwertbarer Stücke. Die Haushaltsauflösung ist typisch bei Umzügen ins Pflegeheim oder nach einem Erbfall.",
+      "Bei einer Entrümpelung wird ausgemistet: Gerümpel, Sperrmüll und überflüssige Gegenstände werden entsorgt. Eine Haushaltsauflösung geht weiter: Der gesamte Haushalt wird komplett geräumt, oft mit Wertermittlung und Verkauf verwertbarer Stücke. Die Haushaltsauflösung ist typisch bei Umzügen ins Pflegeheim oder nach einem Erbfall.",
   },
   {
     question: "Was ist Wertanrechnung und lohnt sie sich?",
     answer:
-      "Seriöse Entrümpler schauen sich verwertbare Gegenstände an — gut erhaltene Möbel, Antiquitäten, funktionstüchtige Elektrogeräte — und ziehen deren Marktwert vom Gesamtpreis ab. Im besten Fall, bei sehr hochwertigem Inventar, kann die Entrümpelung dadurch kostenlos oder sogar mit einer kleinen Auszahlung enden. Fordern Sie immer eine schriftliche Aufschlüsselung.",
+      "Seriöse Entrümpler schauen sich verwertbare Gegenstände an, gut erhaltene Möbel, Antiquitäten, funktionstüchtige Elektrogeräte und ziehen deren Marktwert vom Gesamtpreis ab. Im besten Fall, bei sehr hochwertigem Inventar, kann die Entrümpelung dadurch kostenlos oder sogar mit einer kleinen Auszahlung enden. Fordern Sie immer eine schriftliche Aufschlüsselung.",
   },
   {
     question: "Kann ich vor dem Umzug selbst entrümpeln?",
-    answer:
-      "Ja — und es lohnt sich. Alles was Sie selbst weg­bringen, reduziert Transportvolumen und damit Umzugskosten. Kleidung, Bücher und Kleinkram können Sie leicht selbst über Wertstoffhöfe (oft bis zu 2 m³ kostenlos), Spendenboxen oder Online-Kleinanzeigen loswerden. Nur bei großem Sperrmüll, mehreren Stockwerken ohne Aufzug oder Zeitdruck macht ein Profi mehr Sinn.",
+    answer: "Ja, und es lohnt sich. Jeder Kubikmeter weniger spart beim Umzug. Viele Kommunen holen Sperrmüll ab oder nehmen haushaltsübliche Mengen am Wertstoffhof an. Bei großen Mengen, Treppen oder Zeitdruck hilft eine Firma.",
   },
   {
     question: "Wie erkenne ich eine seriöse Entrümpelungsfirma?",
-    answer:
-      "Seriöse Anbieter besichtigen das Objekt kostenlos vor Ort (oder verlangen aussagekräftige Fotos), geben ein schriftliches Festpreisangebot und stellen Entsorgungsnachweise aus. Holen Sie mindestens drei Angebote ein — regionale Preisunterschiede können bis zu 40 Prozent betragen. Vorsicht bei Firmen, die ausschließlich telefonische Sofortpreise nennen oder Vorauszahlung verlangen.",
+    answer: "Sie besichtigt vorher oder verlangt aussagekräftige Fotos, nennt einen schriftlichen Festpreis und erklärt, wie entsorgt wird. Holen Sie zwei bis drei Angebote ein. Vorsicht bei Sofortpreisen am Telefon und hoher Vorkasse.",
   },
   {
     question: "Wie viel kann ich durch Eigenleistung bei der Entrümpelung sparen?",
-    answer:
-      "Wer Kleinzeug, Kleidung und leichte Gegenstände selbst vorsortiert und entsorgt, kann die Kosten für den Profi um 20 bis 40 Prozent senken. Zusätzlich lassen sich gut erhaltene Möbel und Elektrogeräte über Kleinanzeigen oder Flohmärkte verkaufen — das reduziert das Volumen und bringt etwas Geld zurück.",
+    answer: "Der Preis hängt vor allem am Volumen. Wenn Sie ein Drittel selbst aussortieren, sinken die Kosten grob in ähnlicher Größenordnung. Anfahrt und Grundpreis bleiben aber gleich.",
   },
 ];
 
@@ -456,33 +434,27 @@ export const UMZUGSHELFER_FAQS: { question: string; answer: string }[] = [
 export const RECHNER_FAQS: { question: string; answer: string }[] = [
   {
     question: "Was ist der Unterschied zwischen Schnellschätzung und Detailrechner?",
-    answer:
-      "Die Schnellschätzung liefert in wenigen Eingaben eine erste Preisorientierung. Die detaillierte Berechnung berücksichtigt zusätzlich Inventar, Gebäude und Zusatzleistungen und hilft damit bei der Vorbereitung einer Angebotsanfrage. Eine höhere Preisgenauigkeit ist bislang nicht belegt.",
+    answer: "Die Schnellschätzung braucht nur Fläche, Zimmer, Entfernung, Personen und Bundesland. Mit der Möbelliste kommen Etagen, Laufwege und Zusatzleistungen dazu. Außerdem haben Sie damit eine fertige Liste für Angebotsanfragen.",
   },
   {
     question: "Ist das Ergebnis ein verbindlicher Preis?",
-    answer:
-      "Nein. Der Rechner zeigt einen Preiskorridor für typische Marktbedingungen. Verbindlich wird ein Preis erst durch ein konkretes Angebot oder eine Besichtigung durch ein Umzugsunternehmen.",
+    answer: "Nein, es ist ein Richtwert. Verbindlich ist nur ein schriftliches Angebot, am besten nach einer Besichtigung vor Ort oder per Video.",
   },
   {
     question: "Muss ich meine Daten an Umzugsfirmen weitergeben?",
-    answer:
-      "Nein. Der Rechner ist auf Orientierung ausgelegt und dient gerade dazu, ohne Lead-Weitergabe ein erstes Preisgefühl zu bekommen.",
+    answer: "Nein. Der Rechner fragt weder Telefonnummer noch E-Mail-Adresse ab und schickt nichts an Firmen.",
   },
   {
     question: "Wie genau kann ich meine Umzugskosten online berechnen?",
-    answer:
-      "Die Schnellschätzung liefert einen groben Rahmen auf Basis von Wohnfläche, Entfernung und Haushaltsgröße. Im Detailmodus fließen zusätzlich Möbelliste, Etage, Aufzug, Zugang und Sonderleistungen ein — das Ergebnis ist dann deutlich näher am späteren Firmenangebot. In beiden Fällen handelt es sich um einen Preiskorridor, nicht um einen Festpreis.",
+    answer: "Gut genug für die Budgetplanung und um Angebote einzuordnen. Nicht genau genug für einen Festpreis: Zugang, Saison und Auslastung der Firma kennt kein Rechner.",
   },
   {
     question: "Was kostet ein Umzug mit 80 qm Wohnfläche?",
-    answer:
-      "Für eine Wohnung mit 80 m² (typisch 3 Zimmer, 2-Personen-Haushalt) liegt der Preiskorridor bei einem lokalen Umzug zwischen 900 und 2.000 Euro mit Umzugsfirma. Bei einem Fernumzug ab 200 km steigt der Rahmen auf 1.500 bis 3.500 Euro. Geben Sie Ihre konkreten Daten in den Rechner ein, um einen genaueren Wert zu erhalten.",
+    answer: `Mit 80 m², 3 Zimmern und zwei Personen rechnen wir mit ${priceFor(EIGHTY, 50).range} bis 50 km und ${priceFor(EIGHTY, 200).range} bei 200 km. Packservice, Küche und Halteverbot kommen dazu.`,
   },
   {
     question: "Welche Zusatzkosten werden beim Umzug oft vergessen?",
-    answer:
-      "Häufig unterschätzt werden: Halteverbotszone (30–100 Euro je Adresse), Verpackungsmaterial (80–200 Euro), Nachsendeauftrag (32 Euro), Renovierung der alten Wohnung, Kaution für die neue Wohnung, doppelte Miete bei Überschneidung und Ummeldungsgebühren. Unser Rechner weist auf die wichtigsten Zusatzkosten hin.",
+    answer: "Halteverbot (80 bis 200 Euro je Adresse über Dienstleister), Kartons (2 bis 4 Euro je Stück), Nachsendeauftrag (31,90 Euro online für 6 Monate), Küchenmontage (400 bis 1.200 Euro), Renovierung, Kaution und doppelte Miete.",
   },
 ];
 
@@ -504,33 +476,27 @@ export const NACHSENDEAUFTRAG_FAQS: { question: string; answer: string }[] = [
 export const WOHNUNGSAUFLOESUNG_FAQS: { question: string; answer: string }[] = [
   {
     question: "Wie lange haben Erben Zeit, die Wohnung zu kündigen?",
-    answer:
-      "Nach einem Todesfall können Erben das Mietverhältnis mit dem außerordentlichen Sonderkündigungsrecht nach § 580 BGB innerhalb eines Monats nach Kenntnis des Todesfalls kündigen. Danach gilt die reguläre Kündigungsfrist von drei Monaten. Insgesamt endet das Mietverhältnis also frühestens nach vier Monaten ab Todesfall.",
+    answer: "Erben, die nicht selbst in der Wohnung lebten, können innerhalb eines Monats kündigen, nachdem sie vom Tod und vom Mietverhältnis wissen (§ 564 und § 580 BGB). Es gilt die gesetzliche Frist: Wer bis zum dritten Werktag kündigt, beendet den Vertrag zum Ablauf des übernächsten Monats. Auch der Vermieter hat dieses Recht.",
   },
   {
     question: "Wer bezahlt die Wohnungsauflösung, wenn jemand ins Pflegeheim zieht?",
-    answer:
-      "Die Pflegeversicherung übernimmt die Kosten der Wohnungsauflösung nicht. Die Kosten trägt die betroffene Person aus eigenem Vermögen. Ist das Vermögen aufgebraucht und liegt es unter dem Schonvermögen von 10.000 Euro, kann das Sozialamt nach § 35 SGB XII einspringen — aber nur, wenn der Antrag vor Beauftragung einer Firma gestellt wird.",
+    answer: "Zunächst die betroffene Person selbst. Die Pflegekasse zahlt die Auflösung nicht. Reichen Einkommen und Vermögen nicht, kann das Sozialamt helfen. Klären Sie das schriftlich, bevor Sie eine Firma beauftragen.",
   },
   {
     question: "Darf ich als Angehöriger die Wohnung eines Demenzkranken kündigen?",
-    answer:
-      "Nur wenn Sie eine notariell beglaubigte Vorsorgevollmacht besitzen, die Wohnungskündigungen ausdrücklich einschließt. Liegt keine Vollmacht vor, muss das Betreuungsgericht einen Betreuer bestellen und die Kündigung genehmigen (§ 1833 BGB). Eigenmächtige Kündigungen sind unwirksam.",
+    answer: "Nur mit einer schriftlichen Vollmacht, die Wohnungsangelegenheiten abdeckt, oder als rechtlicher Betreuer. Betreuer brauchen für die Kündigung der selbst genutzten Wohnung zusätzlich die Genehmigung des Betreuungsgerichts (§ 1833 BGB). Verwandtschaft allein reicht nicht.",
   },
   {
     question: "Können Kinder für Pflegeheimkosten oder Wohnungsauflösung haftbar gemacht werden?",
-    answer:
-      "Nein. Das Angehörigen-Entlastungsgesetz schützt Kinder vor direkter Kostenbeteiligung, solange ihr Jahresbruttoeinkommen unter 100.000 Euro liegt. Sie haften also nicht persönlich für Miet- oder Auflösungskosten der Eltern.",
+    answer: "Das Sozialamt greift beim Elternunterhalt erst auf Kinder mit mehr als 100.000 Euro Bruttojahreseinkommen zurück. Wer aber selbst eine Firma beauftragt, muss sie auch bezahlen. Erben haften grundsätzlich für Schulden des Nachlasses.",
   },
   {
     question: "Was kostet eine Wohnungsauflösung für eine 60-m²-Wohnung?",
-    answer:
-      "In deutschen Großstädten liegen die Kosten für eine 60-m²-Wohnung in der Regel zwischen 950 und 1.650 Euro. Der Preis hängt vom Inhalt, der Etage, dem Aufzug und dem Zustand ab. Brauchbare Gegenstände können den Preis senken, wenn die Firma Wertanrechnung anbietet.",
+    answer: "Bei normaler Füllung rechnen wir mit rund 12 m³ und damit etwa 950 bis 1.950 Euro. Eine volle Wohnung mit Keller kann deutlich mehr kosten. Verwertbare Möbel senken den Preis, wenn die Firma sie anrechnet.",
   },
   {
     question: "Können die Kosten der Wohnungsauflösung steuerlich abgesetzt werden?",
-    answer:
-      "Im Todesfall ja: Kosten für die Wohnungsauflösung gelten als Nachlassverbindlichkeit und können in der Erbschaftssteuererklärung abgezogen werden, wenn sie innerhalb der ersten 6 Monate nach dem Tod entstehen. Wer keine Erbschaftssteuer zahlt, kann alternativ haushaltsnahe Dienstleistungen nach § 35a EStG geltend machen: 20 Prozent der Kosten, maximal 4.000 Euro Steuerersparnis pro Jahr.",
+    answer: "Nach einem Todesfall können Kosten der Nachlassregelung die Erbschaftsteuer mindern. Die Steuerermäßigung nach § 35a EStG gilt für Arbeiten im eigenen Haushalt und passt bei der Wohnung anderer oft nicht. Fragen Sie dazu eine Steuerberatung oder das Finanzamt.",
   },
 ];
 
@@ -556,7 +522,7 @@ export const ADRESSAENDERUNG_FAQS: { question: string; answer: string }[] = [
 export const UMZUG_MIT_KINDERN_FAQS: { question: string; answer: string }[] = [
   {
     question: "Ab welchem Alter sollte man Kinder in die Umzugsplanung einbeziehen?",
-    answer: "Bereits ab 3–4 Jahren können Kinder altersgerecht einbezogen werden. Zeigen Sie ihnen Fotos der neuen Wohnung, lassen Sie sie beim Packen eigener Spielsachen helfen. Schulkinder sollten aktiv mitreden dürfen — etwa bei der Gestaltung ihres neuen Zimmers.",
+    answer: "Bereits ab 3 bis 4 Jahren können Kinder altersgerecht einbezogen werden. Zeigen Sie ihnen Fotos der neuen Wohnung, lassen Sie sie beim Packen eigener Spielsachen helfen. Schulkinder sollten aktiv mitreden dürfen, etwa bei der Gestaltung ihres neuen Zimmers.",
   },
   {
     question: "Wann ist der beste Zeitpunkt für einen Umzug mit Kindern?",
@@ -564,68 +530,68 @@ export const UMZUG_MIT_KINDERN_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "Wie meldet man Kinder in der neuen Schule an?",
-    answer: "Kontaktieren Sie das Schulamt am neuen Wohnort möglichst früh. Benötigt werden: Geburtsurkunde, letztes Zeugnis, Anmeldebestätigung des Einwohnermeldeamts. Bei Grundschulen gilt oft ein Sprengelprinzip — das Schulamt weist die zuständige Schule zu.",
+    answer: "Kontaktieren Sie das Schulamt am neuen Wohnort möglichst früh. Benötigt werden: Geburtsurkunde, letztes Zeugnis, Anmeldebestätigung des Einwohnermeldeamts. Bei Grundschulen gilt oft ein Sprengelprinzip. Das Schulamt weist die zuständige Schule zu.",
   },
   {
     question: "Wie reagieren Kinder typischerweise auf einen Umzug?",
-    answer: "Kleinkinder (bis 3) passen sich meist schnell an. Kindergartenkinder (3–6) können Trennungsangst zeigen. Grundschulkinder trauern oft um Freundschaften. Teenager können mit Wut oder Rückzug reagieren. Alle Reaktionen sind normal und gehen in der Regel nach einigen Wochen zurück.",
+    answer: "Kleinkinder (bis 3) passen sich meist schnell an. Kindergartenkinder (3 bis 6) können Trennungsangst zeigen. Grundschulkinder trauern oft um Freundschaften. Teenager können mit Wut oder Rückzug reagieren. Alle Reaktionen sind normal und gehen in der Regel nach einigen Wochen zurück.",
   },
   {
     question: "Muss die Kita-Anmeldung am neuen Wohnort vorab erfolgen?",
-    answer: "Ja, unbedingt. Kita-Plätze sind knapp — melden Sie Ihr Kind so früh wie möglich am neuen Wohnort an, idealerweise 3–6 Monate vor dem Umzug. In vielen Städten gibt es zentrale Online-Portale (z. B. Little Bird, Kita-Navigator).",
+    answer: "Ja, unbedingt. Kita-Plätze sind knapp, melden Sie Ihr Kind so früh wie möglich am neuen Wohnort an, idealerweise 3 bis 6 Monate vor dem Umzug. In vielen Städten gibt es zentrale Online-Portale (z. B. Little Bird, Kita-Navigator).",
   },
 ];
 
 export const ERSTE_WOHNUNG_FAQS: { question: string; answer: string }[] = [
   {
     question: "Was kostet die Grundausstattung für die erste eigene Wohnung?",
-    answer: "Für eine spartanische Grundausstattung sollten Sie mit 2.000–3.500 Euro rechnen: Bett und Matratze (300–600 €), Kühlschrank (200–400 €), Waschmaschine (300–500 €), Herd/Kochfeld (150–400 €), Geschirr und Besteck (50–100 €), Bettwäsche und Handtücher (80–150 €). Gebrauchte Möbel von Kleinanzeigen oder Sozialkaufhäusern können die Kosten erheblich senken.",
+    answer: "Neu gekauft kommen schnell 2.000 bis 3.500 Euro zusammen: Bett und Matratze, Kühlschrank, Waschmaschine, Tisch, Stühle, Geschirr und Wäsche. Gebraucht geht es oft für deutlich weniger.",
   },
   {
     question: "Welche laufenden Kosten kommen auf mich zu?",
-    answer: "Neben der Kaltmiete: Nebenkosten (ca. 2,50–3,50 €/m²), Strom (ca. 40–60 €/Monat für 1 Person), Internet (25–45 €), Rundfunkbeitrag (18,36 €), Haftpflichtversicherung (5–10 €) und Lebensmittel (200–350 €). Als Faustregel gilt: Die Warmmiete sollte maximal ein Drittel des Nettoeinkommens betragen.",
+    answer: "Neben der Kaltmiete: Nebenkosten (ca. 2,50 bis 3,50 €/m²), Strom (ca. 40 bis 60 €/Monat für 1 Person), Internet (25 bis 45 €), Rundfunkbeitrag (18,36 €), Haftpflichtversicherung (5 bis 10 €) und Lebensmittel (200 bis 350 €). Als Faustregel gilt: Die Warmmiete sollte maximal ein Drittel des Nettoeinkommens betragen.",
   },
   {
     question: "Was muss ich vor dem Einzug erledigen?",
-    answer: "Strom- und Gasanbieter anmelden (sonst Grundversorgung zu teuren Tarifen), Internetanschluss bestellen (Wartezeit oft 2–4 Wochen), Nachsendeauftrag einrichten, Einwohnermeldeamt (innerhalb von 14 Tagen), GEZ-Anmeldung, Schlüsselübergabe mit Übergabeprotokoll, Haftpflichtversicherung abschließen.",
+    answer: "Stromvertrag mindestens zwei Wochen vorher abschließen, sonst landen Sie zunächst in der Grundversorgung. Internet vier bis sechs Wochen vorher bestellen. Zur Übergabe Protokoll und Zählerstände festhalten. Nach dem Einzug bleiben zwei Wochen für die Anmeldung beim Bürgeramt. Klären Sie auch den Rundfunkbeitrag.",
   },
   {
     question: "Brauche ich eine Hausratversicherung?",
-    answer: "Für die erste Wohnung mit wenig Inventar ist eine Hausratversicherung optional. Eine private Haftpflichtversicherung ist dagegen Pflicht — sie schützt bei Schäden an der Mietwohnung (z. B. Wasserschaden). Hausrat lohnt sich erst, wenn der Besitz einen nennenswerten Wert hat (ab ca. 10.000 €).",
+    answer: "Pflicht ist sie nicht. Sie lohnt sich, wenn Sie Ihren Hausrat nach einem Brand oder Einbruch nicht selbst ersetzen könnten. Wichtiger ist meist eine private Haftpflichtversicherung. Auch sie ist freiwillig, deckt aber oft Mietsachschäden ab.",
   },
   {
     question: "Kann ich als Student oder Azubi eine Wohnung mieten?",
-    answer: "Ja, aber Vermieter verlangen oft Sicherheiten: Bürgschaft der Eltern, Mietkaution (max. 3 Monatsmieten), Einkommensnachweise oder BAföG-Bescheid. Eine Elternbürgschaft ist das gängigste Modell. WG-Zimmer sind die günstigere Alternative mit weniger bürokratischen Hürden.",
+    answer: "Ja. Vermieter verlangen oft eine Bürgschaft der Eltern oder einen Einkommensnachweis. Die Kaution darf höchstens drei Nettokaltmieten betragen und in drei Monatsraten gezahlt werden (§ 551 BGB).",
   },
 ];
 
 export const UMZUGSFIRMA_FAQS: { question: string; answer: string }[] = [
   {
     question: "Woran erkenne ich eine seriöse Umzugsfirma?",
-    answer: "Achten Sie auf: Festpreisangebot nach Besichtigung (nicht nur telefonisch), transparente AGB, gültige Transportversicherung, Handelsregistereintrag, positive Bewertungen auf unabhängigen Portalen. Seriöse Firmen drängen nicht zum Sofort-Abschluss und verlangen keine Vorauszahlung.",
+    answer: "Sie besichtigt vor Ort oder per Video, nennt eine vollständige Anschrift, gibt den Preis schriftlich mit Mehrwertsteuer an und erklärt Haftung und Versicherung. Für Fahrzeuge über 3,5 Tonnen braucht sie eine Güterkraftverkehrserlaubnis. Vorsicht bei hoher Anzahlung, Barzahlung ohne Rechnung und Zeitdruck.",
   },
   {
     question: "Was kostet eine Umzugsfirma für eine 3-Zimmer-Wohnung?",
-    answer: "Für einen lokalen Umzug (unter 50 km) einer 3-Zimmer-Wohnung liegt der Preiskorridor bei 800–1.800 Euro. Fernumzüge kosten 1.500–3.500 Euro. Der Preis hängt von Volumen, Etage, Parkplatzsituation und gewählten Zusatzleistungen (Ein-/Auspacken, Möbelmontage) ab.",
+    answer: `Richtwert für 75 m²: ${priceFor(HOME_SIZES[2], 50).range} bis 50 km, ${priceFor(HOME_SIZES[2], 200).range} bei 200 km und ${priceFor(HOME_SIZES[2], 500).range} bei 500 km. Enthalten sind Tragen und Transport. Packservice, Montage und Halteverbot kommen dazu.`,
   },
   {
     question: "Wie viele Angebote sollte ich einholen?",
-    answer: "Mindestens drei Angebote von verschiedenen Firmen, idealerweise nach einer Vor-Ort-Besichtigung. Telefonische Pauschalangebote sind oft ungenau und führen zu Nachforderungen am Umzugstag. Vergleichen Sie nicht nur den Preis, sondern auch den Leistungsumfang und die Versicherungssumme.",
+    answer: "Zwei bis drei reichen meist, wenn alle dieselbe Umzugsliste bekommen. Vergleichen Sie Endpreis, Leistungen, Haftung und Stornoregeln.",
   },
   {
     question: "Was ist bei der Transportversicherung zu beachten?",
-    answer: "Seriöse Umzugsfirmen haben eine Transportversicherung mit mindestens 620 Euro pro Kubikmeter Ladegut (gesetzliches Minimum). Hochwertige Möbel oder Elektronik sollten per Zusatzversicherung abgesichert werden. Lassen Sie sich die Versicherungspolice zeigen und klären Sie die Selbstbeteiligung.",
+    answer: "Umzugsfirmen haften gesetzlich bis 620 Euro je Kubikmeter benötigtem Laderaum (§ 451e HGB). Das ist eine Haftungsgrenze, keine Versicherung, und es gibt Ausschlüsse. Für wertvolle Stücke fragen Sie nach einer Transportversicherung zum Neu- oder Zeitwert. Offene Schäden melden Sie spätestens am Tag nach der Lieferung, verdeckte binnen 14 Tagen.",
   },
   {
     question: "Kann ich Teilleistungen buchen?",
-    answer: "Ja, viele Firmen bieten modulare Angebote: nur Transport (Sie packen selbst), Transport + Möbelmontage, Komplettumzug mit Ein- und Auspacken. Teilleistungen können die Kosten deutlich senken — der reine Transport einer 3-Zimmer-Wohnung ist oft 30–40 % günstiger als ein Komplettumzug.",
+    answer: "Ja. Viele Firmen übernehmen nur Transport und Tragen, während Sie selbst packen und Möbel abbauen. Lassen Sie sich beide Varianten anbieten, dann sehen Sie die Ersparnis.",
   },
 ];
 
 export const RENOVIERUNGSPFLICHT_FAQS: { question: string; answer: string }[] = [
   {
     question: "Muss ich beim Auszug renovieren?",
-    answer: "Nur wenn der Mietvertrag eine wirksame Schönheitsreparaturklausel enthält UND Sie die Wohnung in renoviertem Zustand übernommen haben. Starre Fristenpläne (z. B. 'alle 3 Jahre Küche streichen') sind unwirksam. Im Zweifel gilt: unrenoviert übernommen = unrenoviert zurückgeben.",
+    answer: "Nur wenn der Mietvertrag Schönheitsreparaturen wirksam auf Sie überträgt und Bedarf besteht. Starre Fristen sind unwirksam. Haben Sie die Wohnung unrenoviert und ohne angemessenen Ausgleich übernommen, müssen Sie nach der BGH-Rechtsprechung in der Regel nicht renovieren.",
   },
   {
     question: "Was zählt als Schönheitsreparatur?",
@@ -633,11 +599,11 @@ export const RENOVIERUNGSPFLICHT_FAQS: { question: string; answer: string }[] = 
   },
   {
     question: "Was bedeutet 'besenrein' zurückgeben?",
-    answer: "Besenrein bedeutet: grob gereinigt, keine persönlichen Gegenstände, keine groben Verschmutzungen. Es bedeutet NICHT: professionelle Grundreinigung, streichen oder tapezieren. Besenrein ist der Minimalstandard, den jeder Mieter schuldet — unabhängig von der Renovierungsklausel.",
+    answer: "Besenrein bedeutet: grob gereinigt, keine persönlichen Gegenstände, keine groben Verschmutzungen. Es bedeutet NICHT: professionelle Grundreinigung, streichen oder tapezieren. Besenrein ist der Minimalstandard, den jeder Mieter schuldet, unabhängig von der Renovierungsklausel.",
   },
   {
     question: "Kann der Vermieter eine bestimmte Farbe beim Streichen verlangen?",
-    answer: "Während der Mietzeit dürfen Sie die Wohnung in jeder Farbe streichen. Beim Auszug darf der Vermieter nur neutrale, helle Farben verlangen (Weiß, Hellbeige, Hellgrau). Eine Klausel, die während der Mietzeit bestimmte Farben vorschreibt, ist unwirksam (BGH, 2009).",
+    answer: "Während der Mietzeit darf er Ihnen keine Farbe vorschreiben. Wer eine neutral gestrichene Wohnung mit kräftigen Farben zurückgibt, kann aber schadensersatzpflichtig sein (BGH, VIII ZR 416/12). Streichen Sie bunte Wände vor der Übergabe hell und neutral.",
   },
   {
     question: "Wann ist eine Renovierungsklausel im Mietvertrag unwirksam?",
@@ -648,7 +614,7 @@ export const RENOVIERUNGSPFLICHT_FAQS: { question: string; answer: string }[] = 
 export const UEBERGABEPROTOKOLL_FAQS: { question: string; answer: string }[] = [
   {
     question: "Ist ein Übergabeprotokoll Pflicht?",
-    answer: "Nein, es gibt keine gesetzliche Pflicht. Aber ohne Protokoll stehen Sie im Streitfall ohne Beweis da. Sowohl Mieter als auch Vermieter profitieren von einer sauberen Dokumentation — es schützt beide Seiten vor ungerechtfertigten Forderungen.",
+    answer: "Nein, es gibt keine gesetzliche Pflicht. Aber ohne Protokoll stehen Sie im Streitfall ohne Beweis da. Sowohl Mieter als auch Vermieter profitieren von einer sauberen Dokumentation. Es schützt beide Seiten vor ungerechtfertigten Forderungen.",
   },
   {
     question: "Was muss in einem Übergabeprotokoll stehen?",
@@ -656,11 +622,11 @@ export const UEBERGABEPROTOKOLL_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "Wer erstellt das Übergabeprotokoll?",
-    answer: "Üblicherweise der Vermieter oder die Hausverwaltung. Aber: Wenn der Vermieter keins mitbringt, erstellen Sie selbst eines. Es gibt kein festgelegtes Format — wichtig ist nur, dass beide Parteien es unterschreiben.",
+    answer: "Üblicherweise der Vermieter oder die Hausverwaltung. Aber: Wenn der Vermieter keins mitbringt, erstellen Sie selbst eines. Es gibt kein festgelegtes Format, wichtig ist nur, dass beide Parteien es unterschreiben.",
   },
   {
     question: "Soll ich Fotos beim Übergabeprotokoll machen?",
-    answer: "Unbedingt. Fotografieren Sie jeden Raum, alle vorhandenen Mängel und die Zählerstände. Fotos mit Zeitstempel sind vor Gericht als Beweis verwertbar. Idealerweise in Anwesenheit des Vermieters, damit der Zustand unstrittig dokumentiert ist.",
+    answer: "Ja. Fotografieren Sie jeden Raum, alle Mängel und die Zählerstände, am besten in Anwesenheit der anderen Partei. Fotos ersetzen das unterschriebene Protokoll nicht, stützen aber Ihre Darstellung.",
   },
   {
     question: "Was tun, wenn der Vermieter das Protokoll nicht unterschreiben will?",
@@ -671,7 +637,7 @@ export const UEBERGABEPROTOKOLL_FAQS: { question: string; answer: string }[] = [
 export const UMZUGSTAG_PLANER_FAQS: { question: string; answer: string }[] = [
   {
     question: "Wie lange dauert ein Umzug am Umzugstag?",
-    answer: "Ein typischer lokaler Umzug einer 3-Zimmer-Wohnung dauert 6–10 Stunden inklusive Be- und Entladen, Fahrt und Grundeinrichtung. Mit professionellen Helfern eher 5–7 Stunden, in Eigenregie oft länger.",
+    answer: "Eine 3-Zimmer-Wohnung dauert in derselben Stadt meist 6 bis 10 Stunden, vom ersten Karton bis zum leeren LKW. Aufbauen und Auspacken kommen dazu.",
   },
   {
     question: "Wann sollte der Umzugstag beginnen?",
@@ -683,22 +649,22 @@ export const UMZUGSTAG_PLANER_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "Wie viele Helfer brauche ich?",
-    answer: "Faustregel: 1 Helfer pro Zimmer, mindestens 2 Personen. Für eine 3-Zimmer-Wohnung sind 3–4 Helfer ideal. Bei schwerem Mobiliar (Klavier, Tresor) mindestens 4 kräftige Personen einplanen.",
+    answer: "Faustregel: 1 Helfer pro Zimmer, mindestens 2 Personen. Für eine 3-Zimmer-Wohnung sind 3 bis 4 Helfer ideal. Bei schwerem Mobiliar (Klavier, Tresor) mindestens 4 kräftige Personen einplanen.",
   },
 ];
 
 export const ENTRUEMPELUNG_RECHNER_FAQS: { question: string; answer: string }[] = [
   {
     question: "Was kostet eine Entrümpelung pro Quadratmeter?",
-    answer: "Als grobe Orientierung: 30–80 Euro pro Quadratmeter je nach Füllgrad, Etage und Region. Eine leicht gefüllte 60-m²-Wohnung im Erdgeschoss kann ab 500 Euro kosten, eine vollgestopfte 60-m²-Wohnung im 4. OG ohne Aufzug bis 3.000 Euro.",
+    answer: "Sinnvoller ist der Preis nach Volumen: etwa 80 bis 160 Euro je Kubikmeter. Bei einer normal gefüllten Wohnung ergibt das ungefähr 16 bis 32 Euro je m², bei einer sehr vollen das Doppelte. Etagen ohne Aufzug kommen dazu.",
   },
   {
     question: "Was kostet ein Container für die Entrümpelung?",
-    answer: "Ein 5-m³-Container (Absetzcontainer) kostet 200–400 Euro inkl. Lieferung und Abholung. Ein 10-m³-Container liegt bei 350–600 Euro. Hinzu kommen Entsorgungsgebühren je nach Abfallart. Sperrmüll ist günstiger als Bauschutt oder Sondermüll.",
+    answer: "Unser Rechner setzt für 5 m³ etwa 200 bis 400 Euro und für 10 m³ etwa 400 bis 750 Euro an, inklusive Lieferung und Abholung. Abfallart und Region verändern den Preis stark. Steht der Container auf der Straße, brauchen Sie eine Genehmigung.",
   },
   {
     question: "Lohnt sich eine Entrümpelungsfirma?",
-    answer: "Bei großen Mengen, schweren Möbeln, höheren Etagen oder Sondermüll (Farben, Elektrogeräte) lohnt sich eine Firma fast immer. Sie übernimmt Sortierung, Transport und fachgerechte Entsorgung. Brauchbare Gegenstände können den Preis über Wertanrechnung senken.",
+    answer: "Bei großen Mengen, schweren Möbeln, höheren Etagen oder wenig Zeit oft ja. Sie übernimmt Tragen, Sortieren und Entsorgen. Farben, Lacke und andere Schadstoffe müssen Sie vorher ansprechen.",
   },
   {
     question: "Wie kann ich die Entrümpelungskosten senken?",

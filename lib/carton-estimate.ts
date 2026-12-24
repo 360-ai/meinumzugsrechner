@@ -40,8 +40,8 @@ const HOUSEHOLD_MULTIPLIER: Record<HouseholdLevel, number> = {
 };
 
 const WOHNDAUER_MULTIPLIER: Record<WohndauerLevel, number> = {
-  kurz: 0.85,  // 0–3 Jahre: wenig angesammelt
-  mittel: 1.0, // 3–10 Jahre: typisch
+  kurz: 0.85,  // 0 bis 3 Jahre: wenig angesammelt
+  mittel: 1.0, // 3 bis 10 Jahre: typisch
   lang: 1.2,   // 10+ Jahre: viel angesammelt
 };
 

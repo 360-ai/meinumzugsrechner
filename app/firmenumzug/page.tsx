@@ -1,267 +1,87 @@
-import Link from "next/link";
-import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
+import { formatRange } from "@/lib/price-table";
 import { webPageAndFaqSchema } from "@/lib/schema";
-import { pageCanonical } from "@/lib/site";
+import { CONTENT_YEAR, SITE_CONTENT_DATE_LABEL, pageCanonical } from "@/lib/site";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-const PAGE_TITLE =
-  "Firmenumzug Kosten 2026 – Was kostet ein Büroumzug? | meinumzugsrechner.de";
-const PAGE_DESC =
-  "Büroumzug bis 10 Personen: 1.500–4.000 €. Größere Firmen: 5.000–15.000 €+. Kostenlos berechnen – mit Preistabelle nach Bürogröße.";
+/** Überschlag: 6 bis 8 m³ je Arbeitsplatz, rund 25 bis 55 € je m³. Quellen: docs/preisquellen-2026-12.md */
+const PER_DESK: [number, number] = [150, 450];
+const DESKS = [5, 10, 20, 50];
+
+const PATH = "/firmenumzug/";
+const TITLE = `Firmenumzug Kosten ${CONTENT_YEAR}: Was kostet ein Büroumzug?`;
+const DESC = `Büroumzug überschlagen: rund ${formatRange(...PER_DESK)} je Arbeitsplatz bis 50 km. Mit Tabelle nach Bürogröße, Kostentreibern und Tipps für die Anfrage.`;
 
 export const metadata: Metadata = {
-  title: PAGE_TITLE,
-  description: PAGE_DESC,
-  keywords: [
-    "Firmenumzug Kosten",
-    "Büroumzug Kosten",
-    "Firmenumzug planen",
-    "Gewerbeumzug",
-    "Büroumzug was kostet",
-    "Firmenumzug beauftragen",
-  ],
-  ...pageCanonical("/firmenumzug/"),
-  openGraph: {
-    type: "website",
-    title: "Firmenumzug Kosten 2026 – Was kostet ein Büroumzug?",
-    description: PAGE_DESC,
-    url: "/firmenumzug/",
-  },
+  title: TITLE,
+  description: DESC,
+  ...pageCanonical(PATH),
+  openGraph: { type: "website", title: TITLE, description: DESC, url: PATH },
   robots: { index: true, follow: true },
 };
 
-const PRICE_TABLE = [
-  {
-    size: "Kleines Büro",
-    persons: "1–5 Personen",
-    area: "bis 80 m²",
-    local: "1.500–3.500 €",
-    long: "3.000–6.000 €",
-  },
-  {
-    size: "Mittleres Büro",
-    persons: "6–15 Personen",
-    area: "80–200 m²",
-    local: "3.500–8.000 €",
-    long: "6.000–15.000 €",
-  },
-  {
-    size: "Großes Büro",
-    persons: "16–30 Personen",
-    area: "200–400 m²",
-    local: "8.000–18.000 €",
-    long: "15.000–35.000 €",
-  },
-  {
-    size: "Unternehmen",
-    persons: "30+ Personen",
-    area: "400+ m²",
-    local: "ab 18.000 €",
-    long: "ab 35.000 €",
-  },
-];
+const range = (n: number, factor = 1) => formatRange(n * PER_DESK[0] * factor, n * PER_DESK[1] * factor);
 
-const KEY_POINTS = [
-  {
-    title: "IT-Infrastruktur",
-    text: "Server, Workstations und Netzwerktechnik müssen professionell transportiert und neu eingerichtet werden. IT-Kosten machen oft 20–30 % der Gesamtkosten aus.",
-    color: "#FF7700",
-  },
-  {
-    title: "Doppelte Miete & Leerstand",
-    text: "Gewerbemietverträge haben meist 6 Monate Kündigungsfrist. In der Übergangszeit werden beide Objekte bezahlt — das erhöht den Gesamtaufwand erheblich.",
-    color: "#0088CC",
-  },
-  {
-    title: "Mitarbeiter-Downtime",
-    text: "Jede Stunde, in der Mitarbeiter nicht arbeiten können, kostet Geld. Ein gut geplanter Umzug minimiert Ausfallzeiten auf einen halben bis einen Arbeitstag.",
-    color: "#0D2137",
-  },
+const DRIVERS = [
+  { title: "Menge und Archiv", text: "Je Arbeitsplatz fallen mit Schrank und Anteil an Gemeinschaftsräumen oft 6 bis 8 m³ an. Akten sind schwer und kosten Zeit. Vorher aussortieren lohnt sich." },
+  { title: "IT und Technik", text: "Server, Drucker und Verkabelung sind im Überschlag nicht enthalten. Holen Sie dafür ein eigenes Angebot ein." },
+  { title: "Termin", text: "Umzüge am Abend, am Wochenende oder in Etappen halten den Betrieb am Laufen, kosten aber meist Zuschläge." },
+  { title: "Doppelte Miete", text: "Planen Sie eine Überlappung von einigen Wochen und den Rückbau der alten Räume ein." },
 ];
 
 const FAQS = [
-  {
-    question: "Was kostet ein Firmenumzug?",
-    answer:
-      "Die Kosten hängen stark von der Bürogröße ab: Ein kleines Büro mit 1–5 Personen kostet lokal rund 1.500–3.500 €. Mittlere Büros (6–15 Personen) liegen bei 3.500–8.000 €, größere Unternehmen zahlen 8.000–35.000 € und mehr. Dazu kommen IT-Umzug, ggf. doppelte Miete und Renovierungsarbeiten.",
-  },
-  {
-    question: "Was ist beim Gewerbe-Mietvertrag zu beachten?",
-    answer:
-      "Gewerbemietverträge haben gesetzlich keine festen Kündigungsfristen — was im Vertrag steht, gilt. Üblich sind sechs Monate zum Quartalsende. Wer zu spät kündigt, zahlt weiter Miete für leere Räume. Den Vertrag frühzeitig prüfen und den Kündigungstermin verbindlich vormerken — am besten schriftlich kündigen und Empfang bestätigen lassen.",
-  },
-  {
-    question: "Wie weit im Voraus sollte ein Firmenumzug geplant werden?",
-    answer:
-      "Mindestens sechs Monate, besser zwölf. Bei größeren Unternehmen oder komplexer IT-Infrastruktur sind auch 18 Monate realistisch. Der Grund: Gewerbemietverträge haben oft sechs Monate Kündigungsfrist, IT-Umzüge müssen geplant und getestet werden, und Mitarbeiter brauchen ausreichend Vorlaufzeit zur eigenen Planung.",
-  },
-  {
-    question: "Was passiert mit der IT beim Firmenumzug?",
-    answer:
-      "IT ist oft der kritischste Punkt. Internetzugang an der neuen Adresse muss rechtzeitig bestellt werden — Vorlaufzeiten von sechs bis acht Wochen sind je nach Anbieter normal. Server, Workstations und Netzwerkinfrastruktur sollten von Fachleuten transportiert und neu aufgesetzt werden. Am Umzugstag selbst ist ein dediziertes IT-Team oder ein externer Dienstleister sinnvoll.",
-  },
+  { question: "Was kostet ein Umzug mit 10 Arbeitsplätzen?", answer: `Als Überschlag ${range(10)} bis 50 km, ohne IT, Montage und Wochenendzuschläge. Bei weiten Strecken grob das Doppelte.` },
+  { question: "Wie lange vorher sollte man planen?", answer: "Kleine Büros brauchen etwa drei Monate, größere sechs bis zwölf. Der Internetanschluss am neuen Standort bestimmt oft den Zeitplan." },
+  { question: "Sind die Kosten steuerlich absetzbar?", answer: "Betrieblich veranlasste Umzugskosten sind in der Regel Betriebsausgaben. Einzelheiten klärt Ihre Steuerberatung." },
+  { question: "Eignet sich der Umzugsrechner für Firmen?", answer: "Nur für sehr kleine Büros und nur als grober Anhalt. Er ist auf Haushalte ausgelegt. Für Firmen ist eine Besichtigung der bessere Weg." },
 ];
 
-export default function FirmenumzugPage() {
-  const ld = webPageAndFaqSchema({
-    path: "/firmenumzug/",
-    title: PAGE_TITLE,
-    description: PAGE_DESC,
-    faqs: FAQS,
-  });
+const TH = "px-4 py-3 text-left font-bold text-[#0D2137]";
 
+export default function FirmenumzugPage() {
   return (
     <>
-      <JsonLd id="ld-firmenumzug" data={ld} />
-
-      <div className="mx-auto max-w-4xl px-4 pb-16 pt-8 sm:px-6">
-        {/* Hero */}
-        <div
-          className="mb-10 rounded-2xl p-8 text-center"
-          style={{ backgroundColor: "#0D2137" }}
-        >
-          <p
-            className="mb-2 text-xs font-bold uppercase tracking-wider"
-            style={{ color: "#FFCC00" }}
-          >
-            Firmenumzug & Büroumzug
-          </p>
-          <h1 className="text-3xl font-black text-white sm:text-4xl">
-            Was kostet ein Firmenumzug?
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-white/70">
-            Kleine Büros zahlen ab 1.500 €, mittlere Unternehmen 5.000–15.000 €.
-            Die genauen Kosten hängen von Bürogröße, Entfernung und IT-Aufwand ab.
-          </p>
-          <Link
-            href="/rechner/"
-            className="mt-6 inline-block rounded-xl px-6 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90"
-            style={{ backgroundColor: "#0088CC" }}
-          >
-            Kosten jetzt berechnen
-          </Link>
-        </div>
-
-        {/* Preis-Tabelle */}
-        <div className="mb-10">
-          <h2 className="mb-4 text-xl font-bold text-[#0D2137]">
-            Firmenumzug Kosten nach Bürogröße
-          </h2>
-          <div className="overflow-x-auto rounded-2xl border border-slate-100 bg-white shadow-sm">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-slate-100 text-left">
-                  <th className="px-4 py-3 font-semibold text-[#0D2137]">Bürogröße</th>
-                  <th className="px-4 py-3 font-semibold text-[#0D2137]">Mitarbeiter</th>
-                  <th className="px-4 py-3 font-semibold text-[#0D2137]">Fläche</th>
-                  <th className="px-4 py-3 font-semibold text-[#0088CC]">Lokal (bis 50 km)</th>
-                  <th className="px-4 py-3 font-semibold text-[#FF7700]">Fernumzug (50+ km)</th>
+      <JsonLd id="ld-firmenumzug" data={webPageAndFaqSchema({ path: PATH, title: TITLE, description: DESC, faqs: FAQS })} />
+      <div className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6">
+        <Breadcrumbs items={[{ name: "Firmenumzug", path: PATH }]} />
+        <h1 className="text-3xl font-bold text-[#0D2137]">Was kostet ein Firmenumzug?</h1>
+        <p className="mb-6 mt-3 leading-relaxed text-[#5A7A8A]">
+          Rechnen Sie bis 50 km grob mit <strong className="text-[#0D2137]">{formatRange(...PER_DESK)} je Arbeitsplatz</strong> für Tragen und Transport. Auf langen Strecken wird es etwa doppelt so teuer.
+        </p>
+        <div className="overflow-x-auto rounded-2xl border border-slate-100 bg-white shadow-sm" tabIndex={0} role="region" aria-label="Kosten nach Bürogröße">
+          <table className="w-full min-w-[28rem] text-sm">
+            <thead><tr style={{ backgroundColor: "#EBF6FD" }}><th scope="col" className={TH}>Bürogröße</th><th scope="col" className={TH}>bis 50 km</th><th scope="col" className={TH}>Fernumzug</th></tr></thead>
+            <tbody className="divide-y divide-slate-100 text-[#0D2137]">
+              {DESKS.map((n) => (
+                <tr key={n}>
+                  <th scope="row" className={TH}>{n} Arbeitsplätze</th>
+                  <td className="whitespace-nowrap px-4 py-3">{range(n)}</td>
+                  <td className="whitespace-nowrap px-4 py-3">{range(n, 2)}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {PRICE_TABLE.map((row, i) => (
-                  <tr
-                    key={row.size}
-                    className={i % 2 === 0 ? "bg-white" : "bg-slate-50"}
-                  >
-                    <td className="px-4 py-3 font-medium text-[#0D2137]">{row.size}</td>
-                    <td className="px-4 py-3 text-[#5A7A8A]">{row.persons}</td>
-                    <td className="px-4 py-3 text-[#5A7A8A]">{row.area}</td>
-                    <td className="px-4 py-3 font-semibold text-[#0088CC]">{row.local}</td>
-                    <td className="px-4 py-3 font-semibold text-[#FF7700]">{row.long}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-xs leading-relaxed text-[#5A7A8A]">
+          Eigener Überschlag, Stand {SITE_CONTENT_DATE_LABEL}. Ohne IT, Montage, Entsorgung und Zuschläge. Für Firmenumzüge gibt es wenige veröffentlichte Preise, die Spanne ist deshalb breit.
+        </p>
+        <div className="mt-8 space-y-6">
+          {DRIVERS.map((d) => (
+            <section key={d.title} className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
+              <h2 className="mb-2 text-lg font-bold text-[#0D2137]">{d.title}</h2>
+              <p className="text-sm leading-relaxed text-[#5A7A8A]">{d.text}</p>
+            </section>
+          ))}
+          <section>
+            <h2 className="mb-4 text-xl font-bold text-[#0D2137]">Häufige Fragen</h2>
+            <FaqAccordion items={FAQS} />
+          </section>
+          <div className="rounded-2xl p-6 text-center" style={{ backgroundColor: "#EBF6FD" }}>
+            <Link href="/ratgeber/firmenumzug/" className="inline-flex rounded-full bg-[#FFCC00] px-8 py-3 font-bold text-[#0D2137]">Checkliste Firmenumzug</Link>
           </div>
-          <p className="mt-2 text-xs text-[#5A7A8A]">
-            Richtwerte ohne IT-Umzug, doppelte Miete und Renovierung. Für eine genaue Kalkulation den Rechner nutzen.
-          </p>
-        </div>
-
-        {/* Rechner-CTA */}
-        <div
-          className="mb-10 rounded-2xl p-6 text-center"
-          style={{ backgroundColor: "#0088CC" }}
-        >
-          <p className="mb-1 text-sm font-bold text-white/80">Kostenloser Rechner</p>
-          <p className="mb-4 text-lg font-bold text-white">
-            Exakten Kostenrahmen für Ihren Firmenumzug berechnen
-          </p>
-          <Link
-            href="/rechner/"
-            className="inline-block rounded-xl bg-white px-6 py-3 text-sm font-bold text-[#0088CC] transition-opacity hover:opacity-90"
-          >
-            Jetzt berechnen — kostenlos & ohne Anmeldung
-          </Link>
-        </div>
-
-        {/* Kernpunkte */}
-        <div className="mb-10">
-          <h2 className="mb-4 text-xl font-bold text-[#0D2137]">
-            Warum ist ein Firmenumzug teurer als ein Privatumzug?
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {KEY_POINTS.map((point) => (
-              <div
-                key={point.title}
-                className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm"
-                style={{ borderTop: `3px solid ${point.color}` }}
-              >
-                <h3 className="mb-2 text-sm font-bold text-[#0D2137]">{point.title}</h3>
-                <p className="text-sm leading-relaxed text-[#5A7A8A]">{point.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* FAQ */}
-        <div className="mb-10">
-          <h2 className="mb-4 text-xl font-bold text-[#0D2137]">
-            Häufige Fragen zum Firmenumzug
-          </h2>
-          <div className="space-y-3">
-            {FAQS.map((faq) => (
-              <details
-                key={faq.question}
-                className="group rounded-2xl border border-slate-100 bg-white shadow-sm"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-sm font-semibold text-[#0D2137]">
-                  {faq.question}
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    className="h-4 w-4 flex-shrink-0 text-[#0088CC] transition-transform group-open:rotate-180"
-                  >
-                    <path d="M6 9l6 6 6-6" />
-                  </svg>
-                </summary>
-                <p className="px-5 pb-4 text-sm leading-relaxed text-[#5A7A8A]">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-
-        {/* Link zum Ratgeber */}
-        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
-          <h2 className="mb-2 text-base font-bold text-[#0D2137]">
-            Detaillierter Ratgeber: Firmenumzug planen
-          </h2>
-          <p className="mb-4 text-sm text-[#5A7A8A]">
-            Von der Vertragskündigung über IT-Absicherung bis zur Gewerbeummeldung — alle Schritte
-            in der richtigen Reihenfolge.
-          </p>
-          <Link
-            href="/ratgeber/firmenumzug/"
-            className="text-sm font-semibold text-[#0088CC] hover:underline"
-          >
-            Zum Firmenumzug-Ratgeber →
-          </Link>
         </div>
       </div>
     </>

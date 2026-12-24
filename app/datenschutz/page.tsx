@@ -2,7 +2,7 @@ import { pageCanonical } from "@/lib/site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Datenschutzerklärung | meinumzugsrechner.de",
+  title: "Datenschutzerklärung",
   description:
     "Informationen zur Verarbeitung personenbezogener Daten bei meinumzugsrechner.de (Stand Dezember 2026).",
   ...pageCanonical("/datenschutz/"),
@@ -84,7 +84,7 @@ export default function DatenschutzPage() {
             Umzugsspezifische Eingaben (Möbellisten, Adressen, freie Texte) werden{" "}
             <strong className="text-[#0D2137]">nicht dauerhaft auf unseren Servern gespeichert</strong> und nicht
             an Umzugsfirmen zum Zweck der Kontaktaufnahme weitergegeben. Die Berechnung erfolgt vollständig im
-            Browser (clientseitig) — es werden keine Umzugsdaten an unsere Server übermittelt.
+            Browser (clientseitig). Es werden keine Umzugsdaten an unsere Server übermittelt.
           </p>
         </Section>
 
@@ -133,7 +133,7 @@ export default function DatenschutzPage() {
           </p>
           <p className="text-slate-400">
             Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Monetarisierung
-            des kostenlosen Angebots). Cookies durch Amazon nach § 25 TTDSG: Setzen erfolgt erst durch
+            des kostenlosen Angebots). Cookies durch Amazon nach § 25 TDDDG: Setzen erfolgt erst durch
             aktiven Klick des Nutzers auf den Link (nutzerinitiert).
           </p>
         </Section>

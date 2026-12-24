@@ -46,9 +46,10 @@ test('estimated team duration and minimum priced duration remain distinct',()=>{
 test('large workload overrides minimum without changing person-time meaning',()=>{
  const f=validForm();f.inventory.schlafzimmer.kleiderschrank_gross=30;const r=calculateUmzug(f);assert.ok(r.meta.zeitStunden>r.meta.mindestzeitStunden);assert.equal(r.meta.zeitStunden,r.meta.kalkulationsStunden);assert.ok(Math.abs(r.meta.zeitStunden*60*r.meta.helfer-r.meta.gesamtMinuten)<=3*r.meta.helfer+1);
 });
-test('result prerequisites include missing place, date and consent',()=>{
- for(const mutate of [f=>f.buildingA.stadtOrt='',f=>f.distance.umzugsdatum='',f=>f.distance.umzugsdatum='2026-02-30',f=>f.distance.km=NaN,f=>f.summary.agbAccepted=false]){const f=validForm();mutate(f);assert.ok(validateFullForm(f));}
+test('result prerequisites include missing place and invalid date, but not a missing date',()=>{
+ for(const mutate of [f=>f.buildingA.stadtOrt='',f=>f.distance.umzugsdatum='2026-02-30',f=>f.distance.km=NaN]){const f=validForm();mutate(f);assert.ok(validateFullForm(f));}
  assert.equal(validateFullForm(validForm()),null);
+ const undated=validForm();undated.distance.umzugsdatum='';undated.summary.agbAccepted=false;assert.equal(validateFullForm(undated),null);
 });
 test('storage sanitation preserves no-garden and does not invent a missing date',()=>{
  const f=sanitizeUmzugForm({});assert.equal(f.inventory.gartengeraete,'keine');assert.equal(f.distance.umzugsdatum,'');assert.ok(validateFullForm(f));

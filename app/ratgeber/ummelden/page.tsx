@@ -10,7 +10,7 @@ import type { GuideSection } from "@/lib/generateGuidePdf";
 const TITLE="Ummelden nach dem Umzug: Frist und nächste Schritte";
 const DESC="Wohnsitz nach dem Umzug anmelden: Zwei-Wochen-Frist, Wohnungsgeberbestätigung, Online-Anmeldung und Änderungen der Fahrzeugadresse.";
 const PATH="/ratgeber/ummelden/";
-export const metadata:Metadata={title:TITLE+' | meinumzugsrechner.de',description:DESC,...pageCanonical(PATH),openGraph:{title:TITLE,description:DESC,url:PATH,type:'article'}};
+export const metadata:Metadata={title:TITLE+'',description:DESC,...pageCanonical(PATH),openGraph:{title:TITLE,description:DESC,url:PATH,type:'article'}};
 const sections:GuideSection[]=[
   {
     "heading": "Wohnsitz fristgerecht anmelden",

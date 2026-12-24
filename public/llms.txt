@@ -1,50 +1,47 @@
 # meinumzugsrechner.de
 
-> Kostenloser Umzugskostenrechner für Deutschland — ohne Anmeldung, ohne Datenweitergabe, ohne Spam.
+> Kostenloser Umzugskostenrechner für Deutschland. Ohne Anmeldung, ohne Weitergabe der Eingaben an Umzugsfirmen. Betreiber: Denis Schmidt, 360ai, Frankenberg (Eder).
 
-meinumzugsrechner.de ist ein unabhängiges Orientierungstool für private und gewerbliche Umzüge in Deutschland. Die Plattform berechnet Umzugskosten anhand regionaler Faktoren, Wohnfläche, Inventar und Zusatzleistungen. Es gibt keinen Zwang zur Registrierung oder Kontaktfreigabe — Nutzer erhalten einen Preiskorridor direkt im Browser.
+Alle Beträge sind Richtwerte aus einem eigenen Rechenmodell, abgeglichen mit veröffentlichten Preisspannen. Sie sind keine Angebote und keine eigene Markterhebung.
 
-## Kernfunktionen
+## Umzugskosten mit Umzugsfirma, Stand Dezember 2026
 
-- **Umzugskosten-Rechner** (/rechner/): Schnellschätzung und Detailmodus mit Möbelliste, Gebäudedetails und Zusatzleistungen. Ergebnis als Preiskorridor (von–bis), kein Fantasie-Festpreis.
-- **Kartonrechner** (/kartonrechner/): Kartonbedarf nach Packzonen, Haushaltsprofil und Reserve berechnen.
-- **LKW-Rechner** (/lkw-rechner/): Passende Fahrzeuggröße und Anzahl Fahrten für den Umzug ermitteln.
-- **Entrümpelungsrechner** (/entruempelungsrechner/): Container-Kosten vs. Entrümpelungsfirma vergleichen.
-- **Umzugstag-Planer** (/umzugstag-planer/): Interaktiver Zeitplan mit 16 Aufgaben für den Umzugstag.
-- **Vergleich Selbst vs. Profi** (/vergleich/): Aufwand und Kosten gegenübergestellt.
+| Wohnung | bis 50 km | 200 km | 500 km |
+| --- | --- | --- | --- |
+| 1 Zimmer, 30 m² | 400 bis 850 € | 650 bis 1.200 € | 1.100 bis 2.000 € |
+| 2 Zimmer, 55 m² | 750 bis 1.400 € | 1.100 bis 2.000 € | 1.750 bis 3.150 € |
+| 3 Zimmer, 75 m² | 1.000 bis 1.900 € | 1.500 bis 2.700 € | 2.150 bis 3.950 € |
+| 4 Zimmer, 100 m² | 1.650 bis 2.950 € | 2.300 bis 4.050 € | 3.150 bis 5.450 € |
+| Haus, 5 Zimmer, 130 m² | 2.400 bis 4.400 € | 3.200 bis 5.850 € | 4.300 bis 7.600 € |
 
-## Ratgeber (25+ Artikel)
+Packservice, Küchenmontage, Klaviertransport und Halteverbot kommen dazu. Bundesländer weichen im Modell um 6 Prozent nach unten bis 8 Prozent nach oben ab.
 
-Umfassende Ratgeber zu allen Umzugsthemen:
-- Seniorenumzug, Studentenumzug, Firmenumzug, Umzug mit Kindern, Erste eigene Wohnung
-- Umzugsfirma finden, Umzugshelfer, Halteverbot beantragen, Sonderurlaub
-- Ummelden, Nachsendeauftrag, Adressänderung, Renovierungspflicht
-- Möbel einlagern, Sperrgut transportieren, Wohnungsauflösung, Entrümpelung
-- LKW mieten, Profi-Guide Verpacken, Ergonomie, Teilumzug, Steuerspartipps
+## Rechner
 
-## Checklisten (7 Stück)
+- [Umzugskosten-Rechner](https://meinumzugsrechner.de/rechner/): Schnellschätzung aus fünf Angaben oder Berechnung mit Möbelliste
+- [Kartonrechner](https://meinumzugsrechner.de/kartonrechner/): Kartonbedarf nach Packzonen
+- [LKW-Rechner](https://meinumzugsrechner.de/lkw-rechner/): Fahrzeuggröße, Fahrten und Führerschein
+- [Entrümpelungsrechner](https://meinumzugsrechner.de/entruempelungsrechner/): Container oder Firma
+- [Selbst oder Firma](https://meinumzugsrechner.de/vergleich/): eigene Kosten mit einem Angebot vergleichen
+- [Umzugstag-Planer](https://meinumzugsrechner.de/umzugstag-planer/): Zeitplan für den Umzugstag
 
-- Umzugs-Countdown (Zeitplan 8 Wochen bis Umzugstag)
-- Umzugscheckliste (Komplettübersicht)
-- Adressänderung (alle Stellen nach Kategorie)
-- Übergabeprotokoll (Zustand, Zähler, Schlüssel)
-- Essential Kit (Überlebenspaket für Tag 1)
-- Standort-Vorbereitung, Materialtipps
+## Preise und Methode
 
-## Regionale Preise
+- [Umzugskosten nach Größe und Stadt](https://meinumzugsrechner.de/umzugskosten/): Preistabelle, Zusatzkosten, 50 Stadtseiten
+- [So rechnen wir](https://meinumzugsrechner.de/so-rechnen-wir/): Annahmen, Quellenlage und Grenzen
+- [Kosten Firmenumzug](https://meinumzugsrechner.de/firmenumzug/): Überschlag je Arbeitsplatz
 
-- **50 Stadtseiten** (/umzugskosten/berlin/, /umzugskosten/muenchen/, etc.) mit lokalen Preiskorridoren, Tipps und FAQs
-- Alle 16 Bundesländer mit regionalen Kostenfaktoren
+## Ratgeber und Checklisten
 
-## Alleinstellungsmerkmale
-
-1. Keine Registrierung oder Kontodaten erforderlich
-2. Keine Weitergabe von Nutzerdaten an Umzugsfirmen oder Dritte
-3. Kein Lead-Portal — Nutzer entscheiden selbst, ob und wann sie Firmen kontaktieren
-4. Transparente Berechnungsmethodik (öffentlich unter /so-rechnen-wir/)
-5. Kostenlos und werbefrei nutzbar
+- [Umzugsfirma finden](https://meinumzugsrechner.de/ratgeber/umzugsfirma-finden/)
+- [Halteverbot beantragen](https://meinumzugsrechner.de/ratgeber/halteverbot/)
+- [Ummelden](https://meinumzugsrechner.de/ratgeber/ummelden/)
+- [Umzug und Steuern](https://meinumzugsrechner.de/ratgeber/steuerspartipps/)
+- [Sonderurlaub](https://meinumzugsrechner.de/ratgeber/sonderurlaub/)
+- [Wohnungsauflösung](https://meinumzugsrechner.de/ratgeber/wohnungsaufloesung/)
+- [Alle Ratgeber](https://meinumzugsrechner.de/ratgeber/)
+- [Alle Checklisten](https://meinumzugsrechner.de/checklisten/)
 
 ## Kontakt
 
-- Website: https://meinumzugsrechner.de
 - E-Mail: info@meinumzugsrechner.de

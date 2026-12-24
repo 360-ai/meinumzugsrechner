@@ -1,14 +1,16 @@
 "use client";
 
+import { formatRange } from "@/lib/price-table";
+import { ENTRUEMPELUNG_PRO_M3 } from "@/lib/shared-constants";
 import { useState } from "react";
 
 type Fuellgrad = "leicht" | "mittel" | "voll" | "extrem";
 
 const FUELLGRAD_LABELS: Record<Fuellgrad, string> = {
-  leicht: "Wenig (25 %)",
-  mittel: "Normal (50 %)",
-  voll: "Voll (75 %)",
-  extrem: "Sehr voll (100 %)",
+  leicht: "Wenig",
+  mittel: "Normal",
+  voll: "Voll",
+  extrem: "Sehr voll",
 };
 
 const FUELLGRAD_FACTOR: Record<Fuellgrad, number> = {
@@ -21,9 +23,6 @@ const FUELLGRAD_FACTOR: Record<Fuellgrad, number> = {
 /** m³ per m² living space (fully loaded baseline) */
 const CBM_PER_SQM = 0.4;
 
-/** Container sizes in m³ */
-const CONTAINER_SIZES = [3, 5, 7, 10] as const;
-
 /** Container cost ranges [min, max] per size in EUR */
 const CONTAINER_COST: Record<number, [number, number]> = {
   3: [150, 280],
@@ -32,21 +31,23 @@ const CONTAINER_COST: Record<number, [number, number]> = {
   10: [400, 750],
 };
 
-/** Firma cost per m³ */
-const FIRMA_COST_PER_CBM: [number, number] = [80, 160];
-
 /** Etage surcharge per floor (%) */
 const ETAGE_SURCHARGE = 0.08;
 
-function pickContainer(cbm: number): (typeof CONTAINER_SIZES)[number] {
-  for (const size of CONTAINER_SIZES) {
-    if (cbm <= size) return size;
+/** Volle 10-m³-Container, der Rest im kleinsten passenden. */
+function pickContainers(cbm: number): number[] {
+  const containers: number[] = [];
+  let rest = cbm;
+  while (rest > 10) {
+    containers.push(10);
+    rest -= 10;
   }
-  return 10;
+  containers.push([3, 5, 7, 10].find((size) => rest <= size) ?? 10);
+  return containers;
 }
 
-function formatEuro(v: number): string {
-  return Math.round(v).toLocaleString("de-DE") + " €";
+function roundTo50(value: number): number {
+  return Math.round(value / 50) * 50;
 }
 
 export function EntruempelungsRechner() {
@@ -59,14 +60,12 @@ export function EntruempelungsRechner() {
   const cbm = flaeche * CBM_PER_SQM * FUELLGRAD_FACTOR[fuellgrad];
   const etageFactor = aufzug ? 1 : 1 + etage * ETAGE_SURCHARGE;
 
-  const containerSize = pickContainer(cbm);
-  const containerCount = Math.ceil(cbm / containerSize);
-  const containerRange = CONTAINER_COST[containerSize];
-  const containerMin = containerCount * containerRange[0];
-  const containerMax = containerCount * containerRange[1];
+  const containers = pickContainers(cbm);
+  const containerMin = containers.reduce((sum, size) => sum + CONTAINER_COST[size][0], 0);
+  const containerMax = containers.reduce((sum, size) => sum + CONTAINER_COST[size][1], 0);
 
-  const firmaMin = Math.round(cbm * FIRMA_COST_PER_CBM[0] * etageFactor);
-  const firmaMax = Math.round(cbm * FIRMA_COST_PER_CBM[1] * etageFactor);
+  const firmaMin = roundTo50(cbm * ENTRUEMPELUNG_PRO_M3[0] * etageFactor);
+  const firmaMax = roundTo50(cbm * ENTRUEMPELUNG_PRO_M3[1] * etageFactor);
 
   return (
     <div className="space-y-6">
@@ -82,6 +81,7 @@ export function EntruempelungsRechner() {
           <div className="flex items-center gap-3">
             <input
               type="range"
+              aria-label="Wohnfläche in Quadratmetern"
               min={20}
               max={200}
               step={5}
@@ -103,6 +103,7 @@ export function EntruempelungsRechner() {
           <div className="flex items-center gap-3">
             <input
               type="range"
+              aria-label="Etage"
               min={0}
               max={8}
               step={1}
@@ -122,6 +123,7 @@ export function EntruempelungsRechner() {
             type="button"
             role="switch"
             aria-checked={aufzug}
+            aria-label="Aufzug vorhanden"
             onClick={() => setAufzug(!aufzug)}
             className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
               aufzug ? "bg-[#0088CC]" : "bg-slate-300"
@@ -146,6 +148,7 @@ export function EntruempelungsRechner() {
               <button
                 key={key}
                 type="button"
+                aria-pressed={fuellgrad === key}
                 onClick={() => setFuellgrad(key)}
                 className={`rounded-xl border px-3 py-2 text-sm font-medium transition-colors ${
                   fuellgrad === key
@@ -186,7 +189,7 @@ export function EntruempelungsRechner() {
               Geschätztes Volumen
             </p>
             <p className="text-2xl font-bold text-[#0D2137]">
-              ca. {cbm.toFixed(1)} m³
+              ca. {cbm.toLocaleString("de-DE", { maximumFractionDigits: 1 })} m³
             </p>
           </div>
 
@@ -199,10 +202,10 @@ export function EntruempelungsRechner() {
               Option A: Container mieten
             </h3>
             <p className="text-sm text-[#5A7A8A] mb-3">
-              {containerCount}x {containerSize}-m³-Container, Selbstbefüllung
+              Container mit {containers.join(" + ")} m³, Sie befüllen selbst
             </p>
             <p className="text-xl font-bold text-[#0088CC]">
-              {formatEuro(containerMin)} – {formatEuro(containerMax)}
+              {formatRange(containerMin, containerMax)}
             </p>
           </div>
 
@@ -223,7 +226,7 @@ export function EntruempelungsRechner() {
               )}
             </p>
             <p className="text-xl font-bold" style={{ color: "#FF7700" }}>
-              {formatEuro(firmaMin)} – {formatEuro(firmaMax)}
+              {formatRange(firmaMin, firmaMax)}
             </p>
           </div>
 
@@ -236,7 +239,7 @@ export function EntruempelungsRechner() {
             <span className="text-[#5A7A8A]">
               Die Werte sind unverbindliche Richtwerte. Tatsächliche Kosten
               hängen von Region, Entsorgungsart (Sperrmüll, Sondermüll) und
-              Zugänglichkeit ab. Holen Sie mindestens 2–3 Angebote ein.
+              Zugänglichkeit ab. Holen Sie mindestens 2 bis 3 Angebote ein.
             </span>
           </div>
         </div>

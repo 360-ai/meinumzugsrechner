@@ -5,7 +5,7 @@ import { webPageOnlySchema } from "@/lib/schema";
 import { pageCanonical } from "@/lib/site";
 import type { Metadata } from "next";
 
-const PAGE_TITLE = "Ergonomie-Leitfaden: Sicher Heben und Tragen | meinumzugsrechner.de";
+const PAGE_TITLE = "Ergonomie-Leitfaden: Sicher Heben und Tragen";
 const PAGE_DESC =
   "Präventionsleitfaden für rückenfreundliches Arbeiten beim Umzug. Tipps zum sicheren Heben und Tragen schwerer Möbel.";
 
@@ -39,7 +39,7 @@ const sections: GuideSection[] = [
   {
     heading: "Schnellübersicht: Die 5 wichtigsten Regeln",
     items: [
-      { label: "", text: "In die Hocke gehen — nie aus dem Rücken heben" },
+      { label: "", text: "In die Hocke gehen, nie aus dem Rücken heben" },
       { label: "", text: "Last eng am Körper halten" },
       { label: "", text: "Füße bewegen statt Oberkörper drehen" },
       { label: "", text: "Ruckartige Bewegungen vermeiden" },
@@ -120,7 +120,7 @@ export default function ErgonomiePage() {
           <div className="space-y-3">
             <div className="flex gap-3 items-start">
               <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: "#FF7700" }}>1</div>
-              <span className="text-sm text-[#5A7A8A]">In die Hocke gehen — nie aus dem Rücken heben</span>
+              <span className="text-sm text-[#5A7A8A]">In die Hocke gehen, nie aus dem Rücken heben</span>
             </div>
             <div className="flex gap-3 items-start">
               <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: "#FF7700" }}>2</div>

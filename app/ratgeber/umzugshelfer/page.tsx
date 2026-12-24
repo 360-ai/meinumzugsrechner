@@ -10,7 +10,7 @@ import type { GuideSection } from "@/lib/generateGuidePdf";
 const TITLE="Umzugshelfer: Kosten, Mindestlohn und Organisation";
 const DESC="Umzugshilfe planen: Beschäftigung und Firmenauftrag unterscheiden, Leistungsumfang vergleichen und Haftung vorab klären.";
 const PATH="/ratgeber/umzugshelfer/";
-export const metadata:Metadata={title:TITLE+' | meinumzugsrechner.de',description:DESC,...pageCanonical(PATH),openGraph:{title:TITLE,description:DESC,url:PATH,type:'article'}};
+export const metadata:Metadata={title:TITLE+'',description:DESC,...pageCanonical(PATH),openGraph:{title:TITLE,description:DESC,url:PATH,type:'article'}};
 const sections:GuideSection[]=[
   {
     "heading": "Welche Hilfe passt zum Umzug?",

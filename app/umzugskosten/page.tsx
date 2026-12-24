@@ -1,126 +1,84 @@
-import Link from "next/link";
-import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { PriceTable } from "@/components/PriceTable";
 import { CITIES } from "@/lib/city-data";
-import { estimateMarketBenchmark } from "@/lib/market-benchmark";
+import { HOME_SIZES, priceFor } from "@/lib/price-table";
 import { webPageOnlySchema } from "@/lib/schema";
-import { pageCanonical } from "@/lib/site";
+import { CONTENT_YEAR, SITE_CONTENT_DATE_LABEL, pageCanonical } from "@/lib/site";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-const PAGE_TITLE = "Umzugskosten nach Stadt — 50 Städte im Vergleich | meinumzugsrechner.de";
-const PAGE_DESC =
-  "Was kostet ein Umzug in Ihrer Stadt? Vorläufige Modellwerte für 50 deutsche Städte, kostenlos und ohne Anmeldung einsehen.";
+const PAGE_TITLE = `Umzugskosten ${CONTENT_YEAR}: Tabelle und Preise nach Stadt`;
+const PAGE_DESC = `Was kostet ein Umzug ${CONTENT_YEAR}? Preistabelle nach Wohnungsgröße und Entfernung, typische Zusatzkosten und Richtwerte für ${CITIES.length} deutsche Städte.`;
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESC,
-  keywords: [
-    "Umzugskosten",
-    "was kostet ein Umzug",
-    "Umzugskosten Berlin",
-    "Umzugskosten München",
-    "Umzugskosten Hamburg",
-    "Umzugskosten Frankfurt",
-    "Umzug Kosten Vergleich",
-    "Umzugskosten nach Stadt",
-    "regionale Umzugspreise",
-  ],
   ...pageCanonical("/umzugskosten/"),
-  openGraph: {
-    type: "website",
-    title: "Umzugskosten nach Stadt — Vorläufige Modellübersicht",
-    description: PAGE_DESC,
-    url: "/umzugskosten/",
-  },
+  openGraph: { type: "website", title: PAGE_TITLE, description: PAGE_DESC, url: "/umzugskosten/" },
   robots: { index: true, follow: true },
 };
 
-function getCityPreview(bundesland: string, lokalKm: number) {
-  const result = estimateMarketBenchmark({
-    bundesland: bundesland as import("@/lib/types").BundeslandCode,
-    wohnflaecheM2: 75,
-    zimmer: 3,
-    haushaltGroesse: "2",
-    km: lokalKm,
-  });
-  return result;
-}
+/** Spannen aus docs/preisquellen-2026-12.md */
+const EXTRAS = [
+  { name: "Halteverbotszone, je Adresse", price: "80 bis 200 €" },
+  { name: "Küche ab- und aufbauen", price: "400 bis 1.200 €" },
+  { name: "Klavier transportieren", price: "150 bis 400 €" },
+  { name: "Möbellift, je Tag", price: "150 bis 350 €" },
+  { name: "Umzugskarton, je Stück", price: "2 bis 4 €" },
+];
 
 export default function UmzugskostenHubPage() {
+  const states = [...new Set(CITIES.map((c) => c.bundeslandName))].sort((a, b) => a.localeCompare(b, "de"));
+  const three = HOME_SIZES[2];
+
   return (
     <>
-      <JsonLd
-        id="ld-umzugskosten-hub"
-        data={webPageOnlySchema({
-          path: "/umzugskosten/",
-          title: PAGE_TITLE,
-          description: PAGE_DESC,
-        })}
-      />
-
+      <JsonLd id="ld-umzugskosten-hub" data={webPageOnlySchema({ path: "/umzugskosten/", title: PAGE_TITLE, description: PAGE_DESC })} />
       <div className="mx-auto max-w-5xl px-4 pb-16 pt-8 sm:px-6">
-        <p className="mb-4 rounded-xl bg-[#FFF3E8] p-4 text-sm text-[#0D2137]">Die Preisrahmen sind vorläufige Modellschätzungen mit pauschalen Bundeslandfaktoren. Es liegen keine eigenen Preiserhebungen für die einzelnen Städte vor.</p>
-        {/* Hero */}
-        <div className="mb-10 rounded-2xl p-8 text-center" style={{ backgroundColor: "#0D2137" }}>
-          <p className="mb-2 text-xs font-bold uppercase tracking-wider" style={{ color: "#FFCC00" }}>
-            Vorläufige Modellübersicht
-          </p>
-          <h1 className="text-3xl font-black text-white sm:text-4xl">
-            Umzugskosten nach Stadt
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-white/70">
-            Vergleichen Sie Umzugskosten in {CITIES.length}&nbsp;deutschen Städten — mit regionalen
-            Preisfaktoren und lokalen Besonderheiten.
-          </p>
-        </div>
+        <Breadcrumbs items={[{ name: "Umzugskosten", path: "/umzugskosten/" }]} />
+        <h1 className="text-3xl font-bold text-[#0D2137]">Umzugskosten {CONTENT_YEAR}</h1>
+        <p className="mb-6 mt-3 max-w-3xl leading-relaxed text-[#5A7A8A]">
+          Ein Umzug mit Firma kostet für 3 Zimmer bis 50 km rund <strong className="text-[#0D2137]">{priceFor(three, 50).range}</strong>.
+          Entscheidend sind Menge, Strecke, Etage und Zusatzleistungen.
+        </p>
+        <PriceTable caption="Umzugskosten nach Wohnungsgröße und Entfernung" />
+        <p className="mt-3 text-sm text-[#5A7A8A]">
+          Richtwerte, Stand {SITE_CONTENT_DATE_LABEL}. <Link href="/so-rechnen-wir/" className="font-medium text-[#0088CC] underline">So rechnen wir</Link>
+        </p>
+        <Link href="/rechner/" className="mt-6 inline-flex rounded-full bg-[#FFCC00] px-8 py-3 font-bold text-[#0D2137]">Eigenen Umzug berechnen</Link>
 
-        {/* Städte-Grid */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {CITIES.map((city) => {
-            const preview = getCityPreview(city.bundesland, city.lokalKm);
-            return (
-              <Link
-                key={city.slug}
-                href={`/umzugskosten/${city.slug}/`}
-                className="group rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
-              >
-                <div className="mb-2 flex items-center justify-between">
-                  <h2 className="text-lg font-bold text-[#0D2137] group-hover:text-[#0088CC] transition-colors">
-                    {city.name}
-                  </h2>
-                  <span className="rounded-full bg-[#EBF6FD] px-2 py-0.5 text-xs font-medium text-[#0088CC]">
-                    {city.bundeslandName}
-                  </span>
-                </div>
-                <p className="text-sm text-[#5A7A8A]">
-                  3-Zi. lokal: <strong className="text-[#0D2137]">
-                    {preview.korridorUnten.toLocaleString("de-DE")}–{preview.korridorOben.toLocaleString("de-DE")} €
-                  </strong>
-                </p>
-                <p className="mt-1 text-xs text-[#5A7A8A]">{city.einwohner} Einwohner</p>
-                <span className="mt-3 inline-block text-sm font-medium text-[#0088CC]">
-                  Details ansehen →
-                </span>
-              </Link>
-            );
-          })}
-        </div>
+        <section className="mt-12 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #FF7700" }}>
+          <h2 className="text-xl font-bold text-[#0D2137]">Typische Zusatzkosten</h2>
+          <dl className="mt-4 divide-y divide-slate-100 text-sm">
+            {EXTRAS.map((e) => (
+              <div key={e.name} className="flex justify-between gap-4 py-2">
+                <dt className="text-[#5A7A8A]">{e.name}</dt>
+                <dd className="whitespace-nowrap font-bold text-[#0D2137]">{e.price}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-xs text-[#5A7A8A]">Übliche Spannen aus veröffentlichten Preisübersichten. Region und Aufwand entscheiden.</p>
+        </section>
 
-        {/* CTA */}
-        <div className="mt-10 rounded-2xl p-8 text-center" style={{ backgroundColor: "#EBF6FD" }}>
-          <p className="mb-2 text-lg font-bold text-[#0D2137]">
-            Ihren individuellen Umzugspreis berechnen
-          </p>
-          <p className="mb-5 text-sm text-[#5A7A8A]">
-            Mit regionalem Preisfaktor, Inventar und Zusatzleistungen — kostenlos und ohne Anmeldung.
-          </p>
-          <Link
-            href="/rechner/"
-            className="inline-flex items-center justify-center rounded-full px-8 py-3 font-bold text-[#0D2137] transition-transform hover:scale-105"
-            style={{ backgroundColor: "#FFCC00" }}
-          >
-            Zum Umzugskosten-Rechner →
-          </Link>
-        </div>
+        <section className="mt-12" aria-labelledby="staedte-h">
+          <h2 id="staedte-h" className="text-xl font-bold text-[#0D2137]">Umzugskosten nach Stadt</h2>
+          <p className="mt-2 text-sm text-[#5A7A8A]">Die Preise unterscheiden sich im Modell nach Bundesland. Auf den Stadtseiten finden Sie zusätzlich Beispielstrecken und Hinweise zur Zufahrt.</p>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {states.map((state) => (
+              <div key={state}>
+                <h3 className="text-sm font-bold text-[#0D2137]">{state}</h3>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {CITIES.filter((c) => c.bundeslandName === state).map((c) => (
+                    <li key={c.slug}>
+                      <Link href={`/umzugskosten/${c.slug}/`} className="block rounded-full bg-[#EBF6FD] px-4 py-2 text-sm font-medium text-[#0D2137] hover:text-[#0088CC]">{c.name}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </>
   );

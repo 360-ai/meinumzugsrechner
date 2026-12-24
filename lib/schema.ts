@@ -1,4 +1,4 @@
-import { absoluteUrl, getSiteUrl, SITE_NAME } from "@/lib/site";
+import { absoluteUrl, getSiteUrl, SITE_CONTENT_DATE, SITE_NAME } from "@/lib/site";
 
 const ORG_ID = `${getSiteUrl().origin}/#organization`;
 const WEBSITE_ID = `${getSiteUrl().origin}/#website`;
@@ -45,7 +45,7 @@ export function organizationAndWebsiteSchema() {
         inLanguage: "de-DE",
         publisher: { "@id": ORG_ID },
         description:
-          "Umzugskosten-Rechner mit transparenter Methodik, Ratgebern und Checklisten — ohne Weitergabe Ihrer Umzugsdaten an Umzugsunternehmen.",
+          "Umzugskostenrechner mit offener Methodik, Ratgebern und Checklisten, ohne Weitergabe Ihrer Umzugsdaten an Umzugsunternehmen.",
       },
     ],
   };
@@ -59,7 +59,7 @@ export function webApplicationSchema() {
     "@id": `${origin}/rechner/#app`,
     name: "Umzugskosten-Rechner",
     description:
-      "Kostenloser Online-Rechner für Umzugskosten in Deutschland — als Preiskorridor ohne Datenweitergabe an Umzugsunternehmen.",
+      "Kostenloser Online-Rechner für Umzugskosten in Deutschland. Zeigt einen Preisrahmen, ohne Weitergabe der Eingaben an Umzugsunternehmen.",
     url: `${origin}/rechner/`,
     applicationCategory: "UtilityApplication",
     operatingSystem: "All",
@@ -83,6 +83,7 @@ export function webPageOnlySchema(args: { path: string; title: string; descripti
         name: args.title,
         description: args.description,
         inLanguage: "de-DE",
+        dateModified: SITE_CONTENT_DATE,
         isPartOf: { "@id": WEBSITE_ID },
       },
     ],
@@ -116,30 +117,26 @@ export function webPageAndFaqSchema(args: {
         name: args.title,
         description: args.description,
         inLanguage: "de-DE",
+        dateModified: SITE_CONTENT_DATE,
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": ORG_ID },
-        primaryImageOfPage: { "@type": "ImageObject", url: `${getSiteUrl().origin}/logo.png` },
+        primaryImageOfPage: { "@type": "ImageObject", url: `${getSiteUrl().origin}/og-image.png` },
       },
       faq,
     ],
   };
 }
 
-export function speakableSchema(path: string) {
-  const pageUrl = absoluteUrl(path);
+export function breadcrumbSchema(items: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": `${pageUrl}#webpage`,
-    url: pageUrl,
-    speakable: {
-      "@type": "SpeakableSpecification",
-      xpath: [
-        "/html/head/title",
-        "//main//h1[1]",
-        "//main//h1[1]/following-sibling::p[1]",
-      ],
-    },
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
   };
 }
 
@@ -186,9 +183,9 @@ export function articleAndBreadcrumbSchema(args: {
     isPartOf: { "@id": WEBSITE_ID },
     author: { "@id": AUTHOR_ID },
     publisher: { "@id": ORG_ID },
-    image: [`${origin}/logo.png`],
+    image: [`${origin}/og-image.png`],
     ...(args.datePublished ? { datePublished: args.datePublished } : {}),
-    ...(args.dateModified ? { dateModified: args.dateModified } : {}),
+    dateModified: args.dateModified ?? SITE_CONTENT_DATE,
   };
 
   const breadcrumb = {

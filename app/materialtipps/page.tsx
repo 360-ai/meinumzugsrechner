@@ -23,9 +23,9 @@ const WrenchIcon = () => (
   </svg>
 );
 
-const MT_TITLE = "Materialtipps für deinen Umzug | meinumzugsrechner.de";
+const MT_TITLE = "Materialtipps für Ihren Umzug";
 const MT_DESC =
-  "Empfohlenes Umzugsmaterial bei Amazon — von Kartons über Polstermaterial bis zum Transportwerkzeug.";
+  "Empfohlenes Umzugsmaterial bei Amazon, von Kartons über Polstermaterial bis zum Transportwerkzeug.";
 
 export const metadata: Metadata = {
   title: MT_TITLE,
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   ...pageCanonical("/materialtipps/"),
   openGraph: {
     type: "website",
-    title: "Materialtipps für deinen Umzug",
+    title: "Materialtipps für Ihren Umzug",
     description: MT_DESC,
     url: "/materialtipps/",
   },
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 // ─── Amazon Partnerprogramm (Tag: 360ai07-21) ────────────────────────────────
-// Links via SiteStripe generiert — bei Produktwechsel neuen Link aus SiteStripe
+// Links via SiteStripe generiert, bei Produktwechsel neuen Link aus SiteStripe
 // holen und href direkt ersetzen.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -55,7 +55,7 @@ export default function MaterialtippsPage() {
       products: [
         {
           name: "Umzugskartons (25er-Set, zweiwellig)",
-          description: "Stabile doppelwellige Kartons mit Grifflöchern — bewährt für Haushaltsumzüge aller Größen.",
+          description: "Stabile doppelwellige Kartons mit Grifflöchern, bewährt für Haushaltsumzüge aller Größen.",
           tag: "Bestseller",
           href: "https://www.amazon.de/dp/B00PB03S5S?th=1&linkCode=ll2&tag=360ai07-21&linkId=daf33927954badc9c41f9b6f511f8880&ref_=as_li_ss_tl",
         },
@@ -67,7 +67,7 @@ export default function MaterialtippsPage() {
         },
         {
           name: "Paketband-Abroller (tesa-Set)",
-          description: "Abroller mit Paketbändern im Set — macht das Verschließen schwerer Kartons deutlich schneller und sicherer.",
+          description: "Abroller mit Paketbändern im Set. Macht das Verschließen schwerer Kartons deutlich schneller und sicherer.",
           tag: "Zeitsparend",
           href: "https://www.amazon.de/dp/B000Z6F7IY?th=1&linkCode=ll2&tag=360ai07-21&linkId=f267f7b78cfc1ab09414ffdbda3816a5&ref_=as_li_ss_tl",
         },
@@ -92,13 +92,13 @@ export default function MaterialtippsPage() {
         },
         {
           name: "Luftpolsterfolie (40 cm Breite)",
-          description: "Für zerbrechliche Gegenstände, die kein Papier ausreichend schützt — Figuren, Elektronik, Vasen.",
+          description: "Für zerbrechliche Gegenstände, die kein Papier ausreichend schützt: Figuren, Elektronik, Vasen.",
           tag: "Stoßschutz",
           href: "https://www.amazon.de/dp/B09685PW98?th=1&linkCode=ll2&tag=360ai07-21&linkId=3a53e6122d5c2dfeabdf434fbb895015&ref_=as_li_ss_tl",
         },
         {
           name: "Matratzenhülle / Matratzenfolie",
-          description: "Schützt die Matratze vor Schmutz, Feuchtigkeit und Beschädigungen beim Transport — unverzichtbar bei jedem Umzug.",
+          description: "Schützt die Matratze vor Schmutz, Feuchtigkeit und Beschädigungen beim Transport, unverzichtbar bei jedem Umzug.",
           tag: "Hygieneschutz",
           href: "https://www.amazon.de/dp/B0C4LJ1G2L?th=1&linkCode=ll2&tag=360ai07-21&linkId=8173093651701ca711fa75799aec885b&ref_=as_li_ss_tl",
         },
@@ -111,7 +111,7 @@ export default function MaterialtippsPage() {
       products: [
         {
           name: "Möbeltransportgurt (Schultertragegurt)",
-          description: "Verteilt das Gewicht auf Schultern und Hüfte statt auf den Rücken — unverzichtbar für schwere Möbel.",
+          description: "Verteilt das Gewicht auf Schultern und Hüfte statt auf den Rücken, unverzichtbar für schwere Möbel.",
           tag: "Rückenschonend",
           href: "https://www.amazon.de/dp/B0CFPP9GW2?linkCode=ll2&tag=360ai07-21&linkId=188da7fdeee4cbc5b3e808bff4206bf5&ref_=as_li_ss_tl",
         },
@@ -129,7 +129,7 @@ export default function MaterialtippsPage() {
         },
         {
           name: "Werkzeugkoffer (bestückt, Alu)",
-          description: "Beim Umzug unverzichtbar: Möbel zerlegen, aufbauen, Haken montieren — alles Nötige in einem Koffer.",
+          description: "Beim Umzug unverzichtbar: Möbel zerlegen, aufbauen, Haken montieren: alles Nötige in einem Koffer.",
           tag: "Komplett-Set",
           href: "https://www.amazon.de/dp/B005ERFK9U?th=1&linkCode=ll2&tag=360ai07-21&linkId=070920e6d3ff97c656e9ba8eaef38d3c&ref_=as_li_ss_tl",
         },
@@ -156,14 +156,12 @@ export default function MaterialtippsPage() {
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-[#0D2137] sm:text-4xl">
-          Materialtipps für deinen Umzug
+          Materialtipps für Ihren Umzug
         </h1>
         <p className="mt-3 text-[#5A7A8A]">
-          Empfohlenes Material für einen reibungslosen Umzug — kuratiert und verlinkt bei Amazon.
+          Empfohlenes Material für einen reibungslosen Umzug, kuratiert und verlinkt bei Amazon.
         </p>
       </div>
-
-      {/* Affiliate disclaimer — Amazon-Pflichttext + ehrliche Erklärung */}
       <div
         className="mb-10 rounded-2xl border p-5 text-sm"
         style={{ borderColor: "#FF770040", backgroundColor: "#FFF3E8" }}
@@ -175,7 +173,7 @@ export default function MaterialtippsPage() {
           meinumzugsrechner.de ist und bleibt kostenlos: kein Konto, kein Formular, keine
           Datenweitergabe. Damit das so bleibt, finanzieren wir uns über Amazon-Partnerlinks auf
           dieser Seite. Wenn Sie über einen unserer Links einkaufen, erhalten wir eine kleine
-          Provision — der Preis für Sie bleibt dabei exakt gleich. Die Produktauswahl treffen wir
+          Provision, der Preis für Sie bleibt dabei exakt gleich. Die Produktauswahl treffen wir
           unabhängig davon: Hier landen nur Artikel, die wir wirklich empfehlen würden. Danke,
           dass Sie den Service dadurch am Leben halten.
         </p>
@@ -239,7 +237,7 @@ export default function MaterialtippsPage() {
           Noch nicht sicher, was Ihr Umzug kostet?
         </p>
         <p className="text-sm text-[#5A7A8A] mb-4">
-          Jetzt Umzugskosten als realistischen Preiskorridor schätzen — kostenlos und ohne
+          Jetzt Umzugskosten als realistischen Preiskorridor schätzen, kostenlos und ohne
           Datenweitergabe an Umzugsfirmen.
         </p>
         <a

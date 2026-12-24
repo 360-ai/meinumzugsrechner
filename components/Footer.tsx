@@ -24,6 +24,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/umzugskosten/" className="hover:text-white transition-colors">
+                  Umzugskosten nach Stadt
+                </Link>
+              </li>
+              <li>
                 <Link href="/so-rechnen-wir/" className="hover:text-white transition-colors">
                   So rechnen wir
                 </Link>

@@ -7,9 +7,9 @@ import { KARTONRECHNER_FAQS } from "@/lib/tool-faq";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-const PAGE_TITLE = "Kartonrechner: Wie viele Umzugskartons brauche ich? Kostenlos berechnen | meinumzugsrechner.de";
+const PAGE_TITLE = "Kartonrechner: Wie viele Umzugskartons brauche ich?";
 const PAGE_DESC =
-  "Wie viele Kartons brauche ich für meinen Umzug? Kostenloser Kartonrechner — Kartonbedarf nach Packzonen, Haushaltsgröße und Reserve sofort berechnen. Ohne Anmeldung.";
+  "Wie viele Kartons brauche ich für meinen Umzug? Kartonbedarf nach Packzonen, Haushalt und Reserve berechnen. Kostenlos und ohne Anmeldung.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -42,8 +42,8 @@ export default function KartonrechnerPage() {
             Kartonrechner für den Umzug
           </h1>
           <p className="mt-3 leading-relaxed text-[#5A7A8A]">
-            Der Kartonrechner gibt dir in wenigen Klicks einen belastbaren Richtwert für deinen
-            Kartonbedarf. Statt nur eine pauschale Zimmerzahl zu nutzen, rechnest du nach
+            Der Kartonrechner gibt Ihnen in wenigen Klicks einen Richtwert für Ihren
+            Kartonbedarf. Statt nur eine pauschale Zimmerzahl zu nutzen, rechnen Sie nach
             Packzonen: Räume, Küche, Bücher, Kleidung, Zerbrechliches und Stauraum.
           </p>
         </div>
@@ -60,13 +60,13 @@ export default function KartonrechnerPage() {
             unnötige Nachbestellungen kurz vor dem Umzug.
           </p>
           <p className="text-sm leading-relaxed text-[#5A7A8A]">
-            Wenn du zusätzlich abschätzen möchtest, welches Fahrzeug du brauchst oder was ein
+            Wenn Sie zusätzlich abschätzen möchten, welches Fahrzeug Sie brauchen oder was ein
             professioneller Umzug ungefähr kostet, passen dazu auch unser{" "}
             <a href="/lkw-rechner/" className="text-[#0088CC] hover:underline">
               LKW-Rechner
             </a>{" "}
             und der{" "}
-            <a href="/rechner/?mode=einfach" className="text-[#0088CC] hover:underline">
+            <a href="/rechner/" className="text-[#0088CC] hover:underline">
               schnelle Umzugskosten-Rechner
             </a>
             .

@@ -9,9 +9,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 const PAGE_TITLE =
-  "Renovierungspflicht beim Auszug: Was Mieter wirklich müssen | meinumzugsrechner.de";
+  "Renovierungspflicht beim Auszug: Was Mieter wirklich müssen";
 const PAGE_DESC =
-  "Schönheitsreparaturen beim Auszug — wann Sie renovieren müssen, welche Klauseln unwirksam sind und was 'besenrein' wirklich bedeutet.";
+  "Schönheitsreparaturen beim Auszug, wann Sie renovieren müssen, welche Klauseln unwirksam sind und was 'besenrein' wirklich bedeutet.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -54,7 +54,7 @@ const sections: GuideSection[] = [
     ],
   },
   {
-    heading: "Wann müssen Sie renovieren — und wann nicht?",
+    heading: "Wann müssen Sie renovieren und wann nicht?",
     items: [
       {
         label: "Wirksame Klausel erforderlich",
@@ -118,11 +118,11 @@ const sections: GuideSection[] = [
     items: [
       {
         label: "Mieterschutzbund",
-        text: "Rechtsberatung für Mitglieder, Beitrag ca. 60–90 Euro pro Jahr.",
+        text: "Rechtsberatung für Mitglieder, Beitrag ca. 60 bis 90 Euro pro Jahr.",
       },
       {
         label: "Anwaltliche Beratung",
-        text: "Erstberatung ca. 50–200 Euro. Wichtig: Nichts voreilig renovieren — erst Rechtslage prüfen.",
+        text: "Erstberatung ca. 50 bis 200 Euro. Wichtig: Nichts voreilig renovieren, erst Rechtslage prüfen.",
       },
     ],
   },
@@ -164,7 +164,7 @@ export default function RenovierungspflichtPage() {
             Klauseln, die Mieter zu Schönheitsreparaturen verpflichten sollen.
             Der Bundesgerichtshof hat in mehreren Grundsatzurteilen die Rechte
             der Mieter deutlich gestärkt. Dieser Ratgeber klärt auf, was Sie
-            beim Auszug wirklich renovieren müssen — und wann Sie sich die
+            beim Auszug wirklich renovieren müssen und wann Sie sich die
             Arbeit sparen können.
           </p>
         </div>
@@ -262,7 +262,7 @@ export default function RenovierungspflichtPage() {
           style={{ borderLeft: "4px solid #0088CC" }}
         >
           <h2 className="mb-3 text-lg font-bold text-[#0D2137]">
-            Wann müssen Sie renovieren — und wann nicht?
+            Wann müssen Sie renovieren und wann nicht?
           </h2>
           <ul className="space-y-2">
             <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
@@ -285,7 +285,7 @@ export default function RenovierungspflichtPage() {
                 <strong className="text-[#0D2137]">
                   Unrenoviert übernommen:
                 </strong>{" "}
-                Unrenoviert zurückgeben — BGH-Urteil von 2015 schützt Sie
+                Unrenoviert zurückgeben, BGH-Urteil von 2015 schützt Sie
               </span>
             </li>
             <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
@@ -308,8 +308,6 @@ export default function RenovierungspflichtPage() {
             </li>
           </ul>
         </div>
-
-        {/* Unwirksame Klauseln — Tabelle */}
         <div
           className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
           style={{ borderLeft: "4px solid #0088CC" }}
@@ -369,7 +367,7 @@ export default function RenovierungspflichtPage() {
                     Fachhandwerkerklausel
                   </td>
                   <td className="px-4 py-3">
-                    &quot;Nur durch Maler&quot; — unangemessene Kostenlast
+                    &quot;Nur durch Maler&quot;, unangemessene Kostenlast
                   </td>
                 </tr>
               </tbody>
@@ -409,7 +407,7 @@ export default function RenovierungspflichtPage() {
             <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
               <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
               <span>
-                Besenrein ist der Mindeststandard — unabhängig von der
+                Besenrein ist der Mindeststandard, unabhängig von der
                 Renovierungsklausel
               </span>
             </li>
@@ -551,7 +549,7 @@ export default function RenovierungspflichtPage() {
               <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#FF7700]" />
               <span>
                 <strong className="text-[#0D2137]">Mieterschutzbund:</strong>{" "}
-                Rechtsberatung für Mitglieder (60–90 Euro/Jahr)
+                Rechtsberatung für Mitglieder (60 bis 90 Euro/Jahr)
               </span>
             </li>
             <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
@@ -567,14 +565,14 @@ export default function RenovierungspflichtPage() {
                 <strong className="text-[#0D2137]">
                   Anwaltliche Beratung:
                 </strong>{" "}
-                Erstberatung ca. 50–200 Euro
+                Erstberatung ca. 50 bis 200 Euro
               </span>
             </li>
             <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
               <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#FF7700]" />
               <span>
                 <strong className="text-[#0D2137]">Wichtig:</strong> Nichts
-                voreilig renovieren — erst Rechtslage prüfen
+                voreilig renovieren, erst Rechtslage prüfen
               </span>
             </li>
           </ul>

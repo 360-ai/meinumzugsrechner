@@ -6,9 +6,9 @@ import { pageCanonical } from "@/lib/site";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-const PAGE_TITLE = "Vollständige Umzugscheckliste 2026: 48 Aufgaben von A bis Z | meinumzugsrechner.de";
+const PAGE_TITLE = "Vollständige Umzugscheckliste 2027: 48 Aufgaben von A bis Z";
 const PAGE_DESC =
-  "Die komplette Umzugscheckliste mit 48 Aufgaben in 7 Phasen: von der Kündigung über Adressänderungen bis zur Ummeldung — interaktiv abhaken, Fortschritt wird gespeichert.";
+  "Die komplette Umzugscheckliste mit 48 Aufgaben in 7 Phasen, von der Kündigung bis zur Ummeldung. Zum Abhaken, Ihr Fortschritt wird gespeichert.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   keywords: ["Umzugscheckliste", "Umzug Checkliste PDF", "Umzug planen Liste"],
   ...pageCanonical("/checklisten/umzugscheckliste/"),
   openGraph: {
-    title: "Vollständige Umzugscheckliste 2026: 48 Aufgaben von A bis Z",
+    title: "Vollständige Umzugscheckliste 2027: 48 Aufgaben von A bis Z",
     description: PAGE_DESC,
     url: "/checklisten/umzugscheckliste/",
     type: "article",
@@ -38,12 +38,12 @@ const FAQS = [
   {
     question: "Welche Stellen müssen bei einem Umzug unbedingt informiert werden?",
     answer:
-      "Pflichtmäßig: Einwohnermeldeamt (gesetzlich), Finanzamt, KFZ-Zulassungsstelle bei Landkreiswechsel. Dringend empfohlen: Arbeitgeber, alle Banken und Kreditkartenunternehmen, Kranken- und Hausratversicherung, Rentenversicherung, Beitragsservice (GEZ), Deutsche Post (Nachsendeauftrag), Internet- und Telefonanbieter sowie Strom- und Gasanbieter.",
+      "Pflichtmäßig: Einwohnermeldeamt (gesetzlich), Finanzamt, KFZ-Zulassungsstelle bei Landkreiswechsel. Dringend empfohlen: Arbeitgeber, alle Banken und Kreditkartenunternehmen, Kranken- und Hausratversicherung, Rentenversicherung, Beitragsservice, Deutsche Post (Nachsendeauftrag), Internet- und Telefonanbieter sowie Strom- und Gasanbieter.",
   },
   {
     question: "Wie lange hat der alte Vermieter Zeit, die Kaution zurückzuzahlen?",
     answer:
-      "Gesetzlich gibt es keine starre Frist, aber die Rechtsprechung akzeptiert üblicherweise bis zu 6 Monate nach Mietende. Innerhalb dieser Zeit darf der Vermieter berechtigte Forderungen (Schäden, Betriebskostenabrechnung) verrechnen. Schriftliche Anforderung der Kaution nach dem Auszug empfohlen — bei unberechtigten Abzügen kann man schriftlich widersprechen.",
+      "Gesetzlich gibt es keine starre Frist, aber die Rechtsprechung akzeptiert üblicherweise bis zu 6 Monate nach Mietende. Innerhalb dieser Zeit darf der Vermieter berechtigte Forderungen (Schäden, Betriebskostenabrechnung) verrechnen. Schriftliche Anforderung der Kaution nach dem Auszug empfohlen, bei unberechtigten Abzügen kann man schriftlich widersprechen.",
   },
   {
     question: "Muss ich das KFZ nach einem Umzug ummelden?",
@@ -84,10 +84,10 @@ export default function UmzugschecklistePage() {
 
           {/* Intro */}
           <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #FF7700" }}>
-            <h2 className="mb-2 text-lg font-bold text-[#0D2137]">Die vollständige Liste — nicht die komprimierte</h2>
+            <h2 className="mb-2 text-lg font-bold text-[#0D2137]">Die vollständige Liste, nicht die komprimierte</h2>
             <p className="text-sm leading-relaxed text-[#5A7A8A]">
               Diese Checkliste deckt alle 7 Phasen eines Umzugs ab: von der Kündigung 8 Wochen vorher bis zur Ummeldung nach dem Einzug.
-              Der Fortschritt wird automatisch im Browser gespeichert — du kannst also jederzeit weitermachen, wo du aufgehört hast.
+              Der Fortschritt wird automatisch im Browser gespeichert. Sie können jederzeit weitermachen.
               Drucken über den Button oben rechts.
             </p>
           </div>
@@ -102,11 +102,11 @@ export default function UmzugschecklistePage() {
             <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Diese 6 Punkte werden am häufigsten vergessen</h2>
             <ul className="space-y-2">
               {[
-                { label: "Nachsendeauftrag", text: "Muss mindestens 5 Werktage vor dem Umzug bestellt sein — nicht auf den letzten Tag warten." },
-                { label: "Beitragsservice (GEZ)", text: "Wird oft erst Monate später bemerkt, wenn Mahnungen an die alte Adresse gehen." },
-                { label: "Hausratversicherung anpassen", text: "Neue Fläche melden — sonst droht Unterversicherung im Schadensfall." },
+                { label: "Nachsendeauftrag", text: "Muss mindestens 5 Werktage vor dem Umzug bestellt sein, nicht auf den letzten Tag warten." },
+                { label: "Beitragsservice", text: "Wird oft erst Monate später bemerkt, wenn Mahnungen an die alte Adresse gehen." },
+                { label: "Hausratversicherung anpassen", text: "Neue Fläche melden, sonst droht Unterversicherung im Schadensfall." },
                 { label: "KFZ ummelden", text: "Bei Landkreiswechsel Pflicht. Versicherung informieren: Regionalklasse kann sich ändern." },
-                { label: "Online-Shop-Adressen", text: "Amazon, Zalando, eBay & Co. — die neue Standardadresse setzen, bevor das erste Paket weggeht." },
+                { label: "Online-Shop-Adressen", text: "Amazon, Zalando, eBay & Co. die neue Standardadresse setzen, bevor das erste Paket weggeht." },
                 { label: "Deutsche Rentenversicherung", text: "Wird von fast allen vergessen, obwohl relevant für spätere Rentenbescheide." },
               ].map((item) => (
                 <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
@@ -138,7 +138,7 @@ export default function UmzugschecklistePage() {
           {/* CTA */}
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-800">
             <strong>Umzugskosten noch nicht kalkuliert?</strong> Unser{" "}
-            <a href="/rechner/" className="font-medium underline">kostenloser Rechner</a> zeigt, was ein Profi-Umzug in Ihrer Region realistisch kostet — ohne Datenweitergabe an Umzugsfirmen.
+            <a href="/rechner/" className="font-medium underline">kostenloser Rechner</a> zeigt, was ein Profi-Umzug in Ihrer Region realistisch kostet, ohne Datenweitergabe an Umzugsfirmen.
           </div>
 
         </div>

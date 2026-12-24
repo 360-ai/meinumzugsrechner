@@ -1,4 +1,4 @@
-﻿import type { Metadata, Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import { Comfortaa } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
@@ -22,15 +22,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "de_DE",
     siteName: "meinumzugsrechner.de",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "meinumzugsrechner.de — Umzugskosten berechnen ohne Datenweitergabe" }],
+    images: [{ url: "/og-image.png", width: 1199, height: 627, alt: "meinumzugsrechner.de: Umzugskosten berechnen ohne Datenweitergabe" }],
   },
   twitter: {
     card: "summary_large_image",
     images: ["/og-image.png"],
   },
   icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
+    icon: "/favicon.png",
+    apple: "/apple-touch-icon.png",
   },
 };
 

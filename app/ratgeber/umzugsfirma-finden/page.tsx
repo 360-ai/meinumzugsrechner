@@ -1,470 +1,83 @@
-import { FaqAccordion } from "@/components/FaqAccordion";
-import { GuideLayout } from "@/components/GuideLayout";
-import { JsonLd } from "@/components/JsonLd";
+import { GuideArticle } from "@/components/GuideArticle";
 import type { GuideSection } from "@/lib/generateGuidePdf";
-import { webPageAndFaqSchema } from "@/lib/schema";
+import { HOME_SIZES, priceFor } from "@/lib/price-table";
 import { pageCanonical } from "@/lib/site";
 import { UMZUGSFIRMA_FAQS } from "@/lib/tool-faq";
 import type { Metadata } from "next";
-import Link from "next/link";
 
-const PAGE_TITLE =
-  "Umzugsfirma finden: Seriositäts-Check, Kosten & Vertragstipps | meinumzugsrechner.de";
-const PAGE_DESC =
-  "Woran Sie eine seriöse Umzugsfirma erkennen, was im Vertrag stehen muss und wie Sie Angebote richtig vergleichen — ohne auf Abzocker hereinzufallen.";
+const PATH = "/ratgeber/umzugsfirma-finden/";
+const TITLE = "Umzugsfirma finden: Angebote prüfen, Warnsignale erkennen";
+const DESC =
+  "So finden Sie eine seriöse Umzugsfirma: Warnsignale, Preisrahmen nach Wohnungsgröße, was ins Angebot gehört und wie Schäden abgesichert sind.";
 
 export const metadata: Metadata = {
-  title: PAGE_TITLE,
-  description: PAGE_DESC,
-  keywords: [
-    "Umzugsfirma finden",
-    "seriöse Umzugsfirma",
-    "Umzugsfirma Kosten",
-    "Umzugsunternehmen Vergleich",
-    "Umzugsfirma Vertrag",
-  ],
-  ...pageCanonical("/ratgeber/umzugsfirma-finden/"),
-  openGraph: {
-    title:
-      "Umzugsfirma finden: Seriositäts-Check, Kosten & Vertragstipps",
-    description: PAGE_DESC,
-    url: "/ratgeber/umzugsfirma-finden/",
-    type: "article",
-    publishedTime: "2026-05-02T00:00:00Z",
-  },
-  robots: { index: true, follow: true },
+  title: TITLE,
+  description: DESC,
+  ...pageCanonical(PATH),
+  openGraph: { type: "article", title: TITLE, description: DESC, url: PATH },
 };
 
 const sections: GuideSection[] = [
   {
-    heading: "Seriositäts-Check: 8 Warnsignale",
+    heading: "Warnsignale",
     items: [
-      {
-        label: "Kein Festpreisangebot",
-        text: "Nur Stundensatz am Telefon — seriöse Firmen kalkulieren nach Aufwand und bieten einen verbindlichen Kostenvoranschlag.",
-      },
-      {
-        label: "Keine Vor-Ort-Besichtigung",
-        text: "Wer den Umfang nicht kennt, kann keinen realistischen Preis nennen. Seriöse Anbieter besichtigen immer vor Ort oder per Video.",
-      },
-      {
-        label: "Vorauszahlung verlangt",
-        text: "Zahlung vor dem Umzug ist unüblich. Bezahlt wird nach Abschluss der Arbeiten.",
-      },
-      {
-        label: "Extrem günstiger Preis",
-        text: "Liegt ein Angebot deutlich unter dem Markt, folgen oft Nachforderungen am Umzugstag.",
-      },
+      { label: "Kein klarer Absender", text: "Im Impressum fehlen Name, Anschrift oder Rechtsform, oder die Adresse passt nicht." },
+      { label: "Preis ohne Umfang", text: "Ein Pauschalpreis am Telefon, ohne nach Menge, Etage und Laufweg zu fragen." },
+      { label: "Hohe Vorkasse", text: "Üblich ist die Zahlung am Umzugstag oder nach Rechnung. Eine kleine Anzahlung kann vorkommen, sie muss im Vertrag stehen." },
+      { label: "Nur bar, ohne Rechnung", text: "Dann fehlen Ihnen Nachweis, Gewährleistung und Steuervorteil." },
+      { label: "Weit unter allen anderen", text: "Fragen Sie schriftlich nach, was nicht enthalten ist." },
+      { label: "Zeitdruck", text: "Ein Angebot, das nur heute gilt, ist kein gutes Zeichen." },
     ],
   },
   {
-    heading: "So vergleichen Sie Angebote richtig",
+    heading: "Preisrahmen",
+    items: HOME_SIZES.map((s) => ({ label: s.label, text: `${priceFor(s, 50).range} bis 50 km, ${priceFor(s, 500).range} bei 500 km.` })),
+  },
+  {
+    heading: "Das gehört ins Angebot",
     items: [
-      {
-        label: "Mindestens 3 Angebote",
-        text: "Holen Sie mindestens drei Angebote ein, idealerweise nach Vor-Ort-Besichtigung.",
-      },
-      {
-        label: "Leistungsumfang vergleichen",
-        text: "Nicht nur den Preis, sondern auch den Umfang: Verpackung, Montage, Versicherung — was ist inklusive?",
-      },
-      {
-        label: "Festpreis vs. Stundensatz",
-        text: "Festpreise geben Planungssicherheit. Stundenpreise können bei Verzögerungen teuer werden.",
-      },
+      { label: "Adressen, Datum und Zeitfenster", text: "Auch Etagen, Aufzug und Laufwege." },
+      { label: "Menge", text: "Umzugsliste oder Volumen in Kubikmetern." },
+      { label: "Leistungen", text: "Packen, Abbau, Aufbau, Küche, Halteverbot, Kartons." },
+      { label: "Preis", text: "Endpreis mit Mehrwertsteuer. Bei Stundenabrechnung eine Obergrenze." },
+      { label: "Haftung und Storno", text: "Was passiert bei Schäden, Verspätung oder Absage?" },
     ],
   },
   {
-    heading: "Was muss im Vertrag stehen?",
+    heading: "Haftung und Versicherung",
     items: [
-      {
-        label: "Umzugsdatum und Zeitfenster",
-        text: "Verbindlicher Termin mit Start- und voraussichtlicher Endzeit.",
-      },
-      {
-        label: "Leistungsbeschreibung",
-        text: "Detailliert: Was wird transportiert, was wird montiert, was wird verpackt.",
-      },
-      {
-        label: "Gesamtpreis",
-        text: "Verbindlicher Gesamtpreis oder Kostenvoranschlag mit maximalem Aufschlag.",
-      },
-      {
-        label: "Versicherung & Haftung",
-        text: "Versicherungsumfang, Summe, Selbstbeteiligung und Haftung bei Beschädigung.",
-      },
+      { label: "Gesetzliche Grenze", text: "620 Euro je Kubikmeter Laderaum (§ 451e HGB). Das ist die Obergrenze der Haftung, keine Versicherung." },
+      { label: "Selbst gepackte Kartons", text: "Für Schäden darin haftet die Firma oft nicht." },
+      { label: "Zusatzschutz", text: "Für wertvolle Stücke eine Transportversicherung anbieten lassen und auf Neu- oder Zeitwert achten." },
+      { label: "Schäden melden", text: "Offene spätestens am Tag nach der Ablieferung, verdeckte innerhalb von 14 Tagen. Am besten schriftlich mit Fotos." },
     ],
   },
   {
-    heading: "Transportversicherung: Das Minimum",
+    heading: "So gehen Sie vor",
     items: [
-      {
-        label: "Gesetzliche Grundhaftung",
-        text: "620 Euro pro Kubikmeter Umzugsgut nach § 451e HGB — reicht oft nicht für hochwertige Möbel oder Elektronik.",
-      },
-      {
-        label: "Zusatzversicherung",
-        text: "Für Einzelstücke mit hohem Wert lohnt sich eine separate Zusatzversicherung.",
-      },
-      {
-        label: "Hausratversicherung prüfen",
-        text: "Viele Hausratversicherungen decken Umzugsschäden bereits mit ab — vorher prüfen.",
-      },
-    ],
-  },
-  {
-    heading: "Kosten richtig einschätzen",
-    items: [
-      {
-        label: "1–2 Zimmer",
-        text: "Lokal (< 50 km): 400–900 Euro. Fernumzug (> 100 km): 800–1.800 Euro.",
-      },
-      {
-        label: "3 Zimmer",
-        text: "Lokal: 800–1.800 Euro. Fernumzug: 1.500–3.500 Euro.",
-      },
-      {
-        label: "4–5 Zimmer",
-        text: "Lokal: 1.200–2.800 Euro. Fernumzug: 2.500–5.000 Euro.",
-      },
+      { label: "Sechs bis acht Wochen vorher", text: "Umzugsliste erstellen und Firmen anfragen, in der Hauptsaison früher." },
+      { label: "Besichtigung", text: "Alle Räume zeigen, auch Keller, Dachboden und Balkon." },
+      { label: "Vergleichen", text: "Dieselben Leistungen nebeneinanderstellen." },
+      { label: "Beauftragen", text: "Schriftlich, mit Ansprechperson und Telefonnummer für den Umzugstag." },
     ],
   },
 ];
 
 export default function UmzugsfirmaFindenPage() {
-  const faqLd = webPageAndFaqSchema({
-    path: "/ratgeber/umzugsfirma-finden/",
-    title: PAGE_TITLE,
-    description: PAGE_DESC,
-    faqs: UMZUGSFIRMA_FAQS,
-  });
-
   return (
-    <>
-      <JsonLd id="ld-umzugsfirma-faq" data={faqLd} />
-
-      <GuideLayout
-        title="Umzugsfirma finden"
-        category="ratgeber"
-        categoryLabel="Ratgeber"
-        sections={sections}
-        articleSeo={{
-          path: "/ratgeber/umzugsfirma-finden/",
-          description: PAGE_DESC,
-        }}
-      >
-        {/* Intro */}
-        <div
-          className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-          style={{ borderLeft: "4px solid #0088CC" }}
-        >
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">
-            Warum die richtige Firma entscheidend ist
-          </h2>
-          <p className="text-sm text-[#5A7A8A] leading-relaxed">
-            Schwarze Schafe gibt es in der Umzugsbranche leider häufig:
-            Lockvogelangebote, saftige Nachforderungen am Umzugstag und fehlende
-            Versicherung sind keine Seltenheit. Wer blind bucht, riskiert nicht
-            nur sein Budget, sondern auch seine Möbel. Dieser Ratgeber zeigt
-            Ihnen Schritt für Schritt, woran Sie seriöse Anbieter erkennen, wie
-            Sie Angebote vergleichen und was im Vertrag stehen muss.
-          </p>
-        </div>
-
-        {/* Seriositäts-Check: 8 Warnsignale */}
-        <div
-          className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-          style={{ borderLeft: "4px solid #0088CC" }}
-        >
-          <h2 className="mb-4 text-lg font-bold text-[#0D2137]">
-            Seriositäts-Check: 8 Warnsignale
-          </h2>
-          <ul className="space-y-3">
-            {[
-              {
-                icon: "!",
-                color: "#E53E3E",
-                label: "Kein Festpreisangebot",
-                text: "Nur Stundensatz am Telefon — seriöse Firmen kalkulieren nach Aufwand und bieten einen verbindlichen Kostenvoranschlag.",
-              },
-              {
-                icon: "!",
-                color: "#E53E3E",
-                label: "Keine Vor-Ort-Besichtigung angeboten",
-                text: "Wer den Umfang nicht kennt, kann keinen realistischen Preis nennen. Seriöse Anbieter besichtigen immer vor Ort oder per Video.",
-              },
-              {
-                icon: "!",
-                color: "#E53E3E",
-                label: "Keine nachvollziehbare Firmenadresse oder Impressum",
-                text: "Prüfen Sie Website, Handelsregister und Google Maps. Fehlt ein Impressum, ist das ein klares Warnsignal.",
-              },
-              {
-                icon: "!",
-                color: "#DD6B20",
-                label: "Vorauszahlung vor dem Umzug verlangt",
-                text: "Branchenüblich ist die Zahlung nach Abschluss der Arbeiten. Vorkasse ist ein Warnzeichen.",
-              },
-              {
-                icon: "!",
-                color: "#DD6B20",
-                label: "Keine schriftliche Auftragsbestätigung",
-                text: "Alles Mündliche ist im Streitfall wertlos. Bestehen Sie immer auf einer schriftlichen Bestätigung.",
-              },
-              {
-                icon: "!",
-                color: "#DD6B20",
-                label: "Keine Transportversicherung vorhanden",
-                text: "Ohne Versicherung haften Sie selbst für Schäden an Ihren Möbeln während des Transports.",
-              },
-              {
-                icon: "!",
-                color: "#E53E3E",
-                label: "Extrem günstiger Preis (deutlich unter Markt)",
-                text: "Lockvogelangebote enden fast immer in Nachforderungen am Umzugstag, wenn das Gut bereits auf dem LKW ist.",
-              },
-              {
-                icon: "!",
-                color: "#DD6B20",
-                label: "Drängen auf sofortigen Vertragsabschluss",
-                text: "Seriöse Unternehmen geben Ihnen Bedenkzeit. Zeitdruck ist ein klassisches Mittel unseriöser Anbieter.",
-              },
-            ].map((item) => (
-              <li
-                key={item.label}
-                className="flex items-start gap-3 text-sm text-[#5A7A8A]"
-              >
-                <span
-                  className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
-                  style={{ backgroundColor: item.color }}
-                >
-                  {item.icon}
-                </span>
-                <span>
-                  <strong className="text-[#0D2137]">{item.label}:</strong>{" "}
-                  {item.text}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Angebote vergleichen */}
-        <div
-          className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-          style={{ borderLeft: "4px solid #0088CC" }}
-        >
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">
-            So vergleichen Sie Angebote richtig
-          </h2>
-          <ul className="space-y-3">
-            {[
-              "Mindestens 3 Angebote einholen, idealerweise nach Vor-Ort-Besichtigung",
-              "Leistungsumfang vergleichen, nicht nur den Preis",
-              "Fragen: Was ist inklusive? (Verpackung, Montage, Versicherung)",
-              "Festpreis vs. Stundensatz: Festpreis gibt Planungssicherheit",
-              "Versicherungssumme und Selbstbeteiligung klären",
-            ].map((text) => (
-              <li
-                key={text}
-                className="flex items-start gap-2 text-sm text-[#5A7A8A]"
-              >
-                <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[#EBF6FD]">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="#0088CC"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-3 w-3"
-                  >
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                </span>
-                <span>{text}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Vertrag */}
-        <div
-          className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-          style={{ borderLeft: "4px solid #0088CC" }}
-        >
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">
-            Was muss im Vertrag stehen?
-          </h2>
-          <ul className="space-y-2">
-            {[
-              "Umzugsdatum und Zeitfenster",
-              "Start- und Zieladresse",
-              "Detaillierte Leistungsbeschreibung (was wird transportiert)",
-              "Gesamtpreis oder verbindlicher Kostenvoranschlag",
-              "Versicherungsumfang und -summe",
-              "Stornierungsbedingungen",
-              "Haftung bei Beschädigung",
-            ].map((text) => (
-              <li
-                key={text}
-                className="flex items-start gap-2 text-sm text-[#5A7A8A]"
-              >
-                <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
-                <span>{text}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Transportversicherung */}
-        <div
-          className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-          style={{ borderLeft: "4px solid #0088CC" }}
-        >
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">
-            Transportversicherung: Das Minimum
-          </h2>
-          <ul className="space-y-2">
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
-              <span>
-                <strong className="text-[#0D2137]">
-                  Gesetzliche Grundhaftung (§ 451e HGB):
-                </strong>{" "}
-                620 Euro pro Kubikmeter Umzugsgut — das gesetzliche Minimum
-                bei Verlust oder Beschädigung während des Umzugs.
-              </span>
-            </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
-              <span>
-                <strong className="text-[#0D2137]">Reicht oft nicht:</strong>{" "}
-                Hochwertige Möbel, Elektronik oder Antiquitäten übersteigen
-                diesen Wert schnell.
-              </span>
-            </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
-              <span>
-                <strong className="text-[#0D2137]">
-                  Zusatzversicherung möglich:
-                </strong>{" "}
-                Für Einzelstücke mit hohem Wert eine separate Zusatzversicherung
-                abschließen.
-              </span>
-            </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
-              <span>
-                <strong className="text-[#0D2137]">
-                  Hausratversicherung prüfen:
-                </strong>{" "}
-                Viele Hausratversicherungen decken Umzugsschäden bereits mit ab —
-                vorher prüfen lohnt sich.
-              </span>
-            </li>
-          </ul>
-        </div>
-
-        {/* Kosten-Tabelle */}
-        <div
-          className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-          style={{ borderLeft: "4px solid #0088CC" }}
-        >
-          <h2 className="mb-4 text-lg font-bold text-[#0D2137]">
-            Kosten richtig einschätzen
-          </h2>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr style={{ backgroundColor: "#EBF6FD" }}>
-                  <th className="rounded-tl-lg px-4 py-2.5 text-left font-bold text-[#0D2137]">
-                    Wohnungsgröße
-                  </th>
-                  <th className="px-4 py-2.5 text-left font-bold text-[#0D2137]">
-                    Lokal (&lt; 50 km)
-                  </th>
-                  <th className="rounded-tr-lg px-4 py-2.5 text-left font-bold text-[#0D2137]">
-                    Fernumzug (&gt; 100 km)
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="text-[#5A7A8A]">
-                <tr className="border-b border-slate-100 hover:bg-[#FAFCFE]">
-                  <td className="px-4 py-2.5 font-medium text-[#0D2137]">
-                    1–2 Zimmer
-                  </td>
-                  <td className="px-4 py-2.5">400–900 EUR</td>
-                  <td className="px-4 py-2.5">800–1.800 EUR</td>
-                </tr>
-                <tr className="border-b border-slate-100 hover:bg-[#FAFCFE]">
-                  <td className="px-4 py-2.5 font-medium text-[#0D2137]">
-                    3 Zimmer
-                  </td>
-                  <td className="px-4 py-2.5">800–1.800 EUR</td>
-                  <td className="px-4 py-2.5">1.500–3.500 EUR</td>
-                </tr>
-                <tr className="hover:bg-[#FAFCFE]">
-                  <td className="px-4 py-2.5 font-medium text-[#0D2137]">
-                    4–5 Zimmer
-                  </td>
-                  <td className="px-4 py-2.5">1.200–2.800 EUR</td>
-                  <td className="px-4 py-2.5">2.500–5.000 EUR</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-3 text-xs text-[#5A7A8A]">
-            Hinweis: Zusatzleistungen (Packen, Montage) erhöhen den Preis um
-            20–40 %.
-          </p>
-        </div>
-
-        {/* Tipp-Box */}
-        <div
-          className="rounded-2xl border p-4 text-sm"
-          style={{ borderColor: "#FF770040", backgroundColor: "#FFF3E8" }}
-        >
-          <strong className="text-[#0D2137]">Tipp:</strong>{" "}
-          <span className="text-[#5A7A8A]">
-            Nutzen Sie unseren{" "}
-            <Link
-              href="/rechner/"
-              className="font-medium text-[#0088CC] hover:underline"
-            >
-              Umzugskosten-Rechner
-            </Link>
-            , um vorab einen realistischen Preiskorridor zu ermitteln. So
-            erkennen Sie sofort, ob ein Angebot im marktüblichen Rahmen liegt.
-          </span>
-        </div>
-
-        {/* FAQ */}
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-          <h2 className="mb-4 text-lg font-bold text-[#0D2137]">
-            Häufige Fragen
-          </h2>
-          <FaqAccordion items={UMZUGSFIRMA_FAQS} />
-        </div>
-
-        {/* CTA */}
-        <div
-          className="rounded-2xl p-6 text-center"
-          style={{ backgroundColor: "#EBF6FD" }}
-        >
-          <p className="mb-4 font-bold text-[#0D2137]">
-            Ihren individuellen Preiskorridor berechnen
-          </p>
-          <Link
-            href="/rechner/"
-            className="inline-flex items-center justify-center rounded-full px-8 py-3 font-bold text-[#0D2137] transition-transform hover:scale-105"
-            style={{ backgroundColor: "#FFCC00" }}
-          >
-            Zum Umzugskosten-Rechner →
-          </Link>
-        </div>
-      </GuideLayout>
-    </>
+    <GuideArticle
+      path={PATH}
+      title={TITLE}
+      description={DESC}
+      answer="Fragen Sie zwei bis drei Firmen mit derselben Umzugsliste an, lassen Sie den Umfang besichtigen und vereinbaren Sie einen schriftlichen Festpreis mit Mehrwertsteuer. Vorsicht bei hoher Anzahlung, fehlender Anschrift und Preisen weit unter allen anderen."
+      sections={sections}
+      faqs={UMZUGSFIRMA_FAQS}
+      links={[
+        { href: "/umzugskosten/", label: "Umzugskosten nach Stadt" },
+        { href: "/vergleich/", label: "Selbst oder Firma" },
+        { href: "/ratgeber/halteverbot/", label: "Halteverbot" },
+      ]}
+      note="Preise sind Richtwerte aus unserem Rechenmodell, Stand Dezember 2026."
+    />
   );
 }

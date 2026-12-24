@@ -5,7 +5,7 @@ import { pageCanonical } from "@/lib/site";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-const PAGE_TITLE = "Selbst umziehen oder Umzugsfirma beauftragen? Kosten & Aufwand im Vergleich | meinumzugsrechner.de";
+const PAGE_TITLE = "Selbst umziehen oder Umzugsfirma? Kosten vergleichen";
 const PAGE_DESC =
   "Selbstumzug und Firmenangebot vergleichen: eigene Miet-, Fahrt-, Material- und Helferkosten eintragen und die Geldbeträge gegenüberstellen.";
 

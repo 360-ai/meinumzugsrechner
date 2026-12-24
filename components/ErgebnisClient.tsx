@@ -1,318 +1,209 @@
 "use client";
 
-import { trackCalculatorEvent } from "@/lib/calculator-analytics";
-
-import { buildMailtoLink } from "@/lib/export-summary";
-import { validateFullForm } from "@/lib/form-validation";
 import { calculateUmzug } from "@/lib/calculate";
-import { STORAGE_KEY, getDefaultForm } from "@/lib/form-defaults";
+import { trackCalculatorEvent } from "@/lib/calculator-analytics";
+import { buildMailtoLink } from "@/lib/export-summary";
+import { STORAGE_KEY } from "@/lib/form-defaults";
 import { sanitizeUmzugForm } from "@/lib/form-sanitize";
+import { validateFullForm } from "@/lib/form-validation";
 import { describeVolume, estimateTruckTrips } from "@/lib/move-logistics";
-import { resolvePartners } from "@/lib/partner";
+import { partnersFor } from "@/lib/partner";
 import type { CalculateResult, UmzugFormData } from "@/lib/types";
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import { ErgebnisKorridor } from "./ErgebnisKorridor";
-import { PartnerBanner } from "./PartnerBanner";
 import { PdfExportButton } from "./PdfExportButton";
-import { TrustBadges } from "./TrustBadges";
-import { WunschfirmaSection } from "./WunschfirmaSection";
 
-function LkwBedarfSection({ volumenM3, inventoryBased }: { volumenM3: number; inventoryBased: boolean }) {
-  const vol = volumenM3;
-  const volumeDescription = describeVolume(vol);
-  const truckTrips = estimateTruckTrips(vol);
+const BUTTON_OUTLINE =
+  "touch-target inline-flex items-center justify-center rounded-full border-2 border-[#0088CC] px-5 py-2.5 text-sm font-bold text-[#0088CC] hover:bg-[#EBF6FD]";
+
+function Card({ title, accent = "#0088CC", children }: { title: string; accent?: string; children: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-      <h2 className="mb-1 text-lg font-bold text-[#0D2137]">Selbst umziehen? LKW-Bedarf</h2>
-      <p className="mb-5 text-sm text-[#5A7A8A]">
-        Dein geschätztes Volumen: <strong className="text-[#0D2137]">ca. {vol.toLocaleString("de-DE")} m³</strong> — so viele Fahrten wären nötig:
+    <section className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: `4px solid ${accent}` }}>
+      <h2 className="mb-3 text-lg font-bold text-[#0D2137]">{title}</h2>
+      <div className="space-y-4 text-sm leading-relaxed text-[#5A7A8A]">{children}</div>
+    </section>
+  );
+}
+
+function describeInput(form: UmzugFormData): string {
+  const km = `${form.distance.km.toLocaleString("de-DE")} km`;
+  const quick = form.summary.quickEstimate;
+  if (quick) return `${quick.wohnflaecheM2} m², ${quick.zimmer} Zimmer, ${km}`;
+  const from = form.buildingA.stadtOrt;
+  const to = form.buildingB.gleicheStadt ? from : form.buildingB.stadtOrt;
+  return `${from} nach ${to}, ${km}, aus Ihrer Möbelliste`;
+}
+
+function SelfMove({ volume, showCartons }: { volume: number; showCartons: boolean }) {
+  return (
+    <Card title="Selbst fahren: So viele Touren wären es">
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {estimateTruckTrips(volume).map(({ truck, fahrten, fitsOneTrip }) => (
+          <li
+            key={truck.name}
+            className={`flex items-center justify-between gap-3 rounded-xl border p-4 ${fitsOneTrip ? "border-[#0088CC] bg-[#EBF6FD]" : "border-slate-200"}`}
+          >
+            <span>
+              <strong className="block text-[#0D2137]">{truck.name}</strong>
+              <span className="text-xs">bis {truck.m3} m³, Führerschein {truck.fsk}</span>
+            </span>
+            <strong className="whitespace-nowrap text-[#0D2137]">{fahrten} {fahrten === 1 ? "Fahrt" : "Fahrten"}</strong>
+          </li>
+        ))}
+      </ul>
+      {showCartons && (
+        <p>
+          Kartonbedarf: <strong className="text-[#0D2137]">{describeVolume(volume).cartonRange}</strong>.{" "}
+          <Link href="/kartonrechner/" className="font-medium text-[#0088CC] hover:underline">Genauer berechnen</Link>
+        </p>
+      )}
+      <p>
+        Rechnen Sie Miete, Kilometer, Kraftstoff, Kartons und Helfer zusammen und stellen Sie die Summe einem Firmenangebot gegenüber.
+        Prüfen Sie beim Mietwagen auch die Nutzlast, nicht nur das Volumen.
       </p>
-      {!inventoryBased && <p className="mb-5 rounded-xl bg-[#F4FAFE] p-3 text-sm text-[#5A7A8A]">
-        Karton-Richtwert: <strong className="text-[#0D2137]">{volumeDescription.cartonRange}</strong>
-      </p>}
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {truckTrips.map(({ truck, fahrten, fitsOneTrip }) => {
-          const isTwo = fahrten === 2;
-          return (
-            <div
-              key={truck.name}
-              className="rounded-xl p-4 border"
-              style={{
-                borderColor: fitsOneTrip ? "#22c55e" : isTwo ? truck.color : "#e2e8f0",
-                backgroundColor: fitsOneTrip ? "#f0fdf4" : "#f8fafc",
-              }}
-            >
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-bold text-[#5A7A8A] uppercase tracking-wide">{truck.name}</span>
-                <span
-                  className="text-xs font-bold rounded-full px-2 py-0.5 text-white"
-                  style={{ backgroundColor: truck.fsk === "B" ? "#22c55e" : "#FF7700" }}
-                >
-                  FS {truck.fsk}
-                </span>
-              </div>
-              <p className="text-xs text-[#5A7A8A] mb-2">{truck.label} · max. {truck.m3} m³</p>
-              <p className="text-2xl font-black" style={{ color: fitsOneTrip ? "#22c55e" : truck.color }}>
-                {fahrten}×
-              </p>
-              <p className="text-xs text-[#5A7A8A]">{fahrten === 1 ? "Fahrt reicht" : "Fahrten nötig"}</p>
-            </div>
-          );
-        })}
+      <Link href="/vergleich/" className={BUTTON_OUTLINE}>Kosten gegenüberstellen</Link>
+    </Card>
+  );
+}
+
+function OfferCheck({ mailto }: { mailto: string }) {
+  return (
+    <Card title="Angebote einholen und vergleichen" accent="#FF7700">
+      <ul className="list-disc space-y-1 pl-5">
+        <li>Fragen Sie zwei bis drei Firmen mit denselben Angaben an.</li>
+        <li>Lassen Sie sich einen Festpreis oder eine Obergrenze schriftlich geben, jeweils inklusive Mehrwertsteuer.</li>
+        <li>Klären Sie vorab Etage, Laufweg, Halteverbot, Küche und Versicherungssumme.</li>
+        <li>Liegt ein Angebot weit unter dem Rahmen, fragen Sie nach, was fehlt.</li>
+      </ul>
+      <div className="flex flex-wrap gap-3">
+        <a href={mailto} className={BUTTON_OUTLINE}>E-Mail-Vorlage öffnen</a>
+        <Link href="/ratgeber/umzugsfirma-finden/" className="self-center font-medium text-[#0088CC] hover:underline">
+          Seriöse Umzugsfirma erkennen
+        </Link>
       </div>
-      <p className="mt-4 text-xs text-[#5A7A8A]">
-        Bis 3,5 t: Klasse B. Über 3,5 bis 7,5 t: Klasse C1 oder C. Für den 12-t-LKW: Klasse C.
-        Die Fahrtenzahl berücksichtigt das Ladevolumen. Nutzlast, Packverluste und tatsächliche Fahrzeugmaße zusätzlich prüfen.
-      </p>
-      <div className="mt-3">
-        <a href="/lkw-rechner/" className="text-sm font-medium hover:underline" style={{ color: "#0088CC" }}>
-          LKW-Rechner ohne Berechnung öffnen →
-        </a>
-      </div>
+      <p className="text-xs">Die Vorlage öffnet sich in Ihrem Mailprogramm. Empfänger und Versand bestimmen Sie.</p>
+    </Card>
+  );
+}
+
+function ClearancePartners({ form }: { form: UmzugFormData }) {
+  const partners = form.extras.entruempelung ? partnersFor(form.buildingA.bundesland, "entruempelung") : [];
+  if (partners.length === 0) return null;
+  return (
+    <Card title="Entrümpelung in Ihrem Bundesland">
+      <p className="text-xs">Anzeige</p>
+      {partners.map((p) => (
+        <p key={p.id}>
+          <a href={p.url} target="_blank" rel="noopener noreferrer sponsored" className="font-bold text-[#0088CC] hover:underline">{p.name}</a>
+          <span className="block">{p.tagline}</span>
+        </p>
+      ))}
+    </Card>
+  );
+}
+
+function Message({ title, text, href, action }: { title: string; text: string; href: string; action: string }) {
+  return (
+    <div className="rounded-2xl border border-slate-100 bg-white p-8 text-center shadow-sm">
+      <h1 className="text-xl font-bold text-[#0D2137]">{title}</h1>
+      <p className="mt-2 text-sm text-[#5A7A8A]">{text}</p>
+      <Link href={href} className="mt-5 inline-flex rounded-full bg-[#FFCC00] px-8 py-3 font-bold text-[#0D2137]">{action}</Link>
     </div>
   );
 }
 
-function DiyVergleichSection() {
-  return (
-    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-      <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Selbst umziehen oder eine Firma beauftragen?</h2>
-      <p className="text-sm leading-relaxed text-[#5A7A8A]">Vergleichen Sie dieselben Leistungen. Eine pauschale Selbstumzugssumme wäre hier irreführend: Fahrzeuggröße, Zahl der Fahrten und Miettage können den Aufwand deutlich verändern.</p>
-      <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-[#5A7A8A]">
-        <li>Selbstumzug: Fahrzeugmiete, Kilometerpaket, Kraftstoff, zusätzliche Fahrten und Miettage, Verpackungsmaterial sowie Helfer einplanen.</li>
-        <li>Firmenangebot: Inventar, Zugänge, Strecke und Zusatzleistungen vollständig angeben. Leistungsumfang und mögliche Zuschläge schriftlich klären.</li>
-        <li>Zeit: Be- und Entladen, Fahrzeiten, Pausen und Rückgabe des Mietfahrzeugs berücksichtigen. Die technische Arbeitszeitschätzung oben ist kein vollständiger Zeitplan.</li>
-        <li>Versicherung: Deckung, Ausschlüsse und Selbstbeteiligung für die jeweilige Variante prüfen.</li>
-      </ul>
-      <a href="/ratgeber/steuerspartipps/" className="mt-4 inline-block text-sm font-medium text-[#0088CC] hover:underline">Hinweise zu möglichen steuerlichen Abzügen</a>
-    </div>
-  );
+type State =
+  | { status: "loading" }
+  | { status: "empty" }
+  | { status: "invalid"; message: string; detail: boolean }
+  | { status: "ready"; form: UmzugFormData; result: CalculateResult };
+
+function loadResult(): State {
+  let raw: string | null = null;
+  try {
+    raw = localStorage.getItem(STORAGE_KEY);
+  } catch {
+    /* Speicher gesperrt: wie „keine Eingaben“ behandeln */
+  }
+  if (!raw) return { status: "empty" };
+
+  let form: UmzugFormData;
+  try {
+    form = sanitizeUmzugForm(JSON.parse(raw));
+  } catch {
+    return { status: "empty" };
+  }
+  const detail = !form.summary.quickEstimate;
+  const message = detail ? validateFullForm(form) : null;
+  if (message) return { status: "invalid", message, detail };
+  try {
+    return { status: "ready", form, result: calculateUmzug(form) };
+  } catch (e) {
+    console.error("calculateUmzug failed:", e);
+    return { status: "invalid", message: "Mit diesen Angaben ist keine Berechnung möglich.", detail };
+  }
 }
 
 export function ErgebnisClient() {
-  const trackedResult = useRef(false);
-  const [form, setForm] = useState<UmzugFormData | null>(null);
-  const [result, setResult] = useState<CalculateResult | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const tracked = useRef(false);
+  const [state, setState] = useState<State>({ status: "loading" });
 
   useEffect(() => {
-    let raw: string | null = null;
-    try {
-      raw = localStorage.getItem(STORAGE_KEY);
-    } catch {
-      /* ignore */
-    }
-    if (!raw) {
-      setError("Keine Formulardaten gefunden. Bitte Rechner erneut ausfüllen.");
-      setLoading(false);
-      return;
-    }
-
-    let parsed: UmzugFormData;
-    try {
-      parsed = sanitizeUmzugForm(JSON.parse(raw) as UmzugFormData);
-    } catch {
-      setError("Formulardaten ungültig.");
-      setLoading(false);
-      return;
-    }
-
-    setForm(parsed);
-    const validationError = parsed.summary.quickEstimate
-      ? (!parsed.summary.agbAccepted ? "Bitte die Hinweise im Rechner bestätigen." : null)
-      : validateFullForm(parsed);
-    if (validationError) {
-      setError(validationError);
-      setLoading(false);
-      return;
-    }
-
-    try {
-      const calc = calculateUmzug(parsed);
-      setResult(calc);
-      if (!trackedResult.current) {
-        trackedResult.current = true;
-        trackCalculatorEvent("calculator_result", parsed.summary.quickEstimate ? "quick" : "detail");
-      }
-    } catch (e) {
-      console.error("calculateUmzug failed:", e);
-      setError("Berechnung fehlgeschlagen. Bitte Rechner erneut ausfüllen.");
-    } finally {
-      setLoading(false);
+    const next = loadResult();
+    setState(next);
+    if (next.status === "ready" && !tracked.current) {
+      tracked.current = true;
+      trackCalculatorEvent("calculator_result", next.form.summary.quickEstimate ? "quick" : "detail");
     }
   }, []);
 
-  if (loading) {
+  if (state.status === "loading") {
+    return <p className="py-20 text-center text-[#5A7A8A]">Wird berechnet…</p>;
+  }
+  if (state.status === "empty") {
+    return <Message title="Noch kein Ergebnis" text="Geben Sie zuerst Ihre Daten im Rechner ein." href="/rechner/" action="Zum Rechner" />;
+  }
+  if (state.status === "invalid") {
     return (
-      <div className="py-20 text-center">
-        <p className="text-lg font-medium text-primary">Wird berechnet…</p>
-        <p className="mt-2 text-sm text-muted">Bitte einen Moment.</p>
-      </div>
+      <Message
+        title="Es fehlt noch eine Angabe"
+        text={state.message}
+        href={state.detail ? "/rechner/?mode=detail" : "/rechner/"}
+        action="Angaben ergänzen"
+      />
     );
   }
 
-  if (error || !form) {
-    return (
-      <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-red-900">
-        <p className="font-semibold">{error ?? "Fehler"}</p>
-        <Link href={form && !form.summary.quickEstimate ? "/rechner/?mode=detail" : "/rechner/"} className="mt-4 inline-block text-accent underline">
-          Zum Rechner
-        </Link>
-      </div>
-    );
-  }
-
-  if (!result) {
-    return (
-      <div className="rounded-xl border border-amber-200 bg-amber-50 p-6">
-        <p>Ergebnis konnte nicht geladen werden.</p>
-        <Link href="/rechner/" className="mt-2 inline-block text-accent underline">
-          Zurück
-        </Link>
-      </div>
-    );
-  }
-
-  const partners = resolvePartners(form.buildingA.landkreisAgs, form.buildingA.bundesland);
-  const anfragMailto = buildMailtoLink(form, result, partners.primary?.url);
+  const { form, result } = state;
+  const isQuick = !!form.summary.quickEstimate;
 
   return (
-    <div className="space-y-8">
-      {/* AdSense Slot 1 — nach Genehmigung aktivieren */}
-      {/* <ins className="adsbygoogle" style={{ display: "block" }}
-           data-ad-client="ca-pub-IHRE_PUBLISHER_ID"
-           data-ad-slot="XXXXXXXXXX"
-           data-ad-format="auto"
-           data-full-width-responsive="true" /> */}
+    <div className="space-y-6">
+      <ErgebnisKorridor result={result} summary={describeInput(form)} />
 
-      {!form.summary.quickEstimate && (
-        <div className="rounded-2xl border border-[#FF7700]/30 bg-[#FFF8F3] p-4 text-sm leading-relaxed text-[#5A7A8A]">
-          <span className="mb-1 block font-bold text-[#0D2137]">
-            Detailberechnung in Beta-Testphase
-          </span>
-          Dieser detaillierte Preisrahmen beruht auf vorläufigen Annahmen. Eine repräsentative Prüfung anhand aktueller Angebote fehlt.
-          Nutzen Sie ihn als strukturierte Vorbereitung f&uuml;r Angebotsanfragen; verbindlich ist
-          erst das individuelle Angebot eines Umzugsunternehmens.
+      <div className="no-print flex flex-wrap justify-center gap-3">
+        <PdfExportButton form={form} result={result} />
+        <Link href={isQuick ? "/rechner/" : "/rechner/?mode=detail"} className={BUTTON_OUTLINE}>Angaben ändern</Link>
+      </div>
+
+      {isQuick && (
+        <div className="flex flex-col items-start gap-4 rounded-2xl p-6 sm:flex-row sm:items-center sm:justify-between" style={{ backgroundColor: "#EBF6FD" }}>
+          <p className="text-sm leading-relaxed text-[#5A7A8A]">
+            <strong className="block text-base text-[#0D2137]">Etage, Möbel und Extras mit einrechnen?</strong>
+            Mit der Möbelliste erfassen Sie Ihren Umzug vollständig und haben gleich eine Vorlage für Angebote.
+          </p>
+          <Link href="/rechner/?mode=detail" className="inline-flex flex-shrink-0 rounded-full bg-[#FFCC00] px-6 py-3 font-bold text-[#0D2137]">
+            Möbelliste ausfüllen
+          </Link>
         </div>
       )}
 
-      <ErgebnisKorridor result={result} anfragMailto={anfragMailto} />
-
-      {/* ── Selbst umziehen / DIY ─── */}
-      <div className="rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
-        <div className="flex flex-col sm:flex-row items-center gap-0">
-          <div className="w-full sm:w-48 flex-shrink-0">
-            <Image
-              src="/umzugsvergleich.webp"
-              alt="Selbst umziehen oder Profi beauftragen — Vergleich"
-              width={400}
-              height={260}
-              className="w-full h-40 sm:h-full object-cover"
-            />
-          </div>
-          <div className="flex-1 px-6 py-4 bg-white">
-            <span className="inline-block rounded-full px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-white mb-2" style={{ backgroundColor: "#0088CC" }}>
-              Option 1
-            </span>
-            <h2 className="text-xl font-black text-[#0D2137]">Selbst umziehen (DIY)</h2>
-            <p className="text-sm text-[#5A7A8A] mt-1">LKW-Bedarf und Kostenvergleich auf Basis deiner Angaben</p>
-          </div>
-        </div>
-        <div className="bg-white border-t border-slate-100 p-6 space-y-6">
-          <LkwBedarfSection volumenM3={result.meta.volumenM3Schaetzung} inventoryBased={!form.summary.quickEstimate} />
-          <DiyVergleichSection />
-        </div>
-      </div>
-
-      {/* ── Profi beauftragen ─── */}
-      <div className="rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
-        <div className="flex flex-col sm:flex-row items-center gap-0">
-          <div className="w-full sm:w-48 flex-shrink-0">
-            <Image
-              src="/logistik-partner.webp"
-              alt="Profi-Umzugsfirma beauftragen"
-              width={400}
-              height={260}
-              className="w-full h-40 sm:h-full object-cover"
-            />
-          </div>
-          <div className="flex-1 px-6 py-4 bg-white">
-            <span className="inline-block rounded-full px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-white mb-2" style={{ backgroundColor: "#FF7700" }}>
-              Option 2
-            </span>
-            <h2 className="text-xl font-black text-[#0D2137]">Profi beauftragen</h2>
-            <p className="text-sm text-[#5A7A8A] mt-1">Regionale Umzugsunternehmen direkt anschreiben</p>
-          </div>
-        </div>
-        <div className="bg-white border-t border-slate-100 p-6">
-          <WunschfirmaSection
-            bundesland={form.buildingA.bundesland}
-            anfragMailtoBase={(partnerUrl) => buildMailtoLink(form, result, partnerUrl)}
-          />
-        </div>
-      </div>
-
-      {/* ── Materialtipps ─── */}
-      <div className="rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
-        <div className="flex flex-col sm:flex-row items-center gap-0">
-          <div className="w-full sm:w-48 flex-shrink-0">
-            <Image
-              src="/produkttipps.webp"
-              alt="Umzugsmaterial: Kartons, Polsterfolie und mehr"
-              width={400}
-              height={260}
-              className="w-full h-40 sm:h-full object-cover"
-            />
-          </div>
-          <div className="flex-1 px-6 py-4 bg-white">
-            <span className="inline-block rounded-full px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-white mb-2" style={{ backgroundColor: "#FFCC00", color: "#0D2137" }}>
-              Tipp
-            </span>
-            <h2 className="text-xl font-black text-[#0D2137]">Materialtipps</h2>
-            <p className="text-sm text-[#5A7A8A] mt-1">Kartons, Polstermaterial, Transporthilfen — kuratierte Empfehlungen</p>
-          </div>
-        </div>
-        <div className="bg-white border-t border-slate-100 p-6">
-          <AffiliateProdukte />
-        </div>
-      </div>
-
-      <TrustBadges />
-      <div id="export-pdf" className="no-print scroll-mt-24 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-        <p className="mb-3 text-sm font-bold text-[#0D2137]">PDF und nächste Schritte</p>
-        <div className="flex flex-wrap gap-3">
-        <PdfExportButton form={form} result={result} />
-        <Link
-          href="/rechner/"
-          className="touch-target inline-flex items-center justify-center rounded-md border border-slate-300 px-5 py-3 text-sm font-semibold hover:bg-slate-50"
-          onClick={() => {
-            try {
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(getDefaultForm()));
-            } catch {
-              /* ignore */
-            }
-          }}
-        >
-          Neue Berechnung
-        </Link>
-        </div>
-      </div>
-      <PartnerBanner
-        primary={partners.primary}
-        listings={partners.listings}
-        affiliateNote={partners.note}
-        anfragMailto={anfragMailto ?? undefined}
-      />
-
-      {/* AdSense Slot 2 — nach Genehmigung aktivieren */}
-      {/* <ins className="adsbygoogle" style={{ display: "block" }}
-           data-ad-client="ca-pub-IHRE_PUBLISHER_ID"
-           data-ad-slot="YYYYYYYYYY"
-           data-ad-format="auto"
-           data-full-width-responsive="true" /> */}
+      <OfferCheck mailto={buildMailtoLink(form, result)} />
+      <SelfMove volume={result.meta.volumenM3Schaetzung} showCartons={isQuick} />
+      <ClearancePartners form={form} />
+      <AffiliateProdukte />
     </div>
   );
 }
@@ -321,66 +212,58 @@ const AFFILIATE_PRODUCTS = [
   {
     name: "Umzugskartons (25er Set)",
     desc: "Stabile Kartons in Standardgröße",
-    emoji: "📦",
     href: "https://www.amazon.de/dp/B00PB03S5S?th=1&linkCode=ll2&tag=360ai07-21&linkId=daf33927954badc9c41f9b6f511f8880&ref_=as_li_ss_tl",
   },
   {
     name: "Packpapier / Einschlagpapier",
-    desc: "Schützt Glas & Porzellan beim Transport",
-    emoji: "📰",
+    desc: "Schützt Glas und Porzellan beim Transport",
     href: "https://www.amazon.de/dp/B00EZNLETE?th=1&linkCode=ll2&tag=360ai07-21&linkId=c6f0137dec88e55dad4d8d7cd4340dfe&ref_=as_li_ss_tl",
   },
   {
     name: "Tesaband-Abroller",
-    desc: "Set mit Abroller — Kartons schnell verschließen",
-    emoji: "🎀",
+    desc: "Set mit Abroller, verschließt Kartons schnell",
     href: "https://www.amazon.de/dp/B000Z6F7IY?th=1&linkCode=ll2&tag=360ai07-21&linkId=f267f7b78cfc1ab09414ffdbda3816a5&ref_=as_li_ss_tl",
   },
   {
     name: "Umzugsdecke / Möbelschutz",
     desc: "Schützt Möbel vor Kratzern beim Transport",
-    emoji: "🛋️",
     href: "https://www.amazon.de/dp/B01MRO5PDS?th=1&linkCode=ll2&tag=360ai07-21&linkId=2b97ce31d5c7d6ee19188b2c2040391f&ref_=as_li_ss_tl",
   },
   {
     name: "Matratzenhülle",
-    desc: "Schützt die Matratze vor Schmutz & Feuchtigkeit",
-    emoji: "🛏️",
+    desc: "Schützt die Matratze vor Schmutz und Feuchtigkeit",
     href: "https://www.amazon.de/dp/B0C4LJ1G2L?th=1&linkCode=ll2&tag=360ai07-21&linkId=8173093651701ca711fa75799aec885b&ref_=as_li_ss_tl",
   },
   {
     name: "Möbelroller / Möbelheber",
     desc: "Schwere Möbel einfach verschieben",
-    emoji: "🔧",
     href: "https://www.amazon.de/dp/B0B3XTLW16?th=1&linkCode=ll2&tag=360ai07-21&linkId=39f564236de8640276eac05f420c0dbb&ref_=as_li_ss_tl",
   },
 ];
 
 function AffiliateProdukte() {
   return (
-    <section className="space-y-4">
-      <h2 className="text-lg font-semibold text-primary">Das brauchst du für deinen Umzug</h2>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+    <Card title="Material für den Umzug">
+      <p className="text-xs">Anzeige</p>
+      <ul className="grid gap-3 sm:grid-cols-2">
         {AFFILIATE_PRODUCTS.map((p) => (
-          <a
-            key={p.name}
-            href={p.href}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
-            className="flex flex-col gap-1 rounded-xl border border-slate-200 p-3 hover:border-accent hover:bg-slate-50 transition-colors"
-          >
-            <span className="text-2xl">{p.emoji}</span>
-            <span className="text-sm font-semibold text-primary leading-tight">{p.name} *</span>
-            <span className="text-xs text-muted">{p.desc}</span>
-            <span className="mt-auto text-xs text-accent font-medium">Bei Amazon ansehen →</span>
-          </a>
+          <li key={p.name}>
+            <a
+              href={p.href}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              className="block h-full rounded-xl border border-slate-200 p-4 hover:border-[#0088CC] hover:bg-[#FAFCFE]"
+            >
+              <strong className="block text-[#0D2137]">{p.name} *</strong>
+              <span className="block text-xs">{p.desc}</span>
+              <span className="mt-1 block text-xs font-bold text-[#0088CC]">Bei Amazon ansehen</span>
+            </a>
+          </li>
         ))}
-      </div>
-      <p className="text-xs text-muted">
-        Anzeige · Als Amazon-Partner verdiene ich an qualifizierten Käufen. Mit * gekennzeichnete
-        Links sind Affiliate-Links — für dich entstehen keine Mehrkosten.
+      </ul>
+      <p className="text-xs">
+        * Affiliate-Links: Als Amazon-Partner verdienen wir an qualifizierten Käufen. Für Sie ändert sich der Preis nicht.
       </p>
-    </section>
+    </Card>
   );
 }
-

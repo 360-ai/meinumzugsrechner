@@ -1,30 +1,27 @@
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { webPageOnlySchema } from "@/lib/schema";
 import { pageCanonical } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { ReactNode } from "react";
+
+const TITLE = "Über uns: Wer hinter meinumzugsrechner.de steht";
+const DESC = "Wer den Umzugsrechner betreibt, warum es ihn gibt und wie er sich finanziert. Ohne Verkauf von Kontaktdaten.";
 
 export const metadata: Metadata = {
-  title: "Über uns | meinumzugsrechner.de",
-  description:
-    "Transparente Umzugskosten-Richtwerte ohne Verkauf Ihrer Daten — die Idee und das Team hinter meinumzugsrechner.de.",
-  keywords: ["meinumzugsrechner", "Umzugsrechner", "Umzugskosten berechnen"],
+  title: TITLE,
+  description: DESC,
   ...pageCanonical("/ueber-uns/"),
-  openGraph: {
-    type: "website",
-    title: "Über meinumzugsrechner.de",
-    description:
-      "Transparente Umzugskosten-Richtwerte ohne Verkauf Ihrer Daten — die Idee und das Team hinter meinumzugsrechner.de.",
-    url: "/ueber-uns/",
-  },
+  openGraph: { type: "website", title: TITLE, description: DESC, url: "/ueber-uns/" },
   robots: { index: true, follow: true },
 };
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-2xl border border-slate-100 bg-[#FAFCFE] p-6 shadow-sm">
-      <h2 className="mb-3 text-base font-bold text-[#0D2137]">{title}</h2>
-      <div className="space-y-2 text-sm leading-relaxed text-slate-600">{children}</div>
+    <section className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
+      <h2 className="mb-3 text-lg font-bold text-[#0D2137]">{title}</h2>
+      <div className="space-y-3 text-sm leading-relaxed text-[#5A7A8A]">{children}</div>
     </section>
   );
 }
@@ -32,87 +29,34 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default function UeberUnsPage() {
   return (
     <>
-      <JsonLd id="ld-ueber-uns" data={webPageOnlySchema({ path: "/ueber-uns/", title: "Über uns | meinumzugsrechner.de", description: "Transparente Umzugskosten-Richtwerte ohne Verkauf Ihrer Daten — die Idee und das Team hinter meinumzugsrechner.de." })} />
-      <div className="mx-auto max-w-2xl px-4 pb-16 pt-10 sm:px-6">
-      <h1 className="mb-1 text-3xl font-bold text-[#0D2137]">Über uns</h1>
-      <p className="mb-8 text-sm text-slate-400">
-        Die Idee hinter meinumzugsrechner.de
-      </p>
-
-      <div className="space-y-4">
-        <Section title="Wer steckt dahinter?">
-          <p>
-            meinumzugsrechner.de ist ein Projekt von{" "}
-            <strong className="text-[#0D2137]">Denis Schmidt</strong> unter dem Label{" "}
-            <strong className="text-[#0D2137]">360ai</strong> aus Frankenberg (Eder), Deutschland.
-          </p>
-          <p>
-            Wir entwickeln digitale Werkzeuge, die Menschen bei alltäglichen Entscheidungen helfen — ohne
-            unnötige Datenweitergabe, ohne versteckte Kosten.
-          </p>
-        </Section>
-
-        <Section title="Die Idee">
-          <p>
-            Wer umzieht, möchte wissen, was ihn das kostet — bevor er bei einer Umzugsfirma anruft und sofort
-            im Verkaufsgespräch landet. Genau das löst meinumzugsrechner.de:
-          </p>
-          <p>
-            Du gibst deine Umzugsdaten ein, erhältst einen realistischen{" "}
-            <strong className="text-[#0D2137]">Preiskorridor</strong> und kannst dann gezielt und auf Augenhöhe
-            Angebote einholen — mit einer echten Verhandlungsgrundlage in der Hand.
-          </p>
-        </Section>
-
-        <Section title="Unser Ansatz">
-          <ul className="space-y-2">
-            {[
-              "Kostenlose Berechnung — kein Konto, keine Registrierung",
-              "Keine Datenweitergabe an Umzugsfirmen zum Zweck der Kontaktaufnahme",
-              "Alle Berechnungen laufen im Browser — deine Daten verlassen dein Gerät nicht",
-              "Finanzierung durch Affiliate-Links und zukünftig Werbung — nicht durch Datenverkauf",
-            ].map((item) => (
-              <li key={item} className="flex items-start gap-2">
-                <span
-                  className="mt-1.5 h-1.5 w-1.5 rounded-full flex-shrink-0"
-                  style={{ backgroundColor: "#0088CC" }}
-                />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section title="Für Umzugsunternehmen">
-          <p>
-            Regionale Umzugsfirmen können sich in unser Partnernetzwerk eintragen. Nutzer erhalten nach ihrer
-            Berechnung die Möglichkeit, passende Unternehmen direkt anzuschreiben — mit ihrer Kalkulation als
-            Gesprächsgrundlage.
-          </p>
-          <p>
-            Interesse?{" "}
-            <a
-              href="mailto:info@meinumzugsrechner.de?subject=Partnerschaft%20meinumzugsrechner.de"
-              className="font-medium text-[#0088CC] hover:underline"
-            >
-              info@meinumzugsrechner.de
-            </a>
-          </p>
-        </Section>
-
-        <div className="rounded-2xl bg-[#EBF6FD] p-6 text-center">
-          <p className="mb-3 text-sm font-bold text-[#0D2137]">Jetzt ausprobieren</p>
-          <Link
-            href="/rechner/"
-            className="inline-flex items-center justify-center rounded-full px-8 py-3 font-bold text-[#0D2137] transition-transform hover:scale-105"
-            style={{ backgroundColor: "#FFCC00" }}
-          >
-            Kostenlos berechnen →
-          </Link>
+      <JsonLd id="ld-ueber-uns" data={webPageOnlySchema({ path: "/ueber-uns/", title: TITLE, description: DESC })} />
+      <div className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6">
+        <Breadcrumbs items={[{ name: "Über uns", path: "/ueber-uns/" }]} />
+        <h1 className="mb-8 text-3xl font-bold text-[#0D2137]">Über uns</h1>
+        <div className="space-y-6">
+          <Section title="Wer dahintersteckt">
+            <p>meinumzugsrechner.de ist ein Projekt von <strong className="text-[#0D2137]">Denis Schmidt</strong>, 360ai, aus Frankenberg (Eder).</p>
+          </Section>
+          <Section title="Warum es die Seite gibt">
+            <p>Wer wissen will, was ein Umzug kostet, landet oft in einem Formular und bekommt danach Anrufe. Hier sehen Sie den Preisrahmen sofort und entscheiden selbst, ob und wen Sie anfragen.</p>
+          </Section>
+          <Section title="Was mit Ihren Angaben passiert">
+            <p>Die Berechnung läuft in Ihrem Browser. Wir verkaufen keine Kontaktdaten und schicken Ihre Umzugsdaten an keine Firma. Mehr dazu im <Link href="/datenschutz/" className="font-medium text-[#0088CC] hover:underline">Datenschutz</Link>.</p>
+          </Section>
+          <Section title="Wie sich die Seite finanziert">
+            <p>Über Affiliate-Links, die als Anzeige gekennzeichnet sind, und über Partnerfirmen. Auf die berechneten Preise hat das keinen Einfluss.</p>
+          </Section>
+          <Section title="Woher die Zahlen kommen">
+            <p>Aus einem eigenen Rechenmodell, das wir mit veröffentlichten Preisspannen abgleichen. Wie das geht und wo es ungenau wird, steht unter <Link href="/so-rechnen-wir/" className="font-medium text-[#0088CC] hover:underline">So rechnen wir</Link>.</p>
+          </Section>
+          <Section title="Fehler gefunden?">
+            <p>Schreiben Sie an <a href="mailto:info@meinumzugsrechner.de" className="font-medium text-[#0088CC] hover:underline">info@meinumzugsrechner.de</a>. Umzugsfirmen finden Infos unter <Link href="/partner/" className="font-medium text-[#0088CC] hover:underline">Partner werden</Link>.</p>
+          </Section>
+          <div className="rounded-2xl p-6 text-center" style={{ backgroundColor: "#EBF6FD" }}>
+            <Link href="/rechner/" className="inline-flex rounded-full bg-[#FFCC00] px-8 py-3 font-bold text-[#0D2137]">Umzugskosten berechnen</Link>
+          </div>
         </div>
       </div>
-    </div>
     </>
   );
 }
-

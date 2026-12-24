@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PrintButton } from "@/components/PrintButton";
 import { getRelatedGuides } from "@/lib/related-guides";
 import { articleAndBreadcrumbSchema } from "@/lib/schema";
+import { SITE_CONTENT_DATE_LABEL } from "@/lib/site";
 import type { GuideSection } from "@/lib/generateGuidePdf";
 
 type Props = {
@@ -11,7 +12,7 @@ type Props = {
   categoryLabel: string;
   children: React.ReactNode;
   sections?: GuideSection[];
-  /** Pfad mit trailing slash, z. B. /ratgeber/ergonomie/ — für Article- und Breadcrumb-Schema */
+  /** Pfad mit trailing slash, z. B. /ratgeber/ergonomie/, für Article- und Breadcrumb-Schema */
   articleSeo?: { path: string; description: string };
 };
 
@@ -63,7 +64,7 @@ export function GuideLayout({ title, category, categoryLabel, children, sections
         <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">
           meinumzugsrechner.de · {categoryLabel}
         </p>
-        <h1 className="text-2xl font-bold text-[#0D2137]">{title}</h1>
+        <p className="text-2xl font-bold text-[#0D2137]">{title}</p>
       </div>
 
       {/* Content */}
@@ -99,9 +100,9 @@ export function GuideLayout({ title, category, categoryLabel, children, sections
       {/* Footer note */}
       <div className="no-print mt-12 rounded-2xl border border-slate-100 bg-[#EBF6FD] p-6 text-sm text-[#5A7A8A]">
         <p>
-          <strong className="text-[#0D2137]">meinumzugsrechner.de</strong> —
-          Umzugskostenrechner, Kartonrechner und LKW-Rechner — kostenlos und ohne Weitergabe Ihrer
-          Daten an Umzugsfirmen.{" "}
+          <strong className="text-[#0D2137]">meinumzugsrechner.de</strong>:
+          Rechner und Ratgeber für Ihren Umzug, kostenlos und ohne Weitergabe Ihrer Daten an
+          Umzugsfirmen. Inhalt überarbeitet: {SITE_CONTENT_DATE_LABEL}.{" "}
           <Link href="/rechner/" className="font-medium text-[#0088CC] hover:underline">
             Zum Umzugskosten-Rechner
           </Link>

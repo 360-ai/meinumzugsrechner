@@ -8,9 +8,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 const PAGE_TITLE =
-  "Entrümpelungsrechner: Was kostet eine Entrümpelung? Kostenlos berechnen | meinumzugsrechner.de";
+  "Entrümpelungsrechner: Was kostet eine Entrümpelung? ";
 const PAGE_DESC =
-  "Was kostet eine Entrümpelung pro qm? Kosten für Container oder Entrümpelungsfirma kostenlos berechnen — nach Wohnfläche, Füllgrad und Etage. Ohne Anmeldung.";
+  "Was kostet eine Entrümpelung pro qm? Kosten für Container oder Firma nach Wohnfläche, Füllgrad und Etage berechnen. Kostenlos, ohne Anmeldung.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -68,7 +68,7 @@ export default function EntruempelungsRechnerPage() {
               Entrümpelungs-Rechner
             </h1>
             <p className="mx-auto mt-2 max-w-lg text-sm text-white/70">
-              Schätzen Sie die Kosten einer Entrümpelung — ob Container mieten
+              Schätzen Sie die Kosten einer Entrümpelung, ob Container mieten
               oder Firma beauftragen. Unverbindlich und ohne Anmeldung.
             </p>
           </div>
@@ -86,8 +86,8 @@ export default function EntruempelungsRechnerPage() {
             <strong className="text-[#0D2137]">Spartipp:</strong>{" "}
             <span className="text-[#5A7A8A]">
               Sortieren Sie vor der Entrümpelung selbst aus: Brauchbares
-              verschenken (z.&nbsp;B. nebenan.de, eBay Kleinanzeigen) oder
-              zum Wertstoffhof bringen — so reduzieren Sie das Volumen und
+              verschenken (z.&nbsp;B. nebenan.de, Kleinanzeigen) oder
+              zum Wertstoffhof bringen. So reduzieren Sie das Volumen und
               sparen bei Container und Firma.
             </span>
           </div>
@@ -101,12 +101,11 @@ export default function EntruempelungsRechnerPage() {
               Anbieter für Haushaltsauflösungen
             </h2>
             <p className="text-sm text-[#5A7A8A] leading-relaxed">
-              Für eine professionelle Haushaltsauflösung oder Entrümpelung
-              durch eine Fachfirma:{" "}
+              Anzeige, Raum Baden-Württemberg:{" "}
               <a
                 href="https://www.fritsch-haushaltsaufloesung.de/"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer sponsored"
                 className="font-medium text-[#0088CC] hover:underline"
               >
                 Haushaltsauflösung Peter Fritsch

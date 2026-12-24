@@ -10,7 +10,7 @@ import type { GuideSection } from "@/lib/generateGuidePdf";
 const TITLE="Nachsendeauftrag: Kosten, Laufzeit und Grenzen";
 const DESC="Nachsendung beim Umzug vorbereiten: aktuelle Konditionen der Deutschen Post, ausgeschlossene Sendungen und die nächsten Schritte.";
 const PATH="/ratgeber/nachsendeauftrag/";
-export const metadata:Metadata={title:TITLE+' | meinumzugsrechner.de',description:DESC,...pageCanonical(PATH),openGraph:{title:TITLE,description:DESC,url:PATH,type:'article'}};
+export const metadata:Metadata={title:TITLE+'',description:DESC,...pageCanonical(PATH),openGraph:{title:TITLE,description:DESC,url:PATH,type:'article'}};
 const sections:GuideSection[]=[
   {
     "heading": "Leistung und Grenzen",

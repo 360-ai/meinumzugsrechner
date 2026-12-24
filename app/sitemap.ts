@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllCitySlugs } from "@/lib/city-data";
-import { absoluteUrl } from "@/lib/site";
+import { SITE_CONTENT_DATE, absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -58,6 +58,7 @@ const ROUTES = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const cityRoutes: MetadataRoute.Sitemap = getAllCitySlugs().map((slug) => ({
     url: absoluteUrl(`/umzugskosten/${slug}/`),
+    lastModified: SITE_CONTENT_DATE,
     changeFrequency: "monthly",
     priority: 0.8,
   }));
@@ -79,6 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
                   : 0.65;
     return {
       url: absoluteUrl(path),
+      lastModified: SITE_CONTENT_DATE,
       changeFrequency:
         path === "/" || path === "/rechner/" ? "weekly" : "monthly",
       priority,

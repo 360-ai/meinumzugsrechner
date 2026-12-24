@@ -82,7 +82,7 @@ const STORAGE_OPTIONS: { value: StorageLevel; label: string }[] = [
 
 const WOHNDAUER_OPTIONS: { value: WohndauerLevel; label: string; hint: string }[] = [
   { value: "kurz", label: "Bis 3 Jahre", hint: "wenig Zeit zum Ansammeln" },
-  { value: "mittel", label: "3–10 Jahre", hint: "typischer Haushalt" },
+  { value: "mittel", label: "3 bis 10 Jahre", hint: "typischer Haushalt" },
   { value: "lang", label: "10+ Jahre", hint: "viel angesammelt über die Zeit" },
 ];
 
@@ -137,7 +137,7 @@ export function KartonrechnerClient() {
       >
         <h2 className="mb-2 text-lg font-bold text-[#0D2137]">Packzonen statt Bauchgefühl</h2>
         <p className="mb-5 text-sm text-[#5A7A8A]">
-          Schätze die Bereiche, die Kartons füllen. So bleibt die Rechnung eigenständig und näher am
+          Schätzen Sie die Bereiche, die Kartons füllen. So bleibt die Rechnung eigenständig und näher am
           echten Packaufwand als eine reine Zimmer-Pauschale.
         </p>
 
@@ -164,7 +164,7 @@ export function KartonrechnerClient() {
           </div>
 
           <div>
-            <p className="mb-2 text-sm font-medium text-[#0D2137]">Wie lange wohnst du schon dort?</p>
+            <p className="mb-2 text-sm font-medium text-[#0D2137]">Wie lange wohnen Sie schon dort?</p>
             <div className="grid gap-2 sm:grid-cols-3">
               {WOHNDAUER_OPTIONS.map((option) => (
                 <button
@@ -277,12 +277,12 @@ export function KartonrechnerClient() {
       </div>
 
       <div>
-        <h2 className="mb-4 text-lg font-bold text-[#0D2137]">So liest du das Ergebnis</h2>
+        <h2 className="mb-4 text-lg font-bold text-[#0D2137]">So lesen Sie das Ergebnis</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {[
             {
               title: "Schwere Inhalte klein halten",
-              text: "Bücher, Akten und Werkzeug werden schnell unangenehm schwer. Plane dafür lieber mehr kleine Kartons ein.",
+              text: "Bücher, Akten und Werkzeug werden schnell unangenehm schwer. Planen Sie dafür lieber mehr kleine Kartons ein.",
             },
             {
               title: "Einheitlich stapeln",
@@ -309,7 +309,7 @@ export function KartonrechnerClient() {
         <div>
           <p className="font-bold text-[#0D2137]">Material gleich mitdenken?</p>
           <p className="text-sm text-[#5A7A8A]">
-            Neben Kartons brauchst du meist auch Klebeband, Marker, Papier und Schutzdecken.
+            Neben Kartons brauchen Sie meist auch Klebeband, Marker, Papier und Schutzdecken.
           </p>
         </div>
         <Link

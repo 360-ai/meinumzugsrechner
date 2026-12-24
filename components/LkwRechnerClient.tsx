@@ -29,7 +29,7 @@ export function LkwRechnerClient() {
         className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
         style={{ borderLeft: "4px solid #0088CC" }}
       >
-        <h2 className="mb-4 text-lg font-bold text-[#0D2137]">Wie groß ist dein Umzug?</h2>
+        <h2 className="mb-4 text-lg font-bold text-[#0D2137]">Wie groß ist Ihr Umzug?</h2>
 
         <div className="mb-5 flex w-fit overflow-hidden rounded-xl border border-slate-200">
           {(["zimmer", "m3"] as InputMode[]).map((m) => (
@@ -165,19 +165,19 @@ export function LkwRechnerClient() {
         <div className="space-y-2 text-sm text-[#5A7A8A]">
           <p>
             <strong className="text-[#0D2137]">Klasse B (PKW-Führerschein):</strong> Fahrzeuge bis
-            3,5t - Sprinter und kleine Transporter. Ausreichend für die meisten privaten Umzüge.
+            3,5t, also Sprinter und kleine Transporter. Ausreichend für die meisten privaten Umzüge.
           </p>
           <p>
-            <strong className="text-[#0D2137]">Klasse C1:</strong> Fahrzeuge von 3,5t bis 7,5t -
-            mittlere LKW. Separat zu erwerben.
+            <strong className="text-[#0D2137]">Klasse C1:</strong> Fahrzeuge von 3,5t bis 7,5t.
+            Auch der alte Führerschein Klasse 3 reicht dafür.
           </p>
           <p>
-            <strong className="text-[#0D2137]">Klasse C:</strong> Fahrzeuge über 7,5t - große LKW.
+            <strong className="text-[#0D2137]">Klasse C:</strong> Fahrzeuge über 7,5t.
             Für private Umzüge kaum relevant.
           </p>
         </div>
         <p className="mt-3 text-xs text-[#5A7A8A]">
-          Tipp: Ohne C1 einfach 2 Fahrten mit einem kleineren LKW einplanen - oft günstiger als der
+          Tipp: Ohne C1 einfach 2 Fahrten mit einem kleineren LKW einplanen, oft günstiger als der
           große Führerschein.
         </p>
       </div>
@@ -186,7 +186,7 @@ export function LkwRechnerClient() {
         <div>
           <p className="font-bold text-[#0D2137]">Lieber Profis beauftragen?</p>
           <p className="text-sm text-[#5A7A8A]">
-            Berechne deinen genauen Preiskorridor - kostenlos und ohne Datenweitergabe.
+            Berechnen Sie Ihren Preisrahmen, kostenlos und ohne Datenweitergabe.
           </p>
         </div>
         <Link

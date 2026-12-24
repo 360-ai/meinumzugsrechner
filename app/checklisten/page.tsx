@@ -4,7 +4,7 @@ import { pageCanonical } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const C_TITLE = "Checklisten | meinumzugsrechner.de";
+const C_TITLE = "Checklisten";
 const C_DESC = "Kostenlose Umzugs-Checklisten: Vollständige Umzugscheckliste mit 48 Aufgaben, Countdown, Essential-Kit und mehr.";
 
 export const metadata: Metadata = {
@@ -56,15 +56,15 @@ const checklists = [
     ),
     title: "Vollständige Umzugscheckliste: 48 Aufgaben in 7 Phasen",
     description:
-      "Von der Kündigung bis zur Ummeldung — alle Aufgaben interaktiv abhaken, Fortschritt wird gespeichert.",
+      "Von der Kündigung bis zur Ummeldung: alle Aufgaben interaktiv abhaken, Fortschritt wird gespeichert.",
     highlight: true,
   },
   {
     href: "/checklisten/umzugs-countdown/",
     icon: <CalendarIcon />,
-    title: "Projektplan: Umzugs-Countdown 2026",
+    title: "Umzugs-Countdown 2027",
     description:
-      "5 Phasen von der ersten Planung bis zum Umzugstag — mit allen wichtigen Aufgaben im Überblick.",
+      "5 Phasen von der ersten Planung bis zum Umzugstag, mit allen wichtigen Aufgaben im Überblick.",
     highlight: false,
   },
   {
@@ -80,7 +80,7 @@ const checklists = [
     icon: <HomeIcon />,
     title: "Site-Management: Standort & Catering",
     description:
-      "Freie Zufahrt, sichere Lagerung und Verpflegung für Ihr Helfer-Team — operative Schritte vor Ort.",
+      "Freie Zufahrt, sichere Lagerung und Verpflegung für Ihr Helfer-Team, operative Schritte vor Ort.",
     highlight: false,
   },
   {
@@ -94,7 +94,7 @@ const checklists = [
     ),
     title: "Übergabeprotokoll Wohnung",
     description:
-      "Zustand dokumentieren, Zählerstände ablesen, Schlüssel zählen — alles für eine rechtssichere Wohnungsübergabe.",
+      "Zustand dokumentieren, Zählerstände ablesen, Schlüssel zählen: alles für eine rechtssichere Wohnungsübergabe.",
     highlight: false,
   },
   {
@@ -107,7 +107,7 @@ const checklists = [
     ),
     title: "Adressänderung beim Umzug",
     description:
-      "Alle Stellen die bei einem Umzug informiert werden müssen — von Behörden über Versicherungen bis Online-Shops.",
+      "Alle Stellen die bei einem Umzug informiert werden müssen, von Behörden über Versicherungen bis Online-Shops.",
     highlight: false,
   },
 ];
@@ -123,7 +123,7 @@ export default function ChecklistenPage() {
         <div className="mb-10">
           <h1 className="text-3xl font-bold text-[#0D2137] sm:text-4xl">Checklisten</h1>
           <p className="mt-3 text-[#5A7A8A]">
-            Druckfertige Checklisten für jeden Schritt Ihres Umzugs — kostenlos und ohne Anmeldung.
+            Druckfertige Checklisten für jeden Schritt Ihres Umzugs, kostenlos und ohne Anmeldung.
           </p>
         </div>
 

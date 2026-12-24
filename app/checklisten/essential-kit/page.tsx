@@ -6,7 +6,7 @@ import { webPageOnlySchema } from "@/lib/schema";
 import { pageCanonical } from "@/lib/site";
 import type { Metadata } from "next";
 
-const PAGE_TITLE = "Essential-Kit: Checkliste für den ersten Tag | meinumzugsrechner.de";
+const PAGE_TITLE = "Essential-Kit: Checkliste für den ersten Tag";
 const PAGE_DESC =
   "Was muss immer griffbereit sein und darf nicht im LKW verschwinden? 8 Kategorien im Überblick.";
 
@@ -248,7 +248,7 @@ export default function EssentialKitPage() {
 
         <p className="text-sm text-[#5A7A8A] leading-relaxed">
           Diese Gegenstände sollten <strong className="text-[#0D2137]">nicht im LKW verschwinden</strong>,
-          sondern jederzeit griffbereit sein — entweder in einer separaten Tasche
+          sondern jederzeit griffbereit sein, entweder in einer separaten Tasche
           oder im Privatfahrzeug.
         </p>
 
@@ -280,8 +280,8 @@ export default function EssentialKitPage() {
 
         {/* Tip box */}
         <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-800">
-          <strong>Tipp: Die Survival-Tasche</strong> — Packen Sie diese Tasche am Abend vor dem Umzug. Sie enthält alles, was
-          Sie in den ersten 24 Stunden benötigen — unabhängig davon, welche
+          <strong>Tipp: Die Survival-Tasche:</strong> Packen Sie diese Tasche am Abend vor dem Umzug. Sie enthält alles, was
+          Sie in den ersten 24 Stunden benötigen, unabhängig davon, welche
           Kartons wann ausgepackt werden. Stellen Sie sie sichtbar beiseite und
           weisen Sie alle Helfer darauf hin, dass diese Tasche <em>nicht verladen</em> wird.
         </div>

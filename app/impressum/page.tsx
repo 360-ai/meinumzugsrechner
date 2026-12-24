@@ -2,7 +2,7 @@ import { pageCanonical } from "@/lib/site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Impressum | meinumzugsrechner.de",
+  title: "Impressum",
   description:
     "Gesetzliche Anbieterkennzeichnung nach DDG: Kontakt, Verantwortlicher und Hinweise zu meinumzugsrechner.de.",
   ...pageCanonical("/impressum/"),
@@ -49,7 +49,7 @@ export default function ImpressumPage() {
             </a>
           </p>
           <p className="text-slate-400">
-            Telefon: nicht eingerichtet — Anfragen per E-Mail werden in der Regel innerhalb von 48 Stunden beantwortet.
+            Telefon: nicht eingerichtet. Anfragen per E-Mail werden in der Regel innerhalb von 48 Stunden beantwortet.
           </p>
         </Section>
 

@@ -36,6 +36,7 @@ function parkToZuschlag(
 }
 
 function dayMultiplier(z: Matrix["zuschlage"], isoDate: string): number {
+  if (!isoDate) return 1;
   const d = new Date(isoDate + "T12:00:00");
   const day = d.getDay();
   if (day === 0 || isNationwideHoliday(isoDate)) return 1 + z.sonntag_feiertag;
@@ -111,7 +112,10 @@ function finalizeKorridor(
   let addFix = 0;
   if (ex.kueche_demo_montage) addFix += zx.kueche_demontage_montage;
   if (ex.elektro_anschluss) addFix += zx.elektrogeraete_anschluss;
-  if (ex.halteverbot_service) addFix += zx.halteverbot_beantragen;
+  if (ex.halteverbot_service) {
+    const zonen = [form.buildingA, form.buildingB].filter((b) => b.halteverbot === "ja").length;
+    addFix += zx.halteverbot_beantragen * Math.max(1, zonen);
+  }
   if (ex.reinigung_alt) addFix += zx.reinigung_alte_wohnung;
   if (ex.moebellift) addFix += zx.moebellift;
 

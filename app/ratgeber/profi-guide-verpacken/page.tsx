@@ -3,8 +3,8 @@ import type { GuideSection } from "@/lib/generateGuidePdf";
 import { pageCanonical } from "@/lib/site";
 import type { Metadata } from "next";
 
-const PAGE_TITLE = "Profi-Guide: Systematisches Verpacken 2026 | meinumzugsrechner.de";
-const PAGE_DESC = "Die richtige Packtechnik für Glas, Möbel und Dokumente — damit nichts zu Bruch geht.";
+const PAGE_TITLE = "Profi-Guide: Systematisches Verpacken 2027";
+const PAGE_DESC = "Die richtige Packtechnik für Glas, Möbel und Dokumente, damit nichts zu Bruch geht.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -27,7 +27,7 @@ const sections: GuideSection[] = [
       { label: "Bedarfsanalyse", text: "Kalkulieren Sie pro Quadratmeter Wohnfläche mindestens einen Standard-Karton ein." },
       { label: "Qualitätsmaterial", text: "Nutzen Sie zertifizierte, stapelbare Boxen. Kleinteile in Unterboxen vororganisieren." },
       { label: "Schutz & Polsterung", text: "Verwenden Sie nachhaltiges Einschlagpapier oder Textilien für Glas und Porzellan." },
-      { label: "Gewichtskontrolle", text: "Ein Karton sollte 15–20 kg nicht überschreiten." },
+      { label: "Gewichtskontrolle", text: "Ein Karton sollte 15 bis 20 kg nicht überschreiten." },
       { label: "Schichtprinzip", text: "Schwere Lasten nach unten, leichte Gegenstände nach oben in die Box." },
       { label: "Inhaltstrennung", text: "Sortieren Sie Unnötiges aus. Kennzeichnen Sie Boxen klar nach Inhalt und Zielraum." },
     ],
@@ -35,16 +35,16 @@ const sections: GuideSection[] = [
   {
     heading: "Spezial-Handling",
     items: [
-      { label: "Glaswaren", text: "Einzeln einwickeln, immer stehend transportieren — niemals liegend." },
+      { label: "Glaswaren", text: "Einzeln einwickeln, immer stehend transportieren, niemals liegend." },
       { label: "Flüssigkeiten", text: "Verschlüsse prüfen und mit Klebeband sichern. Gefahrgut separat transportieren." },
       { label: "Möbeloberflächen", text: "Lackierte oder furnierte Möbel mit Schutzfolie oder Umzugsdecken sichern." },
-      { label: "Wertsachen & Dokumente", text: "Wichtige Dokumente und Schmuck persönlich transportieren — niemals im LKW." },
+      { label: "Wertsachen & Dokumente", text: "Wichtige Dokumente und Schmuck persönlich transportieren, niemals im LKW." },
     ],
   },
   {
     heading: "Am Umzugstag",
     items: [
-      { label: "Reserve-Kartons bereithalten", text: "3–5 leere Kartons plus Packpapier für Last-Minute-Gegenstände griffbereit lassen." },
+      { label: "Reserve-Kartons bereithalten", text: "3 bis 5 leere Kartons plus Packpapier für Last-Minute-Gegenstände griffbereit lassen." },
       { label: "Kühlschrank vorbereiten", text: "Mind. 24 Stunden vorher abtauen, Restwasser auffangen, Innenraum auswischen. Tür beim Transport leicht geöffnet lassen." },
       { label: "Empfindliche Geräte sichern", text: "Waschmaschine mit Transportsicherung fixieren. TV/Monitore mit Decken polstern. Drucker: Tintenkartuschen entfernen." },
       { label: "Reihenfolge beim Beladen", text: "Schwere Gegenstände zuerst (Waschmaschine, Sofa, Schränke), dann Kartons, fragile Gegenstände zuletzt." },
@@ -71,7 +71,7 @@ export default function ProfiGuideVerpackenPage() {
       sections={sections}
       articleSeo={{
         path: "/ratgeber/profi-guide-verpacken/",
-        description: "Die richtige Packtechnik für Glas, Möbel und Dokumente — damit nichts zu Bruch geht.",
+        description: "Die richtige Packtechnik für Glas, Möbel und Dokumente, damit nichts zu Bruch geht.",
       }}
     >
       <div className="space-y-6">
@@ -111,8 +111,6 @@ export default function ProfiGuideVerpackenPage() {
             </li>
           </ul>
         </div>
-
-        {/* Section 2 — 2×2 grid */}
         <div>
           <h2 className="mb-4 text-lg font-bold text-[#0D2137]">Spezial-Handling für besondere Gegenstände</h2>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -121,7 +119,7 @@ export default function ProfiGuideVerpackenPage() {
               <p className="text-sm text-[#5A7A8A]">
                 Polstern Sie Gläser und Porzellan einzeln mit Einschlagpapier oder
                 Küchentüchern. Glaswaren müssen grundsätzlich stehend transportiert
-                werden — niemals liegend.
+                werden, niemals liegend.
               </p>
             </div>
             <div className="rounded-xl border border-slate-100 bg-white p-4 shadow-sm">
@@ -142,7 +140,7 @@ export default function ProfiGuideVerpackenPage() {
             <div className="rounded-xl border border-slate-100 bg-white p-4 shadow-sm">
               <h3 className="mb-2 font-bold text-[#0088CC] text-sm">Wertsachen &amp; Dokumente</h3>
               <p className="text-sm text-[#5A7A8A]">
-                Wichtige Dokumente und Schmuck verbleiben in Ihrer persönlichen Obhut —
+                Wichtige Dokumente und Schmuck verbleiben in Ihrer persönlichen Obhut,
                 niemals im LKW. Nutzen Sie eine separate Tasche oder einen verschlossenen
                 Rucksack.
               </p>
@@ -158,8 +156,8 @@ export default function ProfiGuideVerpackenPage() {
               <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
               <span>
                 <strong className="text-[#0D2137]">Reserve-Kartons bereithalten:</strong>{" "}
-                Es tauchen immer Last-Minute-Gegenstände auf — Gardinen, Reinigungsutensilien,
-                vergessene Küchenutensilien. 3–5 leere Kartons plus Packpapier griffbereit lassen.
+                Es tauchen immer Last-Minute-Gegenstände auf, Gardinen, Reinigungsutensilien,
+                vergessene Küchenutensilien. 3 bis 5 leere Kartons plus Packpapier griffbereit lassen.
               </span>
             </li>
             <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
@@ -184,7 +182,7 @@ export default function ProfiGuideVerpackenPage() {
               <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
               <span>
                 <strong className="text-[#0D2137]">Reihenfolge beim Beladen:</strong>{" "}
-                Schwere, stabile Gegenstände zuerst (Waschmaschine, Sofa, Schränke) — sie
+                Schwere, stabile Gegenstände zuerst (Waschmaschine, Sofa, Schränke). Sie
                 bilden die Basis. Dann Kartons stapeln, fragile Gegenstände zuletzt. Den
                 Zielraum auf jeden Karton schreiben erleichtert das Ausladen enorm.
               </span>
@@ -204,7 +202,7 @@ export default function ProfiGuideVerpackenPage() {
         <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
           <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Beschriftungs-System</h2>
           <p className="mb-4 text-sm text-[#5A7A8A] leading-relaxed">
-            Bewährt hat sich folgende Beschriftung auf jeder Box — gut sichtbar auf
+            Bewährt hat sich folgende Beschriftung auf jeder Box, gut sichtbar auf
             mindestens zwei Seiten:
           </p>
           <ul className="space-y-3">

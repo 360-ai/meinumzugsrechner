@@ -4,9 +4,9 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 
 export const metadata: Metadata = {
-  title: "Ihr Ergebnis: Umzugskosten-Preiskorridor | meinumzugsrechner.de",
+  title: "Ihr Preisrahmen für den Umzug",
   description:
-    "Auswertung Ihrer Umzugskosten-Berechnung: Preiskorridor und Hinweise. Persönliches Ergebnis — nicht für die allgemeine Suche indexiert.",
+    "Ihr persönliches Ergebnis aus dem Umzugskostenrechner.",
   ...pageCanonical("/ergebnis/"),
   robots: { index: false, follow: true },
 };

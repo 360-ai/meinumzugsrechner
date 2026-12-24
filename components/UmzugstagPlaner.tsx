@@ -108,7 +108,7 @@ export function UmzugstagPlaner() {
           <span className="text-sm text-[#5A7A8A]">Uhr</span>
         </div>
         <p className="mt-2 text-xs text-[#5A7A8A]">
-          Geschätzte Dauer: ca. {Math.floor(totalMinutes / 60)} Std. {totalMinutes % 60} Min. — Fertig um ca.{" "}
+          Geschätzte Dauer: ca. {Math.floor(totalMinutes / 60)} Std. {totalMinutes % 60} Min. Fertig um ca.{" "}
           <strong className="text-[#0D2137]">{formatTime(startTotalMin + totalMinutes)} Uhr</strong>
         </p>
       </div>
@@ -200,7 +200,7 @@ export function UmzugstagPlaner() {
                         </div>
                         <div className="flex-shrink-0 text-right">
                           <span className="text-xs font-medium text-[#0088CC]">
-                            {taskStart}–{taskEnd}
+                            {taskStart} bis {taskEnd}
                           </span>
                           <br />
                           <span className="text-xs text-[#5A7A8A]">

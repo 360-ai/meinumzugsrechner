@@ -43,9 +43,9 @@ const TREPPEN_LABELS: Record<string, string> = {
 };
 
 const PARK_LABELS: Record<string, string> = {
-  "0_10": "0-10 m",
-  "10_30": "10-30 m",
-  "30_50": "30-50 m",
+  "0_10": "0 bis 10 m",
+  "10_30": "10 bis 30 m",
+  "30_50": "30 bis 50 m",
   "50plus": "über 50 m",
 };
 
@@ -65,14 +65,14 @@ const GEBAEUDE_LABELS: Record<string, string> = {
 const HAUSHALT_LABELS: Record<string, string> = {
   "1": "1 Person",
   "2": "2 Personen",
-  "3_4": "3-4 Personen",
+  "3_4": "3 bis 4 Personen",
   "5plus": "5+ Personen",
 };
 
 const KUECHE_LFM_LABELS: Record<string, string> = {
   bis_2m: "bis 2 m",
-  "2_3m": "2-3 m",
-  "3_4m": "3-4 m",
+  "2_3m": "2 bis 3 m",
+  "3_4m": "3 bis 4 m",
   ueber_4m: "über 4 m",
 };
 
@@ -162,11 +162,10 @@ function buildingLines(title: string, building: BuildingDetails): string[] {
   return [
     title,
     `Ort: ${building.stadtOrt || "-"}, ${BUNDESLAND_LABELS[building.bundesland] ?? building.bundesland}`,
-    `Landkreis/AGS: ${building.landkreisAgs}`,
     `Etage: ${ETAGE_LABELS[building.etage] ?? building.etage}`,
     `Aufzug: ${AUFZUG_LABELS[building.aufzug] ?? building.aufzug}`,
     `Treppenhaus: ${TREPPEN_LABELS[building.treppenhaus] ?? building.treppenhaus}`,
-    `Entfernung Haustür -> LKW: ${PARK_LABELS[building.parkentfernung] ?? building.parkentfernung}`,
+    `Laufweg Haustür bis LKW: ${PARK_LABELS[building.parkentfernung] ?? building.parkentfernung}`,
     `Halteverbot: ${HALTEVERBOT_LABELS[building.halteverbot] ?? building.halteverbot}`,
     `Gebäudetyp: ${GEBAEUDE_LABELS[building.gebaeudetyp] ?? building.gebaeudetyp}`,
   ];
@@ -268,8 +267,8 @@ export function getExportSections(form: UmzugFormData): ExportSection[] {
   }
   return [
     { title: "Gebäude und Strecke", lines: [
-      ...buildingLines("Gebäude A / Auszug", form.buildingA), "",
-      ...buildingLines("Gebäude B / Einzug", getTargetBuilding(form)),
+      ...buildingLines("Auszug", form.buildingA), "",
+      ...buildingLines("Einzug", getTargetBuilding(form)),
       `Distanz: ${form.distance.km} km`,
       `Umzugsdatum: ${form.distance.umzugsdatum || "nicht angegeben"}`,
       `Nutzungsart: ${form.summary.nutzungsart === "gewerbe" ? "Gewerbe" : "Privat"}`,

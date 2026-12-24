@@ -25,13 +25,13 @@ const PHASES: Phase[] = [
     color: "#0088CC",
     badge: "8 Wo.",
     items: [
-      { id: "p1-datum", label: "Umzugsdatum festlegen", text: "Termin mit allen Beteiligten abstimmen — Urlaub beantragen, Helfer vorwarnen, Umzugsfirma-Verfügbarkeit prüfen." },
-      { id: "p1-kuendigung", label: "Mietvertrag kündigen", text: "Kündigungsfrist beachten: gesetzlich 3 Monate, vertraglich ggf. kürzer. Kündigung schriftlich per Einschreiben, Datum dokumentieren." },
+      { id: "p1-datum", label: "Umzugsdatum festlegen", text: "Termin mit allen Beteiligten abstimmen, Urlaub beantragen, Helfer vorwarnen, Umzugsfirma-Verfügbarkeit prüfen." },
+      { id: "p1-kuendigung", label: "Mietvertrag kündigen", text: "Kündigungsfrist beachten: für Mieter in der Regel 3 Monate, Zugang bis zum dritten Werktag. Kündigung schriftlich per Einschreiben, Datum dokumentieren." },
       { id: "p1-kaution", label: "Kaution & Schönheitsreparaturen klären", text: "Mietvertrag prüfen: Was muss renoviert werden? Was nicht? Im Streitfall gilt oft BGH-Rechtsprechung zu unwirksamen Renovierungsklauseln." },
       { id: "p1-budget", label: "Budget festlegen", text: "Kosten erfassen: Umzugsfirma oder LKW, Verpackungsmaterial, Halteverbot, Nachsendeauftrag, eventuelle Renovierung." },
-      { id: "p1-angebote", label: "Umzugsfirmen vergleichen", text: "Mindestens 3 Angebote einholen. Auf Vollständigkeit achten: Transportversicherung, Möbelmontage, Halteverbotszone inklusive?" },
+      { id: "p1-angebote", label: "Umzugsfirmen vergleichen", text: "Zwei bis drei Angebote einholen. Auf Vollständigkeit achten: Transportversicherung, Möbelmontage, Halteverbotszone inklusive?" },
       { id: "p1-entruempel", label: "Entrümpeln & aussortieren", text: "Keller, Dachboden, Garage: Was kommt mit? Was wird verkauft, verschenkt oder entsorgt? Weniger transportieren = weniger Kosten." },
-      { id: "p1-nachmieter", label: "Nachmieter organisieren", text: "Mit Vermieter abstimmen, ob Nachmietersuche möglich ist — spart ggf. Monate doppelte Miete." },
+      { id: "p1-nachmieter", label: "Nachmieter organisieren", text: "Mit Vermieter abstimmen, ob Nachmietersuche möglich ist. Das spart unter Umständen doppelte Miete." },
     ],
   },
   {
@@ -40,11 +40,11 @@ const PHASES: Phase[] = [
     color: "#FF7700",
     badge: "6 Wo.",
     items: [
-      { id: "p2-firma", label: "Umzugsfirma oder LKW buchen", text: "Frühzeitig buchen, besonders für Freitag/Samstag-Termine und Monatsenden — da ist die Nachfrage am höchsten." },
-      { id: "p2-nachsendeauftrag", label: "Nachsendeauftrag Deutsche Post", text: "Online unter deutschepost.de einrichten. Kostet ca. 28 € für 6 Monate. Dauert 3–5 Werktage bis zur Aktivierung — nicht zu spät bestellen." },
-      { id: "p2-internet", label: "Internet & Telefon ummelden", text: "Anbieter mindestens 4–6 Wochen vorher informieren. Umzugsservice nutzen oder ggf. neuen Vertrag abschließen. Bereitstellungstermin rechtzeitig anfragen." },
+      { id: "p2-firma", label: "Umzugsfirma oder LKW buchen", text: "Frühzeitig buchen, besonders für Freitag/Samstag-Termine und Monatsenden. Da ist die Nachfrage am höchsten." },
+      { id: "p2-nachsendeauftrag", label: "Nachsendeauftrag Deutsche Post", text: "Online unter deutschepost.de einrichten. Kostet online 31,90 € für 6 Monate. Spätestens 5 Werktage vor dem Start bestellen." },
+      { id: "p2-internet", label: "Internet & Telefon ummelden", text: "Anbieter mindestens 4 bis 6 Wochen vorher informieren. Umzugsservice nutzen oder ggf. neuen Vertrag abschließen. Bereitstellungstermin rechtzeitig anfragen." },
       { id: "p2-schule", label: "Schule & Kita informieren", text: "Abmeldebestätigung anfordern, neue Einrichtung recherchieren und anmelden. Wartelisten in beliebten Kitas können lang sein." },
-      { id: "p2-halteverbot", label: "Halteverbotszone beantragen", text: "Beim Ordnungsamt der Gemeinde beantragen — mindestens 1 Woche Vorlauf einplanen. Kostet ca. 30–80 €. Für alte und neue Adresse prüfen." },
+      { id: "p2-halteverbot", label: "Halteverbotszone beantragen", text: "Beim Ordnungsamt der Gemeinde beantragen, mindestens 2 Wochen Vorlauf einplanen. Mit Dienstleister meist 80 bis 200 € je Adresse. Für alte und neue Adresse prüfen." },
       { id: "p2-material", label: "Verpackungsmaterial beschaffen", text: "Kartons (neue oder gebrauchte), Klebeband, Seidenpapier, Luftpolsterfolie, Möbeldecken, Stretchfolie, Marker. Kleiderboxen für Hängendes." },
       { id: "p2-grundriss", label: "Grundriss der neuen Wohnung planen", text: "Möbel ausmessen, Raumplan skizzieren. Vor dem Einzug klären: Was passt wo? Was muss zerlegt werden?" },
     ],
@@ -55,14 +55,14 @@ const PHASES: Phase[] = [
     color: "#0088CC",
     badge: "4 Wo.",
     items: [
-      { id: "p3-arbeitgeber", label: "Arbeitgeber / Personalabteilung", text: "Neue Adresse für Lohnunterlagen und Korrespondenz mitteilen. Betrifft auch BAV, Betriebliche Altersvorsorge und Reisekostenabrechnungen." },
-      { id: "p3-bank", label: "Banken & Kreditkarten", text: "Alle Konten und Kreditkarten aktualisieren — auch Direktbanken, PayPal, Apple Pay, Google Pay und ähnliche Zahlungsdienste." },
+      { id: "p3-arbeitgeber", label: "Arbeitgeber / Personalabteilung", text: "Neue Adresse für Lohnunterlagen und Korrespondenz mitteilen. Betrifft auch betriebliche Altersvorsorge und Reisekostenabrechnungen." },
+      { id: "p3-bank", label: "Banken & Kreditkarten", text: "Alle Konten und Kreditkarten aktualisieren, auch Direktbanken, PayPal, Apple Pay, Google Pay und ähnliche Zahlungsdienste." },
       { id: "p3-versicherungen", label: "Versicherungen", text: "Hausratversicherung (neue Fläche angeben!), Haftpflicht, KFZ, Kranken-, Lebens- und Berufsunfähigkeitsversicherung informieren." },
       { id: "p3-finanzamt", label: "Finanzamt", text: "Neue Adresse mitteilen, damit Steuerbescheide ankommen. Zuständiges Finanzamt wechselt bei Umzug in anderen Bezirk." },
-      { id: "p3-krankenkasse", label: "Krankenkasse", text: "Adressänderung melden. Neue Ärzte in der Umgebung recherchieren — besonders Hausarzt, Zahnarzt, Kinderarzt, Facharzt." },
-      { id: "p3-rentenversicherung", label: "Deutsche Rentenversicherung", text: "Adresse online unter deutscherentenversicherung.de aktualisieren." },
-      { id: "p3-gez", label: "ARD ZDF Deutschlandradio Beitragsservice", text: "Online unter beitragsservice.de ummelden. Kostenfrei, aber Pflicht. Neue Adresse gilt für die Rundfunkgebühr." },
-      { id: "p3-kfz", label: "KFZ-Ummeldung vorbereiten", text: "Bei Umzug in anderen Landkreis: Fahrzeug ummelden (Zulassungsstelle), neues Kennzeichen ggf. erforderlich. Versicherung über neuen Wohnort informieren." },
+      { id: "p3-krankenkasse", label: "Krankenkasse", text: "Adressänderung melden. Neue Ärzte in der Umgebung recherchieren, besonders Hausarzt, Zahnarzt, Kinderarzt, Facharzt." },
+      { id: "p3-rentenversicherung", label: "Deutsche Rentenversicherung", text: "Adresse online unter deutsche-rentenversicherung.de aktualisieren." },
+      { id: "p3-gez", label: "ARD ZDF Deutschlandradio Beitragsservice", text: "Online unter beitragsservice.de ummelden. Kostenfrei, aber Pflicht. Neue Adresse gilt für die den Rundfunkbeitrag." },
+      { id: "p3-kfz", label: "KFZ-Ummeldung vorbereiten", text: "Bei Umzug in anderen Landkreis: Fahrzeug ummelden (Zulassungsstelle), das alte Kennzeichen dürfen Sie behalten. Versicherung über neuen Wohnort informieren." },
       { id: "p3-abonn", label: "Abonnements & Mitgliedschaften", text: "Zeitungen, Magazine, Amazon, Streamingdienste mit Rechnungsadresse, Fitnessstudio, ADAC, VHS, Vereine, Bibliothek." },
       { id: "p3-aerzte", label: "Ärzte & Apotheke", text: "Patientenakten anfordern oder Praxis über Umzug informieren. Dauerrezepte und laufende Therapien rechtzeitig abklären." },
     ],
@@ -74,9 +74,9 @@ const PHASES: Phase[] = [
     badge: "2 Wo.",
     items: [
       { id: "p4-packen", label: "Mit dem Packen beginnen", text: "Selten benutzte Gegenstände zuerst: Bücher, Saisonkleidung, Deko, Keller. Kartons sofort beschriften: Zimmer + grober Inhalt + Priorität (1 = sofort öffnen)." },
-      { id: "p4-wertgegenstaende", label: "Wertgegenstände separat einplanen", text: "Schmuck, Dokumente, Festplatten und Kunstgegenstände nicht in den Umzugs-LKW — persönlich transportieren." },
+      { id: "p4-wertgegenstaende", label: "Wertgegenstände separat einplanen", text: "Schmuck, Dokumente, Festplatten und Kunstgegenstände nicht in den Umzugs-LKW, sondern persönlich transportieren." },
       { id: "p4-haustier", label: "Haustier vorbereiten", text: "Tierarzt informieren, Microchip-Adresse aktualisieren, neuen Tierarzt suchen. Transportbox eingewöhnen lassen." },
-      { id: "p4-pflanzen", label: "Pflanzen vorbereiten", text: "Große Pflanzen in den Wochen davor weniger wässern. Erde vor dem Umzug leicht antrocknen lassen — reduziert Gewicht und verhindert Schimmel." },
+      { id: "p4-pflanzen", label: "Pflanzen vorbereiten", text: "Große Pflanzen in den Wochen davor weniger wässern. Erde vor dem Umzug leicht antrocknen lassen. Das spart Gewicht und verhindert Schimmel." },
       { id: "p4-nachbarn", label: "Nachbarn informieren", text: "Alte Nachbarn über den Umzugstermin informieren, damit Lärm und Blockaden keine Überraschung sind. Neue Adresse ggf. hinterlassen." },
       { id: "p4-schluessel", label: "Schlüssel für neue Wohnung beschaffen", text: "Klären: Wie viele Schlüssel? Keller, Briefkasten, Fahrradraum. Sicherheitsschloss bei Einzug tauschen?" },
       { id: "p4-einzugsprotokoll", label: "Übergabeprotokoll vorbereiten", text: "Vorlage bereithalten, Kamera / Smartphone für Fotodokumentation. Sowohl alte als auch neue Wohnung dokumentieren." },
@@ -88,12 +88,12 @@ const PHASES: Phase[] = [
     color: "#0088CC",
     badge: "1 Wo.",
     items: [
-      { id: "p5-kuehlschrank", label: "Kühlschrank & Tiefkühler leeren", text: "Kühl- und Gefriergeräte abtauen. Voräte aufbrauchen oder an Nachbarn verschenken. Geräte 24h vorher ausschalten." },
+      { id: "p5-kuehlschrank", label: "Kühlschrank & Tiefkühler leeren", text: "Kühl- und Gefriergeräte abtauen. Vorräte aufbrauchen oder an Nachbarn verschenken. Geräte 24h vorher ausschalten." },
       { id: "p5-survivalkit", label: "Survival-Kit packen", text: "Tasche die nicht in den LKW kommt: Reisepass/Ausweis, Versicherungskarten, Ladekabel, Medikamente, Wechselkleidung für 2 Tage, Hygiene-Basics, Kaffeemaschine oder -pulver." },
       { id: "p5-backup", label: "Datensicherung", text: "Computer, NAS, externe Festplatten: Backup erstellen vor dem Transport. Fotografien und Dokumente in der Cloud sichern." },
-      { id: "p5-namensschild", label: "Namensschild an neuer Adresse", text: "Klingelschild und Briefkasten beschriften — sonst kommen Pakete und Post nicht an." },
-      { id: "p5-halteverbot-check", label: "Halteverbot bestätigen", text: "Schilder stehen lassen — falls zugeparkt, rechtzeig das Ordnungsamt anrufen." },
-      { id: "p5-werkzeug", label: "Werkzeug griffbereit halten", text: "Akkuschrauber, Inbusschlüssel-Set, Hammer — für Möbelmontage sofort nach dem Einzug. Nicht einpacken." },
+      { id: "p5-namensschild", label: "Namensschild an neuer Adresse", text: "Klingelschild und Briefkasten beschriften, sonst kommen Pakete und Post nicht an." },
+      { id: "p5-halteverbot-check", label: "Halteverbot bestätigen", text: "Schilder stehen lassen. Falls zugeparkt, rechtzeitig das Ordnungsamt anrufen." },
+      { id: "p5-werkzeug", label: "Werkzeug griffbereit halten", text: "Akkuschrauber, Inbusschlüssel-Set, Hammer: für die Möbelmontage sofort nach dem Einzug. Nicht einpacken." },
     ],
   },
   {
@@ -102,10 +102,10 @@ const PHASES: Phase[] = [
     color: "#0D2137",
     badge: "Tag X",
     items: [
-      { id: "p6-zaehler-alt", label: "Zählerstände alte Wohnung ablesen", text: "Strom, Gas, Wasser — notieren und vom Vermieter oder Zeugen bestätigen lassen. Fotos machen." },
+      { id: "p6-zaehler-alt", label: "Zählerstände alte Wohnung ablesen", text: "Strom, Gas, Wasser: notieren und vom Vermieter oder Zeugen bestätigen lassen. Fotos machen." },
       { id: "p6-protokoll-alt", label: "Übergabeprotokoll alte Wohnung", text: "Alle Mängel, Beschädigungen und Gebrauchsspuren schriftlich festhalten. Beide Seiten unterschreiben." },
       { id: "p6-schluessel-alt", label: "Schlüssel vollständig übergeben", text: "Alle Schlüssel (inkl. Keller, Briefkasten, Garage) zählen und übergeben. Quittung verlangen." },
-      { id: "p6-zaehler-neu", label: "Zählerstände neue Wohnung ablesen", text: "Sofort beim Einzug: Strom, Gas, Wasser dokumentieren — Basis für spätere Abrechnung." },
+      { id: "p6-zaehler-neu", label: "Zählerstände neue Wohnung ablesen", text: "Sofort beim Einzug: Strom, Gas, Wasser dokumentieren, als Basis für spätere Abrechnung." },
       { id: "p6-maengel-neu", label: "Mängel neue Wohnung protokollieren", text: "Alle Vorschäden und Mängel sofort fotografieren und im Übergabeprotokoll festhalten. Nachmeldung innerhalb weniger Tage ist in der Regel noch möglich." },
       { id: "p6-heizung", label: "Heizung, Wasser & Strom prüfen", text: "Alles funktionsfähig? Warmwasser, Heizkörper, Lichtschalter, Steckdosen, Türen und Fenster." },
     ],
@@ -116,13 +116,13 @@ const PHASES: Phase[] = [
     color: "#0088CC",
     badge: "Danach",
     items: [
-      { id: "p7-einwohnermeldeamt", label: "Einwohnermeldeamt — Ummeldung (Pflicht!)", text: "Gesetzliche Pflicht innerhalb von 14 Tagen nach Einzug (in manchen Bundesländern 1 Woche). Personalausweis und Wohnungsgeberbestätigung mitbringen." },
+      { id: "p7-einwohnermeldeamt", label: "Beim Einwohnermeldeamt ummelden (Pflicht)", text: "Gesetzliche Pflicht innerhalb von 14 Tagen nach Einzug. Personalausweis und Wohnungsgeberbestätigung mitbringen." },
       { id: "p7-kfz-ummeldung", label: "KFZ ummelden", text: "Bei Umzug in anderen Landkreis: Zulassungsstelle aufsuchen. Fahrzeugschein, Personalausweis, eVB-Nummer der Versicherung mitbringen." },
-      { id: "p7-hausrat", label: "Hausratversicherung anpassen", text: "Neue Wohnfläche und Adresse melden — sonst besteht im Schadensfall Unterversicherung. Einige Versicherungen bieten automatischen Umzugsschutz für 3 Monate." },
-      { id: "p7-online-shops", label: "Online-Shop-Adressen aktualisieren", text: "Amazon, Zalando, eBay, Apotheke, Lebensmittellieferung, sonstige Lieferdienste — neue Standardadresse setzen." },
+      { id: "p7-hausrat", label: "Hausratversicherung anpassen", text: "Neue Wohnfläche und Adresse melden, sonst droht Unterversicherung. Fragen Sie, wie lange der Schutz während des Umzugs in beiden Wohnungen gilt." },
+      { id: "p7-online-shops", label: "Online-Shop-Adressen aktualisieren", text: "Amazon, Zalando, eBay, Apotheke, Lebensmittellieferung, sonstige Lieferdienste: neue Standardadresse setzen." },
       { id: "p7-notruf", label: "Neue Notfallkontakte speichern", text: "Nächstgelegener Arzt, Apotheke, Krankenhaus, Handwerker-Notdienst. Besonders wichtig mit Kindern oder pflegebedürftigen Personen im Haushalt." },
-      { id: "p7-nachbarn", label: "Neue Nachbarn kennenlernen", text: "Kurze Vorstellung — schafft eine gute Grundlage für spätere Anfragen (Paketannahme, Lärm, Gemeinschaftsflächen)." },
-      { id: "p7-kaution", label: "Kaution zurückfordern", text: "Alte Kaution schriftlich anfordern. Vermieter hat üblicherweise bis zu 6 Monate Zeit — bei unrechtmäßigen Abzügen kann man widersprechen." },
+      { id: "p7-nachbarn", label: "Neue Nachbarn kennenlernen", text: "Eine kurze Vorstellung schafft eine gute Grundlage für spätere Anfragen (Paketannahme, Lärm, Gemeinschaftsflächen)." },
+      { id: "p7-kaution", label: "Kaution zurückfordern", text: "Alte Kaution schriftlich anfordern. Vermieter hat üblicherweise bis zu 6 Monate Zeit, bei unrechtmäßigen Abzügen kann man widersprechen." },
     ],
   },
 ];
@@ -170,7 +170,7 @@ export function UmzugschecklisteClient() {
           />
         </div>
         {progress === 100 && (
-          <p className="mt-3 text-sm font-semibold text-green-600">Alles erledigt — viel Spaß in der neuen Wohnung!</p>
+          <p className="mt-3 text-sm font-semibold text-green-600">Alles erledigt, viel Spaß in der neuen Wohnung!</p>
         )}
       </div>
 

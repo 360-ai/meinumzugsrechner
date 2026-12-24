@@ -3,7 +3,7 @@
 import { getExportSections } from "@/lib/export-summary";
 import { describeVolume } from "@/lib/move-logistics";
 import type { CalculateResult, UmzugFormData } from "@/lib/types";
-import { jsPDF } from "jspdf";
+import { useState } from "react";
 
 type Props = {
   form: UmzugFormData;
@@ -20,7 +20,12 @@ function pdfFilename(form: UmzugFormData): string {
 }
 
 export function PdfExportButton({ form, result }: Props) {
-  const download = () => {
+  const [failed, setFailed] = useState(false);
+
+  const download = async () => {
+    setFailed(false);
+    // Erst beim Klick laden: die PDF-Bibliothek ist groß.
+    const { jsPDF } = await import("jspdf");
     const doc = new jsPDF({ unit: "pt", format: "a4" });
     const pageWidth = doc.internal.pageSize.getWidth();
     const pageHeight = doc.internal.pageSize.getHeight();
@@ -57,22 +62,22 @@ export function PdfExportButton({ form, result }: Props) {
     const money = (value: number) => `${value.toLocaleString("de-DE")} EUR`;
     const volume = describeVolume(result.meta.volumenM3Schaetzung);
 
-    addText("meinumzugsrechner.de - Angebotsvorlage / Richtwert", { size: 16, bold: true, gap: 8 });
-    addText("Unverbindlicher Orientierungswert. Diese PDF wurde lokal im Browser erzeugt; es werden keine Umzugsdaten auf unseren Servern gespeichert.", {
+    addText("meinumzugsrechner.de: Ihr Umzug im Überblick", { size: 16, bold: true, gap: 8 });
+    addText("Unverbindlicher Richtwert, kein Angebot. Dieses PDF wurde in Ihrem Browser erzeugt.", {
       size: 10,
       gap: 8,
     });
 
-    addSection("Preisrahmen und technische Schätzgrößen");
-    addText(`Preiskorridor: ${money(result.korridorUnten)} bis ${money(result.korridorOben)}`, { bold: true });
-    if (result.modelNotice) addText(`Modellhinweis: ${result.modelNotice}`, { size: 10, gap: 8 });
-    addText(`Region: ${result.regionName} | Mindestauftrag ab ${money(result.mindestauftrag)}`);
+    addSection("Preisrahmen und Rechengrößen");
+    addText(`Preisrahmen: ${money(result.korridorUnten)} bis ${money(result.korridorOben)}`, { bold: true });
+    if (result.modelNotice) addText(result.modelNotice, { size: 10, gap: 8 });
+    addText(`Region: ${result.regionName}`);
     addText(`Volumen: ca. ${result.meta.volumenM3Schaetzung.toLocaleString("de-DE")} m³`);
     if (form.summary.quickEstimate) addText(`Karton-Richtwert: ${volume.cartonRange}`);
     addText(`Fahrzeug-Richtwert: ${volume.vehicleLabel}`);
-    addText(`Geschätzte Personenminuten: ${result.meta.gesamtMinuten} | Helfer: ${result.meta.helfer} | Teamzeit ohne Fahrzeit: ca. ${result.meta.zeitStunden} h`);
+    addText(`Team: ${result.meta.helfer} Personen, Be- und Entladen rund ${result.meta.zeitStunden.toLocaleString("de-DE")} Stunden`);
 
-    if (result.meta.kalkulationsStunden !== undefined) addText(`Für den Preis angesetzte Teamzeit: ${result.meta.kalkulationsStunden} h (Mindestansatz: ${result.meta.mindestzeitStunden} h)`);
+    if (result.meta.fahrzeitStunden !== undefined) addText(`Fahrzeit hin und zurück: rund ${result.meta.fahrzeitStunden.toLocaleString("de-DE")} Stunden`);
 
     for (const section of getExportSections(form)) {
       addSection(section.title);
@@ -80,18 +85,21 @@ export function PdfExportButton({ form, result }: Props) {
     }
 
     addSection("Hinweis für Angebotsanfragen");
-    addText("Diese Zusammenfassung ist als strukturierte Vorbereitung für Umzugsunternehmen gedacht. Verbindlich ist erst das individuelle Angebot nach Prüfung durch das Unternehmen.");
+    addText("Fragen Sie zwei bis drei Umzugsunternehmen mit denselben Angaben an. Verbindlich ist erst deren schriftliches Angebot.");
 
     doc.save(pdfFilename(form));
   };
 
   return (
-    <button
-      type="button"
-      onClick={download}
-      className="touch-target rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-primary hover:bg-slate-50"
-    >
-      PDF herunterladen
-    </button>
+    <span className="inline-flex flex-col items-center">
+      <button
+        type="button"
+        onClick={() => void download().catch(() => setFailed(true))}
+        className="touch-target rounded-full bg-[#FFCC00] px-6 py-2.5 text-sm font-bold text-[#0D2137]"
+      >
+        Als PDF speichern
+      </button>
+      {failed && <span role="alert" className="mt-2 text-xs text-red-700">PDF konnte nicht erstellt werden. Bitte erneut versuchen.</span>}
+    </span>
   );
 }

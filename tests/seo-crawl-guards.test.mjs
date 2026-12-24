@@ -20,6 +20,7 @@ const jiti = require("jiti")(path.join(process.cwd(), "tests", "jiti-entry.cjs")
 const { default: robots } = jiti("../app/robots.ts");
 const { default: sitemap } = jiti("../app/sitemap.ts");
 const { articleAndBreadcrumbSchema } = jiti("../lib/schema.ts");
+const { SITE_CONTENT_DATE } = jiti("../lib/site.ts");
 
 test("robots excludes Cloudflare internal helper endpoints from crawl", () => {
   const rules = robots().rules.find(rule => rule.userAgent === "*");
@@ -47,22 +48,22 @@ test("headers prevent Cloudflare HTML transforms while keeping immutable assets 
 });
 
 
-test("sitemap contains unique canonical routes without invented modification dates", () => {
+test("sitemap contains unique canonical routes with the shared content date", () => {
   const entries = sitemap();
   assert.ok(entries.length > 90);
   assert.equal(new Set(entries.map(e => e.url)).size, entries.length);
   for (const entry of entries) {
     assert.ok(entry.url.endsWith("/"));
     assert.ok(!["/home/", "/ergebnis/"].includes(new URL(entry.url).pathname));
-    assert.equal(entry.lastModified, undefined);
+    assert.equal(entry.lastModified, SITE_CONTENT_DATE);
   }
 });
 
-test("article schema only publishes explicitly supplied editorial dates", () => {
+test("article schema uses the shared content date unless a date is supplied", () => {
   const args = {path:"/ratgeber/test/", headline:"Test", description:"Test", categoryPath:"/ratgeber/", categoryName:"Ratgeber"};
   const article = articleAndBreadcrumbSchema(args)["@graph"][0];
   assert.ok(!Object.hasOwn(article, "datePublished"));
-  assert.ok(!Object.hasOwn(article, "dateModified"));
+  assert.equal(article.dateModified, SITE_CONTENT_DATE);
   const dated = articleAndBreadcrumbSchema({...args, datePublished:"2026-05-02", dateModified:"2026-10-17"})["@graph"][0];
   assert.equal(dated.datePublished,"2026-05-02");
   assert.equal(dated.dateModified,"2026-10-17");

@@ -1,78 +1,52 @@
-import type { CalculateResult } from "@/lib/types";
 import { describeVolume } from "@/lib/volume-explanation";
+import type { CalculateResult } from "@/lib/types";
 
-type Props = {
-  result: CalculateResult;
-  anfragMailto?: string;
-};
+const euro = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+const num = (n: number, digits = 1) => n.toLocaleString("de-DE", { maximumFractionDigits: digits });
 
-export function ErgebnisKorridor({ result, anfragMailto }: Props) {
-  const fmt = (n: number) =>
-    new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(n);
-  const volume = describeVolume(result.meta.volumenM3Schaetzung);
-  const roundedVolume = result.meta.volumenM3Schaetzung.toLocaleString("de-DE", { maximumFractionDigits: 2 });
+type Props = { result: CalculateResult; summary: string };
+
+export function ErgebnisKorridor({ result, summary }: Props) {
+  const { meta } = result;
+  const volume = describeVolume(meta.volumenM3Schaetzung);
+  const facts = [
+    { label: "Umzugsgut", value: `rund ${num(meta.volumenM3Schaetzung, 0)} m³` },
+    { label: "Fahrzeug", value: volume.vehicleLabel },
+    { label: "Team", value: `${meta.helfer} Personen` },
+    { label: "Be- und Entladen", value: `rund ${num(meta.zeitStunden)} Std.` },
+  ];
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-[var(--bg-soft)] p-8 text-center border-t-4 border-t-accent">
-      <p className="text-sm font-medium text-muted">Geschätzter Preiskorridor</p>
-      <p className="mt-4 text-4xl font-bold tracking-tight text-primary sm:text-5xl">
-        {fmt(result.korridorUnten)} bis {fmt(result.korridorOben)}
+    <section className="rounded-2xl p-6 text-center sm:p-8" style={{ backgroundColor: "#0D2137" }} aria-labelledby="ergebnis-h">
+      <h1 id="ergebnis-h" className="text-base font-bold text-white">Ihr Preisrahmen mit Umzugsfirma</h1>
+      <p className="mt-3 text-3xl font-bold text-[#FFCC00] sm:text-5xl">
+        {euro.format(result.korridorUnten)} bis {euro.format(result.korridorOben)}
       </p>
-      {result.modelNotice && <p className="mt-4 rounded-xl border border-[#FF770040] bg-[#FFF3E8] p-4 text-left text-sm text-[#0D2137]"><strong>Modellhinweis: </strong>{result.modelNotice}</p>}
-      <p className="mt-4 text-sm text-muted">
-        Region: {result.regionName} · Mindestauftrag ab {fmt(result.mindestauftrag)}
-      </p>
-      <div className="mt-6 rounded-xl border border-white/70 bg-white p-4 text-left shadow-sm">
-        <p className="text-xs font-bold uppercase tracking-wide text-[#FF7700]">
-          Was bedeutet ca. {roundedVolume} m³?
-        </p>
-        {result.meta.kalkulationsStunden !== undefined ? <p className="mt-2 text-sm text-muted">Das Volumen ergibt sich aus Ihrer Inventarliste und vorläufigen Ladevolumen je Gegenstandsart. Tatsächliche Maße, Demontage, Packverluste und Nutzlast zusätzlich prüfen.</p> : <>
-        <p className="mt-2 text-sm font-semibold text-primary">
-          Ungefähr wie eine {volume.bandLabel}.
-        </p>
-        <div className="mt-4 grid gap-3 text-sm sm:grid-cols-3">
-          <div className="rounded-lg bg-[#F4FAFE] p-3">
-            <span className="block text-xs font-bold text-[#5A7A8A]">Kartons</span>
-            <span className="mt-1 block text-primary">{volume.cartonRange}</span>
+      <p className="mt-3 text-sm text-white/80">{summary}</p>
+
+      <dl className="mt-6 grid grid-cols-2 gap-3 text-left sm:grid-cols-4">
+        {facts.map((f) => (
+          <div key={f.label} className="rounded-xl bg-white/10 p-3">
+            <dt className="text-xs text-white/70">{f.label}</dt>
+            <dd className="mt-1 text-sm font-bold text-white">{f.value}</dd>
           </div>
-          <div className="rounded-lg bg-[#FFF8F3] p-3">
-            <span className="block text-xs font-bold text-[#5A7A8A]">Wohnung</span>
-            <span className="mt-1 block text-primary">{volume.bandLabel}</span>
-          </div>
-          <div className="rounded-lg bg-white p-3 ring-1 ring-slate-100">
-            <span className="block text-xs font-bold text-[#5A7A8A]">Fahrzeug</span>
-            <span className="mt-1 block text-primary">{volume.vehicleLabel}</span>
-          </div>
-        </div>
-        <p className="mt-3 text-xs leading-relaxed text-muted">{volume.note}</p>
-        </>}
-      </div>
-      <details open className="mt-6 text-left text-sm text-muted">
-        <summary className="cursor-pointer font-medium text-slate-700">Technische Schätzgrößen</summary>
+        ))}
+      </dl>
+
+      {result.modelNotice && <p className="mt-5 text-left text-xs leading-relaxed text-white/80">{result.modelNotice}</p>}
+
+      <details className="mt-3 text-left text-xs text-white/80">
+        <summary className="cursor-pointer font-bold text-white">Rechengrößen anzeigen</summary>
         <ul className="mt-2 list-inside list-disc space-y-1">
-          <li>Geschätzte Personenminuten: ca. {result.meta.gesamtMinuten} Minuten</li>
-          <li>Helfer: {result.meta.helfer}</li>
-          <li>Arbeitsdauer des Teams (ohne Fahrzeit): ca. {result.meta.zeitStunden.toLocaleString("de-DE")} h</li>
-          {result.meta.kalkulationsStunden !== undefined && <li>Für den Preis angesetzte Teamzeit: {result.meta.kalkulationsStunden.toLocaleString("de-DE")} h (Mindestansatz: {result.meta.mindestzeitStunden} h)</li>}
-          <li>Volumen (Schätzung): ca. {result.meta.volumenM3Schaetzung.toLocaleString("de-DE")} m³</li>
-        </ul>
-        <div className="no-print mt-4 flex flex-wrap gap-3">
-          <a
-            href="#export-pdf"
-            className="touch-target inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white hover:opacity-95"
-          >
-            Zur PDF springen
-          </a>
-          {anfragMailto && (
-            <a
-              href={anfragMailto}
-              className="touch-target inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-primary hover:bg-slate-50"
-            >
-              E-Mail-Vorlage öffnen
-            </a>
+          <li>Arbeitszeit aller Helfer zusammen: rund {num(meta.gesamtMinuten / 60)} Stunden</li>
+          {meta.kalkulationsStunden !== undefined && (
+            <li>Für den Preis angesetzt: {num(meta.kalkulationsStunden)} Stunden je Person (mindestens {num(meta.mindestzeitStunden ?? 0)})</li>
           )}
-        </div>
+          {meta.fahrzeitStunden !== undefined && <li>Fahrzeit hin und zurück: rund {num(meta.fahrzeitStunden)} Stunden</li>}
+          <li>Region: {result.regionName}</li>
+          <li>Kleinster angezeigter Betrag: {euro.format(result.mindestauftrag)}</li>
+        </ul>
       </details>
-    </div>
+    </section>
   );
 }

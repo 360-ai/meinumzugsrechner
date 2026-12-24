@@ -1,21 +1,14 @@
 {
-  "version": "2.0",
-  "networkLive": true,
-  "affiliateNote": "Das regionale Partnernetzwerk befindet sich im Aufbau. Es erfolgt keine automatische Datenweitergabe Ihrer Umzugsdaten an Umzugsunternehmen.",
-  "default": {
-    "primary": null,
-    "listings": []
-  },
+  "version": "3.0",
   "byBundesland": {
-    "BW": {
-      "primary": {
+    "BW": [
+      {
         "id": "fritsch-haushaltsaufloesung",
         "name": "Haushaltsauflösung Peter Fritsch",
-        "tagline": "Haushaltsauflösungen & Entrümpelungen in Göppingen",
+        "tagline": "Haushaltsauflösungen und Entrümpelungen in Göppingen",
         "url": "https://www.fritsch-haushaltsaufloesung.de/",
-        "priority": 1
+        "services": ["entruempelung"]
       }
-    }
-  },
-  "byAgs": {}
+    ]
+  }
 }

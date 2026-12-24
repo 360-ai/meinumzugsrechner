@@ -9,9 +9,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 const PAGE_TITLE =
-  "Übergabeprotokoll Wohnung: Vorlage & Checkliste 2026 | meinumzugsrechner.de";
+  "Übergabeprotokoll Wohnung: Vorlage & Checkliste 2027";
 const PAGE_DESC =
-  "Übergabeprotokoll für die Wohnungsübergabe — was dokumentiert werden muss, Zählerstände, Mängel, Schlüssel. Mit druckbarer Checkliste.";
+  "Übergabeprotokoll für die Wohnungsübergabe: was dokumentiert werden muss, Zählerstände, Mängel, Schlüssel. Mit druckbarer Checkliste.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -196,8 +196,6 @@ export default function UebergabeprotokollPage() {
         }}
       >
         <div className="space-y-6">
-
-          {/* 1 — Warum ein Übergabeprotokoll wichtig ist */}
           <div
             className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
             style={{ borderLeft: "4px solid #0088CC" }}
@@ -207,8 +205,8 @@ export default function UebergabeprotokollPage() {
             </h2>
             <p className="text-sm leading-relaxed text-[#5A7A8A]">
               Ein Übergabeprotokoll dokumentiert den Zustand einer Wohnung zum
-              Zeitpunkt der Übergabe. Es schützt beide Seiten — Mieter und
-              Vermieter — vor ungerechtfertigten Forderungen nach dem Auszug. Ein
+              Zeitpunkt der Übergabe. Es schützt beide Seiten, Mieter und
+              Vermieter, vor ungerechtfertigten Forderungen nach dem Auszug. Ein
               gesetzlich vorgeschriebenes Format gibt es nicht, doch ein sorgfältig
               ausgefülltes Protokoll wird von Gerichten als starkes Beweismittel
               anerkannt.
@@ -227,8 +225,6 @@ export default function UebergabeprotokollPage() {
               </p>
             </div>
           </div>
-
-          {/* 2 — Allgemeine Angaben */}
           <div
             className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
             style={{ borderLeft: "4px solid #0088CC" }}
@@ -242,12 +238,10 @@ export default function UebergabeprotokollPage() {
                 { label: "Namen und Adressen", text: "Vollständige Namen und Adressen beider Parteien (Mieter und Vermieter bzw. Hausverwaltung)." },
                 { label: "Anschrift der Wohnung", text: "Vollständige Adresse der übergebenen Wohnung inkl. Stockwerk und Lage." },
                 { label: "Grund der Übergabe", text: "Einzug oder Auszug klar angeben." },
-                { label: "Anwesende Zeugen", text: "Name und Kontaktdaten aller anwesenden Zeugen notieren — im Streitfall sehr wertvoll." },
+                { label: "Anwesende Zeugen", text: "Name und Kontaktdaten aller anwesenden Zeugen notieren, im Streitfall sehr wertvoll." },
               ]}
             />
           </div>
-
-          {/* 3 — Raumweise Zustandsbeschreibung */}
           <div
             className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
             style={{ borderLeft: "4px solid #0088CC" }}
@@ -277,8 +271,6 @@ export default function UebergabeprotokollPage() {
               ))}
             </div>
           </div>
-
-          {/* 4 — Zählerstände */}
           <div
             className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
             style={{ borderLeft: "4px solid #0088CC" }}
@@ -329,8 +321,6 @@ export default function UebergabeprotokollPage() {
               </p>
             </div>
           </div>
-
-          {/* 5 — Schlüsselübergabe */}
           <div
             className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
             style={{ borderLeft: "4px solid #0088CC" }}
@@ -347,8 +337,6 @@ export default function UebergabeprotokollPage() {
               ]}
             />
           </div>
-
-          {/* 6 — Mängel und Schäden (orange Info-Box) */}
           <div
             className="rounded-2xl border p-6"
             style={{ borderColor: "#FF770040", backgroundColor: "#FFF3E8" }}
@@ -359,7 +347,7 @@ export default function UebergabeprotokollPage() {
             <ul className="space-y-3">
               {[
                 { label: "Einzeln beschreiben", text: "Jeden Mangel separat dokumentieren: Wo genau? Was ist beschädigt? Wie groß ist der Schaden?" },
-                { label: "Fotos mit Zeitstempel", text: "Fotografieren Sie jeden Mangel — idealerweise mit aktiviertem Zeitstempel in der Kamera-App." },
+                { label: "Fotos mit Zeitstempel", text: "Fotografieren Sie jeden Mangel, idealerweise mit aktiviertem Zeitstempel in der Kamera-App." },
                 { label: "Bestehend vs. neu", text: "Kennzeichnen Sie klar, ob ein Mangel bereits bei Einzug vorhanden war oder neu entstanden ist." },
                 { label: "Bei Streit", text: "Protokoll nicht unterschreiben, wenn Sie mit der Darstellung nicht einverstanden sind. Im Zweifel den Mieterschutzbund kontaktieren." },
               ].map((item) => (
@@ -387,8 +375,6 @@ export default function UebergabeprotokollPage() {
               ))}
             </ul>
           </div>
-
-          {/* 7 — Unterschriften-Block */}
           <div
             className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
             style={{ borderLeft: "4px solid #0088CC" }}
@@ -414,21 +400,17 @@ export default function UebergabeprotokollPage() {
               </p>
             </div>
           </div>
-
-          {/* 8 — FAQ */}
           <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
             <h2 className="mb-4 text-lg font-bold text-[#0D2137]">
               Häufige Fragen zum Übergabeprotokoll
             </h2>
             <FaqAccordion items={UEBERGABEPROTOKOLL_FAQS} />
           </div>
-
-          {/* 9 — CTA */}
           <div className="rounded-2xl p-6 text-center" style={{ backgroundColor: "#EBF6FD" }}>
             <p className="mb-4 font-bold text-[#0D2137]">Umzugskosten berechnen</p>
             <p className="mb-5 text-sm text-[#5A7A8A]">
               Was kostet Ihr Umzug mit Profis? Unser Rechner zeigt realistische
-              Kosten — ohne Datenweitergabe an Umzugsfirmen.
+              Kosten, ohne Datenweitergabe an Umzugsfirmen.
             </p>
             <Link
               href="/rechner/"

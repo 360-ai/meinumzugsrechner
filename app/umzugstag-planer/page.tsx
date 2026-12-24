@@ -8,9 +8,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 const PAGE_TITLE =
-  "Umzugstag-Planer: Ablauf & Zeitplan am Umzugstag — kostenlose Checkliste | meinumzugsrechner.de";
+  "Umzugstag-Planer: Ablauf & Zeitplan am Umzugstag";
 const PAGE_DESC =
-  "Wie plane ich meinen Umzugstag? Interaktiver Zeitplan mit Aufgabenliste zum Abhaken — von morgens bis abends alles im Griff. Kostenlos und ohne Anmeldung.";
+  "Wie plane ich meinen Umzugstag? Interaktiver Zeitplan mit Aufgabenliste zum Abhaken, von morgens bis abends alles im Griff. Kostenlos und ohne Anmeldung.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -68,7 +68,7 @@ export default function UmzugstagPlanerPage() {
               Umzugstag-Planer
             </h1>
             <p className="mx-auto mt-2 max-w-lg text-sm text-white/70">
-              Planen Sie den Ablauf Ihres Umzugstags — mit realistischen
+              Planen Sie den Ablauf Ihres Umzugstags, mit realistischen
               Zeitschätzungen und interaktiver Aufgabenliste zum Abhaken.
             </p>
           </div>
@@ -87,7 +87,7 @@ export default function UmzugstagPlanerPage() {
             <span className="text-[#5A7A8A]">
               Drucken Sie diese Seite am Vorabend aus (Strg+P) oder lassen Sie
               sie auf dem Handy offen. So behalten Sie am Umzugstag den
-              Überblick. Die Zeiten sind Richtwerte — passen Sie diese an
+              Überblick. Die Zeiten sind Richtwerte. Passen Sie diese an
               Ihre Situation an.
             </span>
           </div>

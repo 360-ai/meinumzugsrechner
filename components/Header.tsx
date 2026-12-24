@@ -16,10 +16,12 @@ const NAV_STRUCTURE: NavEntry[] = [
       { href: "/rechner/", label: "Umzugskosten-Rechner" },
       { href: "/umzugskosten/", label: "Kosten nach Stadt" },
       { href: "/so-rechnen-wir/", label: "So rechnen wir" },
+      { href: "/vergleich/", label: "Selbst oder Firma?" },
       { href: "/kartonrechner/", label: "Kartonrechner" },
       { href: "/lkw-rechner/", label: "LKW-Rechner" },
       { href: "/umzugstag-planer/", label: "Umzugstag-Planer" },
-      { href: "/entruempelungsrechner/", label: "Entrümpelungs-Rechner" },
+      { href: "/entruempelungsrechner/", label: "Entrümpelungsrechner" },
+      { href: "/firmenumzug/", label: "Kosten Firmenumzug" },
     ],
   },
   {
@@ -163,7 +165,7 @@ export function Header() {
         <Link href="/" className="flex items-center gap-2 min-w-0">
           <Image
             src="/logo.webp"
-            alt="meinumzugsrechner.de — Logo und Umzugs-Maskottchen"
+            alt="meinumzugsrechner.de"
             width={44}
             height={44}
             className="flex-shrink-0 object-contain"
@@ -188,7 +190,8 @@ export function Header() {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="md:hidden ml-1 p-2 rounded-md hover:bg-slate-100 transition-colors"
-            aria-label="Menü öffnen"
+            aria-label={mobileOpen ? "Menü schließen" : "Menü öffnen"}
+            aria-expanded={mobileOpen}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-5 h-5 text-[#0D2137]">
               {mobileOpen ? (
@@ -220,7 +223,7 @@ export function Header() {
                     onClick={() => setMobileOpen(false)}
                     className="text-sm font-semibold text-[#0D2137] hover:text-[#0088CC]"
                   >
-                    {entry.label} — Übersicht
+                    {entry.label}: Übersicht
                   </Link>
                   {hasGroups ? (
                     entry.groups!.map((group) => (

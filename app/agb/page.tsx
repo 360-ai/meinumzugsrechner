@@ -2,7 +2,7 @@ import { pageCanonical } from "@/lib/site";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "AGB | meinumzugsrechner.de",
+  title: "AGB",
   description:
     "Allgemeine Geschäftsbedingungen für die Nutzung des Umzugskosten-Rechners und zugehöriger Dienste.",
   ...pageCanonical("/agb/"),
@@ -30,7 +30,7 @@ export default function AgbPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 pb-16 pt-10 sm:px-6">
       <h1 className="mb-1 text-3xl font-bold text-[#0D2137]">Allgemeine Geschäftsbedingungen</h1>
-      <p className="mb-8 text-sm text-slate-400">Stand: April 2026 · Entwurf, juristische Prüfung empfohlen.</p>
+      <p className="mb-8 text-sm text-slate-400">Stand: Dezember 2026</p>
 
       <div className="space-y-4">
         <Section num="1" title="Leistungsgegenstand">
@@ -61,7 +61,7 @@ export default function AgbPage() {
         <Section num="4" title="Kostenlosigkeit / Finanzierung">
           <p>
             Die Nutzung des Rechners ist für Sie kostenlos. Die Website finanziert sich durch
-            Werbeeinblendungen (Google AdSense) und Affiliate-Links (Amazon Partnerprogramm). Durch die
+            Affiliate-Links (Amazon Partnerprogramm) und gekennzeichnete Partnerlinks. Durch die
             Nutzung entstehen Ihnen keine Kosten.
           </p>
         </Section>

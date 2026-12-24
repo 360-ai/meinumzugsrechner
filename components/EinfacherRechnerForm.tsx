@@ -7,8 +7,9 @@ import { getDefaultForm, STORAGE_KEY } from "@/lib/form-defaults";
 import { sanitizeUmzugForm } from "@/lib/form-sanitize";
 import { MAX_ROOM_SELECTION } from "@/lib/move-logistics";
 import type { BundeslandCode, HaushaltGroesse, UmzugFormData } from "@/lib/types";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useMemo, useState } from "react";
+import { useState } from "react";
 
 const BUNDESLAENDER: { value: BundeslandCode; label: string }[] = [
   { value: "BW", label: "Baden-Württemberg" },
@@ -29,195 +30,157 @@ const BUNDESLAENDER: { value: BundeslandCode; label: string }[] = [
   { value: "TH", label: "Thüringen" },
 ];
 
-const HAUSHALT_OPTIONS: { value: HaushaltGroesse; label: string; hint: string }[] = [
-  { value: "1", label: "1 Person", hint: "kleiner Haushalt, ca. 20-40 Kartons" },
-  { value: "2", label: "2 Personen", hint: "Paar-Haushalt, ca. 40-70 Kartons" },
-  { value: "3_4", label: "3-4 Personen", hint: "Familie, ca. 70-110 Kartons" },
-  { value: "5plus", label: "5+ Personen", hint: "großer Haushalt, oft 110+ Kartons" },
+const HAUSHALT_OPTIONS: { value: HaushaltGroesse; label: string }[] = [
+  { value: "1", label: "1 Person" },
+  { value: "2", label: "2 Personen" },
+  { value: "3_4", label: "3 bis 4 Personen" },
+  { value: "5plus", label: "5 oder mehr Personen" },
 ];
 
-export function EinfacherRechnerForm() {
+const ZIMMER_OPTIONS = Array.from({ length: MAX_ROOM_SELECTION }, (_, i) => i + 1);
+
+const LABEL = "block text-sm font-bold text-[#0D2137]";
+const FIELD =
+  "mt-1 h-12 w-full rounded-lg border border-slate-300 bg-white px-3 text-base text-[#0D2137] focus:border-[#0088CC] focus:outline-none focus:ring-2 focus:ring-[#0088CC]/30";
+
+export function EinfacherRechnerForm({ headingLevel: Heading = "h2" }: { headingLevel?: "h2" | "h3" }) {
   const router = useRouter();
   const trackInteraction = useCalculatorTracking("quick");
   const [bundesland, setBundesland] = useState<BundeslandCode>("HE");
-  const [wohnflaeche, setWohnflaeche] = useState(70);
+  // Zahlenfelder als Text halten, damit sie sich leeren und neu tippen lassen.
+  const [wohnflaeche, setWohnflaeche] = useState("70");
   const [zimmer, setZimmer] = useState(3);
   const [haushaltGroesse, setHaushaltGroesse] = useState<HaushaltGroesse>("2");
-  const [km, setKm] = useState(50);
-  const [agb, setAgb] = useState(false);
+  const [km, setKm] = useState("50");
   const [err, setErr] = useState<string | null>(null);
 
-  const zimmerOptions = useMemo(() => Array.from({ length: MAX_ROOM_SELECTION }, (_, i) => i + 1), []);
+  const fail = (message: string) => {
+    trackCalculatorEvent("calculator_validation_error", "quick");
+    setErr(message);
+  };
 
-  const submit = useCallback(() => {
+  const submit = () => {
     setErr(null);
-    if (!agb) {
-      trackCalculatorEvent("calculator_validation_error", "quick");
-      setErr("Bitte die AGB und Datenschutzhinweise bestätigen.");
-      return;
+    const area = wohnflaeche.trim() === "" ? NaN : Number(wohnflaeche);
+    const distance = km.trim() === "" ? NaN : Number(km);
+    if (!Number.isFinite(area) || area < 10 || area > 500) {
+      return fail("Bitte eine Wohnfläche zwischen 10 und 500 m² angeben.");
     }
-    if (!Number.isFinite(wohnflaeche) || wohnflaeche < 10 || wohnflaeche > 500) {
-      trackCalculatorEvent("calculator_validation_error", "quick");
-      setErr("Bitte eine Wohnfläche zwischen 10 und 500 m² angeben.");
-      return;
-    }
-    if (!Number.isFinite(km) || km < 0 || km > 2000) {
-      trackCalculatorEvent("calculator_validation_error", "quick");
-      setErr("Bitte eine Entfernung zwischen 0 und 2.000 km angeben.");
-      return;
+    if (!Number.isFinite(distance) || distance < 0 || distance > 2000) {
+      return fail("Bitte eine Entfernung zwischen 0 und 2.000 km angeben.");
     }
 
     const base = getDefaultForm();
     const form: UmzugFormData = {
       ...base,
-      buildingA: {
-        ...base.buildingA,
-        bundesland,
-        landkreisAgs: "00000",
-      },
-      buildingB: {
-        ...base.buildingB,
-        bundesland,
-        gleicheStadt: false,
-        landkreisAgs: "00000",
-      },
-      distance: {
-        ...base.distance,
-        km,
-      },
+      buildingA: { ...base.buildingA, bundesland, landkreisAgs: "00000" },
+      buildingB: { ...base.buildingB, bundesland, gleicheStadt: false, landkreisAgs: "00000" },
+      distance: { ...base.distance, km: distance },
       summary: {
         nutzungsart: "privat",
         agbAccepted: true,
-        quickEstimate: { wohnflaecheM2: wohnflaeche, zimmer, haushaltGroesse },
+        quickEstimate: { wohnflaecheM2: area, zimmer, haushaltGroesse },
       },
     };
 
-    const clean = sanitizeUmzugForm(form);
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitizeUmzugForm(form)));
     } catch {
-      setErr("Speichern im Browser fehlgeschlagen.");
+      setErr("Ihr Browser blockiert die lokale Speicherung. Bitte erlauben Sie sie und versuchen Sie es erneut.");
       return;
     }
     trackCalculatorEvent("calculator_submit", "quick");
     router.push("/ergebnis/");
-  }, [agb, bundesland, haushaltGroesse, km, wohnflaeche, zimmer, router]);
+  };
 
   return (
-    <div onChangeCapture={() => trackInteraction()} onClickCapture={(event) => { if ((event.target as Element).closest("button")) trackInteraction(); }} className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-      <h2 className="text-lg font-bold text-[#0D2137]">Schnell schätzen</h2>
-      <p className="mt-1 text-sm text-[#5A7A8A]">
-        Vorläufige Modellschätzung aus Wohnfläche, Zimmerzahl, Haushaltsgröße, Bundesland und Entfernung. Keine geprüften aktuellen Marktpreise. Für Angebote mit
-        detaillierter Möbelliste nutzen Sie die{" "}
-        <a href="/rechner/?mode=detail" className="font-medium text-[#0088CC] hover:underline">
-          detaillierte Kalkulation
-        </a>
-        .
-      </p>
+    <form
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault();
+        submit();
+      }}
+      onChangeCapture={() => trackInteraction()}
+      className="rounded-2xl border border-slate-100 bg-white p-5 text-left shadow-sm sm:p-6"
+    >
+      <Heading className="text-lg font-bold text-[#0D2137]">Umzugskosten schnell schätzen</Heading>
 
-      <div className="mt-6 space-y-4">
-        <label className="block">
-          <span className="text-sm font-medium text-[#0D2137]">Bundesland (Region für Preisfaktor)</span>
-          <select
-            value={bundesland}
-            onChange={(e) => setBundesland(e.target.value as BundeslandCode)}
-            className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
-          >
-            {BUNDESLAENDER.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <label className="block">
-          <span className="text-sm font-medium text-[#0D2137]">Wohnfläche (m²)</span>
+      <div className="mt-4 grid grid-cols-2 gap-4">
+        <label className={LABEL}>
+          Wohnfläche (m²)
           <input
             type="number"
+            inputMode="numeric"
             min={10}
             max={500}
             value={wohnflaeche}
-            onChange={(e) => setWohnflaeche(Number(e.target.value))}
-            className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+            onChange={(e) => setWohnflaeche(e.target.value)}
+            className={FIELD}
           />
         </label>
 
-        <label className="block">
-          <span className="text-sm font-medium text-[#0D2137]">Anzahl Zimmer</span>
-          <select
-            value={zimmer}
-            onChange={(e) => setZimmer(Number(e.target.value))}
-            className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
-          >
-            {zimmerOptions.map((z) => (
-              <option key={z} value={z}>
-                {z} Zimmer
-              </option>
+        <label className={LABEL}>
+          Zimmer
+          <select value={zimmer} onChange={(e) => setZimmer(Number(e.target.value))} className={FIELD}>
+            {ZIMMER_OPTIONS.map((z) => (
+              <option key={z} value={z}>{z}</option>
             ))}
           </select>
         </label>
 
-        <label className="block">
-          <span className="text-sm font-medium text-[#0D2137]">Haushaltsgröße</span>
-          <select
-            value={haushaltGroesse}
-            onChange={(e) => setHaushaltGroesse(e.target.value as HaushaltGroesse)}
-            className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
-          >
-            {HAUSHALT_OPTIONS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-          <span className="mt-1 block text-xs text-[#5A7A8A]">
-            {HAUSHALT_OPTIONS.find((o) => o.value === haushaltGroesse)?.hint}
-          </span>
-        </label>
-
-        <label className="block">
-          <span className="text-sm font-medium text-[#0D2137]">Entfernung (km)</span>
+        <label className={LABEL}>
+          Entfernung (km)
           <input
             type="number"
+            inputMode="numeric"
             min={0}
             max={2000}
             value={km}
-            onChange={(e) => setKm(Number(e.target.value))}
-            className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+            onChange={(e) => setKm(e.target.value)}
+            className={FIELD}
           />
         </label>
 
-        <label className="flex items-start gap-2 cursor-pointer">
-          <input
-            type="checkbox"
-            checked={agb}
-            onChange={(e) => setAgb(e.target.checked)}
-            className="mt-1 h-4 w-4 rounded border-slate-300"
-          />
-          <span className="text-sm text-[#5A7A8A]">
-            Ich habe die{" "}
-            <a href="/agb/" className="text-[#0088CC] hover:underline">
-              AGB
-            </a>{" "}
-            und die{" "}
-            <a href="/datenschutz/" className="text-[#0088CC] hover:underline">
-              Datenschutzerklärung
-            </a>{" "}
-            gelesen und akzeptiere diese.
-          </span>
+        <label className={LABEL}>
+          Haushalt
+          <select
+            value={haushaltGroesse}
+            onChange={(e) => setHaushaltGroesse(e.target.value as HaushaltGroesse)}
+            className={FIELD}
+          >
+            {HAUSHALT_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>{o.label}</option>
+            ))}
+          </select>
         </label>
 
-        {err && <p className="text-sm text-red-600">{err}</p>}
-
-        <button
-          type="button"
-          onClick={submit}
-          className="w-full rounded-full bg-accent px-6 py-3 text-sm font-bold text-white transition-opacity hover:opacity-95"
-        >
-          Preiskorridor berechnen
-        </button>
+        <label className={`${LABEL} col-span-2`}>
+          Bundesland (Auszug)
+          <select
+            value={bundesland}
+            onChange={(e) => setBundesland(e.target.value as BundeslandCode)}
+            className={FIELD}
+          >
+            {BUNDESLAENDER.map((o) => (
+              <option key={o.value} value={o.value}>{o.label}</option>
+            ))}
+          </select>
+        </label>
       </div>
-    </div>
+
+      {err && <p role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-800">{err}</p>}
+
+      <button
+        type="submit"
+        className="mt-5 h-12 w-full rounded-full bg-[#FFCC00] px-6 text-base font-bold text-[#0D2137] transition-transform hover:scale-[1.02]"
+      >
+        Preisrahmen anzeigen
+      </button>
+      <p className="mt-3 text-xs leading-relaxed text-[#5A7A8A]">
+        Kostenlos und unverbindlich. Die Berechnung läuft in Ihrem Browser. Es gelten unsere{" "}
+        <Link href="/agb/" className="text-[#0088CC] underline">Nutzungsbedingungen</Link> und die{" "}
+        <Link href="/datenschutz/" className="text-[#0088CC] underline">Datenschutzhinweise</Link>.
+      </p>
+    </form>
   );
 }

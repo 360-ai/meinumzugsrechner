@@ -18,7 +18,7 @@ export function VergleichClient(){
  return <div className="space-y-8">
  <section className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
  <h2 className="text-lg font-bold text-[#0D2137]">Mit Ihren eigenen Preisen vergleichen</h2>
- <p className="mt-2 text-sm leading-relaxed text-[#5A7A8A]">Tragen Sie die Gesamtkosten inklusive Umsatzsteuer aus Ihren Angeboten oder Ihrer Planung ein. Keine automatisch angenommenen Marktpreise. Wenn ein Posten entfällt, geben Sie bewusst 0 ein.</p>
+ <p className="mt-2 text-sm leading-relaxed text-[#5A7A8A]">Tragen Sie die Gesamtkosten inklusive Umsatzsteuer aus Ihren Angeboten oder Ihrer Planung ein. Wenn ein Posten entfällt, geben Sie bewusst 0 ein.</p>
  <div className="mt-6 space-y-5">{FIELDS.map(field=><div key={field.key}>
  <label htmlFor={'budget-'+field.key} className="block text-sm font-bold text-[#0D2137]">{field.label} (Euro)</label>
  <p id={'hint-'+field.key} className="mt-1 text-xs text-[#5A7A8A]">{field.hint}</p>
@@ -41,6 +41,6 @@ export function VergleichClient(){
  <section className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"><h2 className="mb-3 text-lg font-bold text-[#0D2137]">Neben dem Geldbetrag prüfen</h2>
  <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#5A7A8A]"><li>Reichen Fahrzeugvolumen und Nutzlast für die geplanten Fahrten?</li><li>Sind Helfer, Zugänge und Zeitfenster verbindlich geklärt?</li><li>Welche Schäden sind abgesichert, welche Selbstbeteiligung bleibt?</li><li>Welche Arbeiten übernehmen Sie selbst, welche enthält das Firmenangebot?</li></ul>
  <Link href="/lkw-rechner/" className="mt-4 inline-block text-sm text-[#0088CC] hover:underline">Fahrzeugbedarf überschlagen</Link></section>
- <section className="rounded-2xl bg-[#EBF6FD] p-6"><h2 className="font-bold text-[#0D2137]">Noch kein Firmenangebot?</h2><p className="mt-2 text-sm text-[#5A7A8A]">Der Umzugsrechner liefert eine vorläufige Modellschätzung und hilft bei der Vorbereitung Ihrer Anfrage.</p><Link href="/rechner/" className="mt-4 inline-flex rounded-full bg-[#FFCC00] px-8 py-3 font-bold text-[#0D2137]">Zum Umzugskosten-Rechner</Link></section>
+ <section className="rounded-2xl bg-[#EBF6FD] p-6"><h2 className="font-bold text-[#0D2137]">Noch kein Firmenangebot?</h2><p className="mt-2 text-sm text-[#5A7A8A]">Der Umzugsrechner zeigt einen Preisrahmen und hilft bei der Vorbereitung Ihrer Anfrage.</p><Link href="/rechner/" className="mt-4 inline-flex rounded-full bg-[#FFCC00] px-8 py-3 font-bold text-[#0D2137]">Zum Umzugskosten-Rechner</Link></section>
  </div>;
 }

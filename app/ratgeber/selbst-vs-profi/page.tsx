@@ -10,7 +10,7 @@ import type { GuideSection } from "@/lib/generateGuidePdf";
 const TITLE="Selbst umziehen oder Umzugsfirma beauftragen?";
 const DESC="Eigenregie und Umzugsfirma vergleichen: eigene Kosten erfassen, Leistungsumfang abstimmen und Zeit, Haftung sowie Organisation getrennt beurteilen.";
 const PATH="/ratgeber/selbst-vs-profi/";
-export const metadata:Metadata={title:TITLE+' | meinumzugsrechner.de',description:DESC,...pageCanonical(PATH),openGraph:{title:TITLE,description:DESC,url:PATH,type:'article'}};
+export const metadata:Metadata={title:TITLE+'',description:DESC,...pageCanonical(PATH),openGraph:{title:TITLE,description:DESC,url:PATH,type:'article'}};
 const sections:GuideSection[]=[
   {
     "heading": "Was Sie miteinander vergleichen sollten",

@@ -48,7 +48,7 @@ test("same-city export keeps the target building access and shares only location
   form.buildingB.aufzug = "nein";
   form.buildingB.parkentfernung = "50plus";
   const lines = getExportSections(form)[0].lines;
-  const target = lines.slice(lines.indexOf("Gebäude B / Einzug")).join("\n");
+  const target = lines.slice(lines.indexOf("Einzug")).join("\n");
   assert.match(target, /Ort: Frankenberg/);
   assert.match(target, /Etage: 4\. OG/);
   assert.match(target, /Aufzug: Nein/);

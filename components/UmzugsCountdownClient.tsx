@@ -58,7 +58,7 @@ const PHASES: Phase[] = [
   {
     num: 4,
     title: "Phase 4: Die finale Vorbereitung",
-    subtitle: "1–2 Tage vorher",
+    subtitle: "1 bis 2 Tage vorher",
     color: "#FF7700",
     items: [
       { id: "p4-namensschilder", label: "Präsenz zeigen", text: "Neue Namensschilder an Briefkasten und Klingel montieren." },
@@ -121,8 +121,8 @@ export function UmzugsCountdownClient() {
         style={{ borderLeft: "4px solid #0088CC" }}
       >
         <p className="text-sm text-[#5A7A8A] leading-relaxed">
-          Strategische Umzugsplanung in 5 Phasen — von der ersten Entscheidung bis zum letzten Schlüssel.
-          Hake erledigte Punkte ab — dein Fortschritt wird gespeichert.
+          Strategische Umzugsplanung in 5 Phasen, von der ersten Entscheidung bis zum letzten Schlüssel.
+          Haken Sie erledigte Punkte ab. Ihr Fortschritt wird gespeichert.
         </p>
       </div>
 
@@ -130,7 +130,7 @@ export function UmzugsCountdownClient() {
       {mounted && (
         <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-bold text-[#0D2137]">Dein Fortschritt</span>
+            <span className="text-sm font-bold text-[#0D2137]">Ihr Fortschritt</span>
             <span
               className="text-sm font-bold"
               style={{ color: pct === 100 ? "#22c55e" : "#0088CC" }}
@@ -149,7 +149,7 @@ export function UmzugsCountdownClient() {
           </div>
           {pct === 100 && (
             <p className="mt-2 text-sm font-medium text-green-600">
-              Alles erledigt — viel Erfolg beim Umzug!
+              Alles erledigt, viel Erfolg beim Umzug!
             </p>
           )}
         </div>

@@ -6,14 +6,11 @@ export type CityData = {
   bundesland: BundeslandCode;
   bundeslandName: string;
   einwohner: string;
-  besonderheiten: string[];
-  preishinweis: string;
-  halteverbotKosten: string;
-  /** km für Lokal-Beispiel */
-  lokalKm: number;
-  /** km für Langstrecken-Beispiel */
-  fernKm: number;
-  fernZiel: string;
+  /** Stadtmitte, Grundlage für geschätzte Entfernungen und Nachbarstädte */
+  lat: number;
+  lon: number;
+  /** Praktische Hinweise zu Zufahrt, Bebauung und Verkehr. Keine Preisaussagen ohne Beleg. */
+  hinweise: string[];
 };
 
 export const CITIES: CityData[] = [
@@ -23,18 +20,13 @@ export const CITIES: CityData[] = [
     bundesland: "NW",
     bundeslandName: "Nordrhein-Westfalen",
     einwohner: "ca. 250.000",
-    besonderheiten: [
-      "Grenzstadt zu Belgien und den Niederlanden — viele internationale Umzüge",
-      "RWTH Aachen sorgt für eine der höchsten Studierenden-Umzugsfrequenzen Deutschlands",
-      "Historische Altstadt mit engen Gassen und Zugangsbeschränkungen",
-      "Moderate Mietpreise im NRW-Vergleich",
+    lat: 50.776,
+    lon: 6.084,
+    hinweise: [
+      "Enge Gassen und beschränkte Zufahrten in der historischen Altstadt. Halteplatz vorab klären.",
+      "Rund um den Semesterwechsel im April und Oktober ziehen viele Studierende der RWTH und FH um.",
+      "Bei Umzügen aus oder nach Belgien und den Niederlanden zuerst klären, ob die Firma grenzüberschreitend fährt.",
     ],
-    preishinweis:
-      "Aachen liegt preislich im unteren NRW-Mittelfeld. Die starke Studierenden-Nachfrage sorgt für guten Wettbewerb unter Umzugsfirmen.",
-    halteverbotKosten: "80–180 €",
-    lokalKm: 12,
-    fernKm: 590,
-    fernZiel: "Berlin",
   },
   {
     slug: "augsburg",
@@ -42,56 +34,41 @@ export const CITIES: CityData[] = [
     bundesland: "BY",
     bundeslandName: "Bayern",
     einwohner: "ca. 300.000",
-    besonderheiten: [
-      "Universitätsstadt mit vielen Studierenden-Umzügen",
-      "Günstigere Alternative zu München bei bayerischem Regionalfaktor",
-      "Viele Altbauwohnungen in der Innenstadt",
-      "Gute Autobahnanbindung über die A8",
+    lat: 48.371,
+    lon: 10.898,
+    hinweise: [
+      "In der Altstadt sind viele Straßen schmal. Prüfen Sie, wo ein Umzugswagen stehen kann.",
+      "Die A8 verbindet Augsburg direkt mit München und Ulm.",
+      "Zum Semesterstart sind Transporter und Helfer stärker gefragt.",
     ],
-    preishinweis:
-      "Augsburg ist deutlich günstiger als München, profitiert aber von der guten Infrastruktur und Anbindung im bayerischen Raum.",
-    halteverbotKosten: "100–200 €",
-    lokalKm: 15,
-    fernKm: 550,
-    fernZiel: "Hamburg",
   },
   {
     slug: "berlin",
     name: "Berlin",
     bundesland: "BE",
     bundeslandName: "Berlin",
-    einwohner: "3,7 Mio.",
-    besonderheiten: [
-      "Hoher Altbau-Anteil mit engen Treppenhäusern",
-      "Halteverbotszonen oft Pflicht in Innenstadtbezirken",
-      "Hinterhöfe und Seitenflügel erschweren den Zugang",
-      "Parkplatzsituation in Friedrichshain, Kreuzberg, Neukölln besonders angespannt",
+    einwohner: "ca. 3,7 Mio.",
+    lat: 52.520,
+    lon: 13.405,
+    hinweise: [
+      "Viele Altbauten haben Hinterhäuser und Seitenflügel. Laufwege über den Hof früh mit angeben.",
+      "In dicht beparkten Kiezen ist eine Halteverbotszone oft sinnvoll.",
+      "Auch innerhalb Berlins können 30 Kilometer zusammenkommen. Geben Sie die echte Fahrstrecke ein.",
     ],
-    preishinweis:
-      "Berlin liegt preislich im oberen Mittelfeld. Altbau-Zuschläge und lange Laufwege treiben die Kosten häufig über den reinen Volumen-Richtwert.",
-    halteverbotKosten: "ab ca. 68 €",
-    lokalKm: 25,
-    fernKm: 600,
-    fernZiel: "München",
   },
   {
     slug: "bielefeld",
     name: "Bielefeld",
     bundesland: "NW",
     bundeslandName: "Nordrhein-Westfalen",
-    einwohner: "ca. 340.000",
-    besonderheiten: [
-      "Kompakte Stadtstruktur mit kurzen Wegen",
-      "Nähe zum Teutoburger Wald",
-      "Moderate Mietpreise im NRW-Vergleich",
-      "Gute Erreichbarkeit über die A2",
+    einwohner: "ca. 335.000",
+    lat: 52.030,
+    lon: 8.532,
+    hinweise: [
+      "Am Teutoburger Wald gibt es Hanglagen. Steigung und Zufahrt vorab prüfen.",
+      "Über die A2 und A33 ist die Stadt gut an Fernstrecken angebunden.",
+      "Zum Semesterstart sind Transporter stärker gefragt.",
     ],
-    preishinweis:
-      "Bielefeld bietet moderate Umzugspreise im NRW-Vergleich, die kompakte Stadtstruktur hält die Lokalumzugskosten niedrig.",
-    halteverbotKosten: "80–180 €",
-    lokalKm: 12,
-    fernKm: 450,
-    fernZiel: "München",
   },
   {
     slug: "bochum",
@@ -99,18 +76,13 @@ export const CITIES: CityData[] = [
     bundesland: "NW",
     bundeslandName: "Nordrhein-Westfalen",
     einwohner: "ca. 365.000",
-    besonderheiten: [
-      "Ruhrgebiet-Zentrum mit dichtem Netz an Umzugsfirmen",
-      "Viele Zechengeländer wurden zu Wohnquartieren umgewandelt",
-      "Ruhr-Universität sorgt für regelmäßige Studierenden-Umzüge",
-      "Kurze Wege zu Dortmund, Essen und Gelsenkirchen",
+    lat: 51.482,
+    lon: 7.216,
+    hinweise: [
+      "Viele Mehrfamilienhäuser haben keinen Aufzug. Die Etage beeinflusst den Aufwand deutlich.",
+      "Wege nach Essen, Dortmund und Gelsenkirchen sind kurz. Der Berufsverkehr auf der A40 kostet trotzdem Zeit.",
+      "Rund um die Ruhr-Universität ziehen im April und Oktober viele Studierende um.",
     ],
-    preishinweis:
-      "Bochum bietet typische Ruhrgebiet-Preise im moderaten Bereich, leicht unter dem Bundesdurchschnitt.",
-    halteverbotKosten: "80–170 €",
-    lokalKm: 12,
-    fernKm: 520,
-    fernZiel: "Berlin",
   },
   {
     slug: "bonn",
@@ -118,18 +90,13 @@ export const CITIES: CityData[] = [
     bundesland: "NW",
     bundeslandName: "Nordrhein-Westfalen",
     einwohner: "ca. 335.000",
-    besonderheiten: [
-      "Ehemalige Bundeshauptstadt mit vielen Bundesbehörden",
-      "Rhein-Nähe beeinflusst Routenplanung",
-      "Parkplatzsituation in der Südstadt besonders schwierig",
-      "Hoher Anteil an berufsbedingten Umzügen",
+    lat: 50.737,
+    lon: 7.098,
+    hinweise: [
+      "In der Südstadt stehen viele Gründerzeithäuser, Parkraum ist dort knapp.",
+      "Bei Umzügen über den Rhein die Brücken und den Berufsverkehr einplanen.",
+      "Bei beruflichem Anlass können Umzugskosten steuerlich relevant sein.",
     ],
-    preishinweis:
-      "Bonn liegt durch die Bundesbehörden-Nachfrage leicht über dem NRW-Durchschnitt, besonders in der Südstadt und Bad Godesberg.",
-    halteverbotKosten: "100–220 €",
-    lokalKm: 15,
-    fernKm: 580,
-    fernZiel: "Berlin",
   },
   {
     slug: "braunschweig",
@@ -137,132 +104,97 @@ export const CITIES: CityData[] = [
     bundesland: "NI",
     bundeslandName: "Niedersachsen",
     einwohner: "ca. 250.000",
-    besonderheiten: [
-      "TU Braunschweig sorgt für viele Studierenden-Umzüge",
-      "VW-Nähe bringt berufsbedingte Umzüge",
-      "Vergleichsweise günstige Mieten",
-      "Viele Neubaugebiete am Stadtrand",
+    lat: 52.269,
+    lon: 10.521,
+    hinweise: [
+      "Im Östlichen Ringgebiet stehen viele Altbauten mit Treppenhaus ohne Aufzug.",
+      "A2 und A39 liegen nah und erleichtern Fernumzüge.",
+      "Zum Semesterstart der TU sind Transporter stärker gefragt.",
     ],
-    preishinweis:
-      "Braunschweig bietet günstige Umzugspreise im niedersächsischen Mittelfeld mit guter Verfügbarkeit lokaler Anbieter.",
-    halteverbotKosten: "80–170 €",
-    lokalKm: 12,
-    fernKm: 500,
-    fernZiel: "München",
   },
   {
     slug: "bremen",
     name: "Bremen",
     bundesland: "HB",
     bundeslandName: "Bremen",
-    einwohner: "570.000",
-    besonderheiten: [
-      "Kompakte Stadtstruktur — kurze Wege",
-      "Schnoorviertel und Altstadt: enge Gassen",
-      "Gute Anbindung nach Hamburg und Hannover",
-      "Moderate Preise im norddeutschen Vergleich",
+    einwohner: "ca. 570.000",
+    lat: 53.079,
+    lon: 8.802,
+    hinweise: [
+      "Typische Altbremer Häuser sind schmal und haben oft steile Treppen.",
+      "Im Schnoor und in Teilen des Viertels kommt ein großer LKW kaum durch.",
+      "Nach Hamburg und Hannover führen direkte Autobahnen.",
     ],
-    preishinweis:
-      "Bremen liegt auf Bundesdurchschnitt. Die kurzen Stadtwege halten die Lokalumzugskosten oft im unteren Bereich.",
-    halteverbotKosten: "ab ca. 60 €",
-    lokalKm: 15,
-    fernKm: 400,
-    fernZiel: "München",
   },
   {
     slug: "chemnitz",
     name: "Chemnitz",
     bundesland: "SN",
     bundeslandName: "Sachsen",
-    einwohner: "ca. 250.000",
-    besonderheiten: [
-      "Kulturhauptstadt Europas 2025",
-      "Niedrigstes Mietniveau unter den deutschen Großstädten",
-      "Leerstand erleichtert die Wohnungssuche erheblich",
-      "Viele sanierte Altbauten zu günstigen Preisen",
+    einwohner: "ca. 245.000",
+    lat: 50.828,
+    lon: 12.921,
+    hinweise: [
+      "Auf dem Kaßberg stehen viele mehrstöckige Gründerzeithäuser.",
+      "In Plattenbauten sind Treppenläufe oft eng. Maße großer Möbel vorher prüfen.",
+      "A4 und A72 verbinden die Stadt mit Dresden, Leipzig und Erfurt.",
     ],
-    preishinweis:
-      "Chemnitz gehört zu den günstigsten Großstädten Deutschlands — sowohl bei Mieten als auch bei Umzugskosten.",
-    halteverbotKosten: "60–150 €",
-    lokalKm: 10,
-    fernKm: 500,
-    fernZiel: "Düsseldorf",
   },
   {
     slug: "darmstadt",
     name: "Darmstadt",
     bundesland: "HE",
     bundeslandName: "Hessen",
-    einwohner: "ca. 160.000",
-    besonderheiten: [
-      "Wissenschaftsstadt mit TU Darmstadt und ESA-Standort",
-      "Hohe Nachfrage durch Pendler ins Rhein-Main-Gebiet",
-      "Mietpreise deutlich über hessischem Durchschnitt",
-      "Gut ausgebautes Straßenbahnnetz erleichtert lokale Logistik",
+    einwohner: "ca. 165.000",
+    lat: 49.873,
+    lon: 8.651,
+    hinweise: [
+      "Im Martins- und Johannesviertel ist Parkraum knapp.",
+      "Der Berufsverkehr Richtung Frankfurt kann Fahrzeiten verlängern.",
+      "Zum Semesterstart sind Transporter stärker gefragt.",
     ],
-    preishinweis:
-      "Darmstadt liegt preislich im oberen hessischen Bereich — die Nähe zu Frankfurt und der angespannte Wohnungsmarkt treiben die Kosten.",
-    halteverbotKosten: "100–200 €",
-    lokalKm: 12,
-    fernKm: 560,
-    fernZiel: "Berlin",
   },
   {
     slug: "dortmund",
     name: "Dortmund",
     bundesland: "NW",
     bundeslandName: "Nordrhein-Westfalen",
-    einwohner: "590.000",
-    besonderheiten: [
-      "Vergleichsweise günstiges Preisniveau im Ruhrgebiet",
-      "Gute Autobahnanbindung für Fernumzüge",
-      "Viele Mehrfamilienhäuser ohne Aufzug",
-      "Kurze Wege zu Nachbarstädten (Essen, Bochum)",
+    einwohner: "ca. 595.000",
+    lat: 51.514,
+    lon: 7.465,
+    hinweise: [
+      "Im Kreuzviertel und in Teilen der Nordstadt stehen viele Altbauten ohne Aufzug.",
+      "An Heimspieltagen ist der Verkehr rund um das Stadion stark.",
+      "Mehrere Autobahnen erleichtern Fernumzüge.",
     ],
-    preishinweis:
-      "Das Ruhrgebiet bietet moderate Umzugspreise. Dortmund liegt leicht über dem Schnitt, aber deutlich unter München oder Hamburg.",
-    halteverbotKosten: "ab ca. 60 €",
-    lokalKm: 15,
-    fernKm: 500,
-    fernZiel: "Berlin",
   },
   {
     slug: "dresden",
     name: "Dresden",
     bundesland: "SN",
     bundeslandName: "Sachsen",
-    einwohner: "560.000",
-    besonderheiten: [
-      "Günstigstes Preisniveau unter den Großstädten",
-      "Viele sanierte Gründerzeit-Altbauten in der Neustadt",
-      "Elbhang-Lagen können Zufahrt erschweren",
-      "Guter Umzugsmarkt mit vielen lokalen Anbietern",
+    einwohner: "ca. 565.000",
+    lat: 51.050,
+    lon: 13.737,
+    hinweise: [
+      "In der Neustadt gibt es viele Gründerzeithäuser und wenig freie Parkplätze.",
+      "In Loschwitz und am Elbhang sind Straßen steil und schmal.",
+      "Bei Umzügen über die Elbe die Brücken im Berufsverkehr einplanen.",
     ],
-    preishinweis:
-      "Dresden profitiert vom sächsischen Preisvorteil (-5 %). Auch bei gehobener Ausstattung bleibt das Niveau moderat.",
-    halteverbotKosten: "ab ca. 50 €",
-    lokalKm: 15,
-    fernKm: 450,
-    fernZiel: "Frankfurt",
   },
   {
     slug: "duesseldorf",
     name: "Düsseldorf",
     bundesland: "NW",
     bundeslandName: "Nordrhein-Westfalen",
-    einwohner: "620.000",
-    besonderheiten: [
-      "Medienhafen und Altstadt — unterschiedliche Zugangssituationen",
-      "Gute Verfügbarkeit von Umzugsfirmen im Rheinland",
-      "Rheinüberquerung bei stadtübergreifenden Umzügen",
-      "Viele Pendler-Umzüge aus/nach Köln und dem Ruhrgebiet",
+    einwohner: "ca. 630.000",
+    lat: 51.228,
+    lon: 6.774,
+    hinweise: [
+      "In Bilk, Flingern und Pempelfort ist Parkraum knapp.",
+      "Bei Umzügen über den Rhein die Brücken im Berufsverkehr einplanen.",
+      "Bei großen Messen sind Straßen und Hotels stärker belegt.",
     ],
-    preishinweis:
-      "Düsseldorf liegt leicht über dem Bundesdurchschnitt. Die Nähe zu Köln und dem Ruhrgebiet sorgt für guten Preiswettbewerb.",
-    halteverbotKosten: "ab ca. 65 €",
-    lokalKm: 15,
-    fernKm: 550,
-    fernZiel: "München",
   },
   {
     slug: "duisburg",
@@ -270,18 +202,13 @@ export const CITIES: CityData[] = [
     bundesland: "NW",
     bundeslandName: "Nordrhein-Westfalen",
     einwohner: "ca. 500.000",
-    besonderheiten: [
-      "Europas größter Binnenhafen",
-      "Deutliches Nord-Süd-Gefälle bei Mietpreisen",
-      "Viele Altbauwohnungen in den südlichen Stadtteilen",
-      "Gute Autobahnanbindung im Ruhrgebiet",
+    lat: 51.434,
+    lon: 6.762,
+    hinweise: [
+      "Das Stadtgebiet zieht sich weit in Nord-Süd-Richtung. Geben Sie die echte Fahrstrecke ein.",
+      "Rheinbrücken und Autobahnbaustellen können Umwege verursachen.",
+      "Viele ältere Mehrfamilienhäuser haben keinen Aufzug.",
     ],
-    preishinweis:
-      "Duisburg bietet im Ruhrgebiet moderate Umzugspreise mit deutlichen Unterschieden je nach Stadtteil.",
-    halteverbotKosten: "100–200 €",
-    lokalKm: 15,
-    fernKm: 570,
-    fernZiel: "Berlin",
   },
   {
     slug: "erfurt",
@@ -289,94 +216,69 @@ export const CITIES: CityData[] = [
     bundesland: "TH",
     bundeslandName: "Thüringen",
     einwohner: "ca. 215.000",
-    besonderheiten: [
-      "Landeshauptstadt Thüringens",
-      "Historische Altstadt mit engen Gassen — Herausforderung für Umzugs-LKW",
-      "Moderate Mieten im mitteldeutschen Raum",
-      "Gute ICE-Anbindung durch zentrale Lage",
+    lat: 50.978,
+    lon: 11.029,
+    hinweise: [
+      "In der Altstadt gibt es enge Gassen und eingeschränkte Zufahrten.",
+      "A4 und A71 treffen sich bei Erfurt, das hilft bei Fernumzügen.",
+      "In Gründerzeithäusern der Brühler- und Andreasvorstadt fehlt oft ein Aufzug.",
     ],
-    preishinweis:
-      "Erfurt liegt preislich unter dem Bundesdurchschnitt und bietet besonders bei Lokalumzügen ein günstiges Niveau.",
-    halteverbotKosten: "70–160 €",
-    lokalKm: 10,
-    fernKm: 420,
-    fernZiel: "Hamburg",
   },
   {
     slug: "essen",
     name: "Essen",
     bundesland: "NW",
     bundeslandName: "Nordrhein-Westfalen",
-    einwohner: "580.000",
-    besonderheiten: [
-      "Ruhrgebiet-typisch: moderate Preise",
-      "Viele Umzüge innerhalb des Ruhrgebiets",
-      "Gute Autobahnanbindung (A40, A52)",
-      "Rüttenscheid und Südviertel: beliebte Altbau-Quartiere",
+    einwohner: "ca. 575.000",
+    lat: 51.456,
+    lon: 7.012,
+    hinweise: [
+      "In Rüttenscheid und im Südviertel ist Parkraum knapp.",
+      "Im Süden der Stadt gibt es Hanglagen Richtung Ruhr.",
+      "Der Berufsverkehr auf A40 und A52 kann Fahrzeiten verlängern.",
     ],
-    preishinweis:
-      "Essen bietet Ruhrgebiet-typische Preise, leicht über dem Bundesdurchschnitt aber deutlich unter den süddeutschen Großstädten.",
-    halteverbotKosten: "ab ca. 60 €",
-    lokalKm: 15,
-    fernKm: 500,
-    fernZiel: "Berlin",
   },
   {
     slug: "frankfurt",
     name: "Frankfurt am Main",
     bundesland: "HE",
     bundeslandName: "Hessen",
-    einwohner: "760.000",
-    besonderheiten: [
-      "Viele Hochhäuser und Bürokomplexe im Bankenviertel",
-      "Hoher Anteil an berufsbedingten Umzügen",
-      "Gute Autobahnanbindung verkürzt Fernumzüge",
-      "Nordend und Bornheim: enge Straßen, Altbau",
+    einwohner: "ca. 770.000",
+    lat: 50.110,
+    lon: 8.682,
+    hinweise: [
+      "Im Nordend, in Bornheim und Sachsenhausen sind Straßen oft eng zugeparkt.",
+      "In Wohnhochhäusern muss der Aufzug meist vorab reserviert werden.",
+      "Bei großen Messen und zum Berufsverkehr mehr Fahrzeit einplanen.",
     ],
-    preishinweis:
-      "Frankfurt liegt preislich auf Bundesdurchschnitt. Berufsbedingte Umzüge können steuerlich besonders vorteilhaft sein.",
-    halteverbotKosten: "ab ca. 70 €",
-    lokalKm: 20,
-    fernKm: 500,
-    fernZiel: "Berlin",
   },
   {
     slug: "freiburg",
-    name: "Freiburg",
+    name: "Freiburg im Breisgau",
     bundesland: "BW",
     bundeslandName: "Baden-Württemberg",
-    einwohner: "ca. 230.000",
-    besonderheiten: [
-      "Universitätsstadt mit hoher Umzugsfrequenz",
-      "Hohe Mietpreise für die Stadtgröße",
-      "Ökologisch orientierte Stadt mit autofreiem Vauban-Viertel",
-      "Begrenztes Parkplatzangebot in der Altstadt",
+    einwohner: "ca. 235.000",
+    lat: 47.999,
+    lon: 7.842,
+    hinweise: [
+      "Im Vauban sind viele Wohnstraßen autofrei oder nur kurz befahrbar.",
+      "Die Altstadt ist überwiegend Fußgängerzone. Zufahrt vorab klären.",
+      "Zum Semesterstart sind Transporter stärker gefragt.",
     ],
-    preishinweis:
-      "Freiburg liegt preislich über dem Durchschnitt vergleichbarer Städte — der angespannte Wohnungsmarkt treibt auch Umzugskosten.",
-    halteverbotKosten: "100–220 €",
-    lokalKm: 12,
-    fernKm: 650,
-    fernZiel: "Berlin",
   },
   {
     slug: "gelsenkirchen",
     name: "Gelsenkirchen",
     bundesland: "NW",
     bundeslandName: "Nordrhein-Westfalen",
-    einwohner: "ca. 260.000",
-    besonderheiten: [
-      "Schalke 04 Heimat — Spieltage beeinflussen Verkehrsplanung",
-      "Günstigstes Mietpreisniveau im Ruhrgebiet",
-      "Viele Plattenbauten in Buer und Erle mit breiten Zugängen",
-      "Strukturwandel bringt neue Wohnquartiere auf alten Industrieflächen",
+    einwohner: "ca. 265.000",
+    lat: 51.518,
+    lon: 7.086,
+    hinweise: [
+      "Viele Mehrfamilienhäuser haben keinen Aufzug.",
+      "An Heimspieltagen ist der Verkehr rund um die Arena stark.",
+      "A2, A40 und A42 erleichtern Umzüge in die Nachbarstädte.",
     ],
-    preishinweis:
-      "Gelsenkirchen gehört zu den günstigsten NRW-Städten beim Umzug — guter Wettbewerb und niedrige Mietpreise halten die Kosten im Rahmen.",
-    halteverbotKosten: "70–160 €",
-    lokalKm: 10,
-    fernKm: 510,
-    fernZiel: "Berlin",
   },
   {
     slug: "goettingen",
@@ -384,18 +286,13 @@ export const CITIES: CityData[] = [
     bundesland: "NI",
     bundeslandName: "Niedersachsen",
     einwohner: "ca. 120.000",
-    besonderheiten: [
-      "Universitätsstadt — jedes Semester zahlreiche Studierenden-Umzüge",
-      "Kompakte Innenstadt mit guter Erreichbarkeit",
-      "Günstige Mietpreise im niedersächsischen Mittelfeld",
-      "Zentrale Lage an der A7 für Fernumzüge günstig",
+    lat: 51.541,
+    lon: 9.916,
+    hinweise: [
+      "Innerhalb des Walls sind viele Straßen schmal oder Fußgängerzone.",
+      "Im April und Oktober ziehen viele Studierende um.",
+      "Die A7 führt direkt an der Stadt vorbei.",
     ],
-    preishinweis:
-      "Göttingen liegt preislich unter dem Bundesdurchschnitt. Die hohe Umzugsfrequenz durch Studierende sorgt für guten Anbieterwettbewerb.",
-    halteverbotKosten: "70–160 €",
-    lokalKm: 10,
-    fernKm: 480,
-    fernZiel: "München",
   },
   {
     slug: "halle-saale",
@@ -403,56 +300,41 @@ export const CITIES: CityData[] = [
     bundesland: "ST",
     bundeslandName: "Sachsen-Anhalt",
     einwohner: "ca. 240.000",
-    besonderheiten: [
-      "Martin-Luther-Universität mit hoher Studierenden-Umzugsfrequenz",
-      "Günstigstes Preisniveau unter ostdeutschen Großstädten",
-      "Viele gründerzeitliche Altbauten in der Saalestadt",
-      "Nähe zu Leipzig — viele Umzüge zwischen den Städten",
+    lat: 51.482,
+    lon: 11.969,
+    hinweise: [
+      "Im Paulusviertel stehen viele Gründerzeithäuser, Parkraum ist dort knapp.",
+      "In Halle-Neustadt gibt es Plattenbauten mit engen Treppenläufen.",
+      "Leipzig liegt nah, viele Umzüge bleiben daher unter 50 Kilometern.",
     ],
-    preishinweis:
-      "Halle (Saale) gehört zu den günstigsten Großstädten Deutschlands. Umzugskosten liegen deutlich unter dem Bundesdurchschnitt.",
-    halteverbotKosten: "60–140 €",
-    lokalKm: 10,
-    fernKm: 380,
-    fernZiel: "Hamburg",
   },
   {
     slug: "hamburg",
     name: "Hamburg",
     bundesland: "HH",
     bundeslandName: "Hamburg",
-    einwohner: "1,9 Mio.",
-    besonderheiten: [
-      "Teuerster Regionalfaktor in Deutschland (+8 %)",
-      "Altbau in Eppendorf, Eimsbüttel — enge Treppenhäuser üblich",
-      "Häufig Möbellift nötig in Gründerzeit-Vierteln",
-      "Hafennähe und Brücken können Routenplanung beeinflussen",
+    einwohner: "ca. 1,9 Mio.",
+    lat: 53.551,
+    lon: 9.994,
+    hinweise: [
+      "In Eppendorf, Eimsbüttel und Ottensen gibt es viele Altbauten und wenig Parkraum.",
+      "Elbtunnel und Elbbrücken sind häufig staugefährdet.",
+      "Auch innerhalb der Stadt können 30 Kilometer zusammenkommen. Geben Sie die echte Fahrstrecke ein.",
     ],
-    preishinweis:
-      "Hamburg hat den höchsten Regionalfaktor im Rechner (+8 %). Besonders in den beliebten Altbau-Vierteln steigen die Kosten spürbar.",
-    halteverbotKosten: "ab ca. 75 €",
-    lokalKm: 20,
-    fernKm: 450,
-    fernZiel: "Frankfurt",
   },
   {
     slug: "hannover",
     name: "Hannover",
     bundesland: "NI",
     bundeslandName: "Niedersachsen",
-    einwohner: "535.000",
-    besonderheiten: [
-      "Zentrale Lage — guter Ausgangspunkt für Fernumzüge",
-      "Mischung aus Altbau (Linden) und Neubau (Expo-Gelände)",
-      "Moderate Parkplatzsituation außerhalb der Innenstadt",
-      "Messezeiten können Verfügbarkeit beeinflussen",
+    einwohner: "ca. 535.000",
+    lat: 52.375,
+    lon: 9.732,
+    hinweise: [
+      "In Linden, in der List und in der Nordstadt ist Parkraum knapp.",
+      "A2 und A7 kreuzen sich bei Hannover, das hilft bei Fernumzügen.",
+      "Bei großen Messen mehr Fahrzeit einplanen.",
     ],
-    preishinweis:
-      "Hannover liegt auf Bundesdurchschnitt. Die zentrale Lage in Deutschland macht Fernumzüge oft günstiger als von Randlagen.",
-    halteverbotKosten: "ab ca. 60 €",
-    lokalKm: 15,
-    fernKm: 450,
-    fernZiel: "München",
   },
   {
     slug: "heidelberg",
@@ -460,18 +342,13 @@ export const CITIES: CityData[] = [
     bundesland: "BW",
     bundeslandName: "Baden-Württemberg",
     einwohner: "ca. 160.000",
-    besonderheiten: [
-      "Älteste Universität Deutschlands — permanente Studierenden-Umzüge",
-      "Altstadt unter Denkmalschutz mit strengen Zufahrtsbeschränkungen",
-      "Hohe Mietpreise durch Tourismus- und Universitätsdruck",
-      "Enge Straßen in der Altstadt erfordern oft Möbellift",
+    lat: 49.398,
+    lon: 8.672,
+    hinweise: [
+      "Die Altstadt hat enge Gassen und beschränkte Zufahrten.",
+      "In Hanglagen am Königstuhl und in Neuenheim sind Straßen steil und schmal.",
+      "Zum Semesterstart sind Transporter stärker gefragt.",
     ],
-    preishinweis:
-      "Heidelberg liegt preislich über dem Baden-Württemberg-Durchschnitt. Die Altstadt verursacht regelmäßig Sonderzuschläge für Parken und Liftbedarf.",
-    halteverbotKosten: "100–230 €",
-    lokalKm: 12,
-    fernKm: 620,
-    fernZiel: "Berlin",
   },
   {
     slug: "karlsruhe",
@@ -479,18 +356,13 @@ export const CITIES: CityData[] = [
     bundesland: "BW",
     bundeslandName: "Baden-Württemberg",
     einwohner: "ca. 310.000",
-    besonderheiten: [
-      "Fächerstadt mit charakteristischem Straßenlayout",
-      "KIT-Universität sorgt für viele Studierenden-Umzüge",
-      "Gute Bahnanbindung in alle Richtungen",
-      "Mietpreise deutlich unter Stuttgart-Niveau",
+    lat: 49.007,
+    lon: 8.404,
+    hinweise: [
+      "In der Süd- und Weststadt stehen viele Altbauten ohne Aufzug.",
+      "Die A5 bindet die Stadt an Fernstrecken an.",
+      "Zum Semesterstart am KIT sind Transporter stärker gefragt.",
     ],
-    preishinweis:
-      "Karlsruhe liegt preislich unter Stuttgart, profitiert aber vom gleichen baden-württembergischen Regionalfaktor.",
-    halteverbotKosten: "100–200 €",
-    lokalKm: 15,
-    fernKm: 620,
-    fernZiel: "Berlin",
   },
   {
     slug: "kassel",
@@ -498,18 +370,13 @@ export const CITIES: CityData[] = [
     bundesland: "HE",
     bundeslandName: "Hessen",
     einwohner: "ca. 200.000",
-    besonderheiten: [
-      "Documenta-Stadt mit regelmäßigen Kultur-Großereignissen",
-      "Zentrale Lage an der A7 — wichtiger Knotenpunkt für Fernumzüge",
-      "Moderate Mietpreise im nordhessischen Raum",
-      "Bergpark Wilhelmshöhe: steile Lagen im Westen der Stadt",
+    lat: 51.313,
+    lon: 9.480,
+    hinweise: [
+      "In Bad Wilhelmshöhe und am Hang sind Zufahrten teils steil.",
+      "A7, A44 und A49 treffen sich bei Kassel.",
+      "Im Vorderen Westen stehen viele Gründerzeithäuser mit knappem Parkraum.",
     ],
-    preishinweis:
-      "Kassel liegt preislich unter dem hessischen Durchschnitt. Die gute Autobahn-Lage macht es zum günstigen Ausgangspunkt für Fernumzüge.",
-    halteverbotKosten: "80–180 €",
-    lokalKm: 12,
-    fernKm: 490,
-    fernZiel: "München",
   },
   {
     slug: "kiel",
@@ -517,37 +384,27 @@ export const CITIES: CityData[] = [
     bundesland: "SH",
     bundeslandName: "Schleswig-Holstein",
     einwohner: "ca. 250.000",
-    besonderheiten: [
-      "Landeshauptstadt Schleswig-Holsteins",
-      "Hafenstadt mit Marine-Standort",
-      "Moderate Mieten im norddeutschen Vergleich",
-      "Wind und Wetter bei Außenumzügen beachten",
+    lat: 54.323,
+    lon: 10.135,
+    hinweise: [
+      "Umzüge zwischen West- und Ostufer führen um die Förde herum. Geben Sie die echte Fahrstrecke ein.",
+      "Durch die Lage im Norden sind Fernumzüge nach Süddeutschland besonders weit.",
+      "Zur Kieler Woche im Juni ist die Innenstadt stärker belastet.",
     ],
-    preishinweis:
-      "Kiel bietet moderate Umzugspreise, die nördliche Randlage kann bei Fernumzügen jedoch zu höheren Transportkosten führen.",
-    halteverbotKosten: "80–180 €",
-    lokalKm: 12,
-    fernKm: 490,
-    fernZiel: "München",
   },
   {
     slug: "koeln",
     name: "Köln",
     bundesland: "NW",
     bundeslandName: "Nordrhein-Westfalen",
-    einwohner: "1,1 Mio.",
-    besonderheiten: [
-      "Viele Altbauten in Ehrenfeld und Südstadt",
-      "Rheinüberquerung kann Umzugszeit verlängern",
-      "Hohe Dichte an Umzugsfirmen — gute Vergleichsmöglichkeiten",
-      "Karneval-Saison kann Terminverfügbarkeit einschränken",
+    einwohner: "ca. 1,1 Mio.",
+    lat: 50.938,
+    lon: 6.960,
+    hinweise: [
+      "In Ehrenfeld, Nippes und der Südstadt ist Parkraum knapp.",
+      "Bei Umzügen über den Rhein die Brücken einplanen, teils gelten Beschränkungen für LKW.",
+      "An den Karnevalstagen sind viele Straßen gesperrt.",
     ],
-    preishinweis:
-      "Köln liegt leicht über dem Bundesdurchschnitt. Die gute Wettbewerbssituation bei Umzugsfirmen drückt die Preise aber etwas.",
-    halteverbotKosten: "ab ca. 65 €",
-    lokalKm: 15,
-    fernKm: 550,
-    fernZiel: "Berlin",
   },
   {
     slug: "krefeld",
@@ -555,37 +412,27 @@ export const CITIES: CityData[] = [
     bundesland: "NW",
     bundeslandName: "Nordrhein-Westfalen",
     einwohner: "ca. 230.000",
-    besonderheiten: [
-      "Historische Seidenweberstadt mit vielen gründerzeitlichen Gebäuden",
-      "Günstige Mieten im Vergleich zum benachbarten Düsseldorf",
-      "Viele Pendler-Umzüge ins Rhein-Ruhr-Gebiet",
-      "Gute Autobahnanbindung über A44 und A57",
+    lat: 51.339,
+    lon: 6.585,
+    hinweise: [
+      "Innerhalb der vier Wälle stehen viele mehrstöckige Altbauten.",
+      "A44 und A57 verbinden Krefeld mit Düsseldorf und dem Ruhrgebiet.",
+      "Viele ältere Mehrfamilienhäuser haben keinen Aufzug.",
     ],
-    preishinweis:
-      "Krefeld liegt preislich unter dem NRW-Durchschnitt und bietet gute Umzugskonditionen im westlichen Ruhrgebiet.",
-    halteverbotKosten: "80–180 €",
-    lokalKm: 12,
-    fernKm: 560,
-    fernZiel: "Berlin",
   },
   {
     slug: "leipzig",
     name: "Leipzig",
     bundesland: "SN",
     bundeslandName: "Sachsen",
-    einwohner: "620.000",
-    besonderheiten: [
-      "Günstiges Preisniveau (Faktor -5 %)",
-      "Viele sanierte Altbauten mit breiten Treppenhäusern",
-      "Wachsende Stadt — hohe Umzugsfrequenz",
-      "Plagwitz und Südvorstadt: beliebte Umzugsziele",
+    einwohner: "ca. 620.000",
+    lat: 51.340,
+    lon: 12.375,
+    hinweise: [
+      "In der Südvorstadt, in Plagwitz und Schleußig stehen viele Gründerzeithäuser mit hohen Etagen.",
+      "A9 und A14 verbinden Leipzig mit Berlin, München und Dresden.",
+      "In beliebten Vierteln ist Parkraum knapp. Halteverbot früh beantragen.",
     ],
-    preishinweis:
-      "Leipzig und Sachsen liegen rund 5 % unter dem Bundesdurchschnitt. Der Umzugsmarkt ist günstig bei guter Qualität.",
-    halteverbotKosten: "ab ca. 55 €",
-    lokalKm: 15,
-    fernKm: 500,
-    fernZiel: "München",
   },
   {
     slug: "luebeck",
@@ -593,18 +440,13 @@ export const CITIES: CityData[] = [
     bundesland: "SH",
     bundeslandName: "Schleswig-Holstein",
     einwohner: "ca. 220.000",
-    besonderheiten: [
-      "UNESCO-Welterbe Altstadt mit besonderen Auflagen",
-      "Enge Gassen erschweren die LKW-Zufahrt erheblich",
-      "Moderate Mieten im norddeutschen Raum",
-      "Viele historische Gebäude mit engen Treppenhäusern",
+    lat: 53.866,
+    lon: 10.687,
+    hinweise: [
+      "Die Altstadtinsel ist UNESCO-Welterbe und hat viele enge Straßen und Gänge.",
+      "Durch die Lage im Norden sind Fernumzüge nach Süddeutschland besonders weit.",
+      "Bei Umzügen nach Travemünde die echte Fahrstrecke angeben.",
     ],
-    preishinweis:
-      "Lübeck bietet moderate Preise, in der Altstadt können jedoch Zufahrtsbeschränkungen für Mehrkosten sorgen.",
-    halteverbotKosten: "80–170 €",
-    lokalKm: 10,
-    fernKm: 500,
-    fernZiel: "München",
   },
   {
     slug: "magdeburg",
@@ -612,18 +454,13 @@ export const CITIES: CityData[] = [
     bundesland: "ST",
     bundeslandName: "Sachsen-Anhalt",
     einwohner: "ca. 240.000",
-    besonderheiten: [
-      "Landeshauptstadt Sachsen-Anhalts",
-      "Günstige Mieten mit viel Leerstand",
-      "Gute Anbindung über die A2",
-      "Viele Plattenbauten mit breiten Treppenhäusern",
+    lat: 52.121,
+    lon: 11.628,
+    hinweise: [
+      "In Stadtfeld und Sudenburg stehen viele Gründerzeithäuser ohne Aufzug.",
+      "A2 und A14 kreuzen sich bei Magdeburg.",
+      "Bei Umzügen über die Elbe die Brücken und Baustellen einplanen.",
     ],
-    preishinweis:
-      "Magdeburg gehört zu den günstigsten Landeshauptstädten Deutschlands — sowohl bei Mieten als auch bei Umzugskosten.",
-    halteverbotKosten: "60–150 €",
-    lokalKm: 12,
-    fernKm: 450,
-    fernZiel: "München",
   },
   {
     slug: "mainz",
@@ -631,113 +468,83 @@ export const CITIES: CityData[] = [
     bundesland: "RP",
     bundeslandName: "Rheinland-Pfalz",
     einwohner: "ca. 220.000",
-    besonderheiten: [
-      "Landeshauptstadt Rheinland-Pfalz und ZDF-Standort",
-      "Lage im Rhein-Main-Gebiet mit angespanntem Wohnungsmarkt",
-      "Altstadt mit engen Gassen und Zufahrtsbeschränkungen",
-      "Viele Pendler-Umzüge aus/nach Frankfurt und Wiesbaden",
+    lat: 49.993,
+    lon: 8.247,
+    hinweise: [
+      "In der Altstadt gibt es enge Gassen und beschränkte Zufahrten.",
+      "In der Neustadt ist Parkraum knapp.",
+      "Bei Umzügen nach Wiesbaden die Rheinbrücken im Berufsverkehr einplanen.",
     ],
-    preishinweis:
-      "Mainz profitiert vom Rhein-Main-Preisniveau — Umzugskosten liegen leicht über dem Bundesdurchschnitt.",
-    halteverbotKosten: "100–220 €",
-    lokalKm: 15,
-    fernKm: 600,
-    fernZiel: "Berlin",
   },
   {
     slug: "mannheim",
     name: "Mannheim",
     bundesland: "BW",
     bundeslandName: "Baden-Württemberg",
-    einwohner: "ca. 310.000",
-    besonderheiten: [
-      "Quadrate-Stadt mit einzigartigem Straßennetz — einfache Orientierung",
-      "Zweitgrößte Stadt Baden-Württembergs nach Stuttgart",
-      "Hafengebiet und Neckarfront mit besonderer Logistik",
-      "Mietpreise deutlich unter Stuttgart- und Heidelberg-Niveau",
+    einwohner: "ca. 315.000",
+    lat: 49.487,
+    lon: 8.466,
+    hinweise: [
+      "In den Quadraten gibt es viele Einbahnstraßen und wenig Halteplätze.",
+      "In der Schwetzingerstadt und Neckarstadt stehen viele Altbauten ohne Aufzug.",
+      "Bei Umzügen nach Ludwigshafen die Rheinbrücken einplanen.",
     ],
-    preishinweis:
-      "Mannheim liegt preislich im mittleren Baden-Württemberg-Bereich. Der Quadrate-Stadtplan erleichtert die Umzugsplanung erheblich.",
-    halteverbotKosten: "100–200 €",
-    lokalKm: 15,
-    fernKm: 610,
-    fernZiel: "Berlin",
   },
   {
     slug: "moenchengladbach",
     name: "Mönchengladbach",
     bundesland: "NW",
     bundeslandName: "Nordrhein-Westfalen",
-    einwohner: "ca. 260.000",
-    besonderheiten: [
-      "Fünftgrößte Stadt NRWs mit weitläufiger Stadtstruktur",
-      "Moderate Mietpreise zwischen Düsseldorf und den Niederlanden",
-      "Viele Einfamilienhausgebiete mit guter LKW-Zugänglichkeit",
-      "Gute Anbindung über A44 und A61 für Fernumzüge",
+    einwohner: "ca. 265.000",
+    lat: 51.195,
+    lon: 6.442,
+    hinweise: [
+      "Die Stadt hat zwei Zentren, Gladbach und Rheydt. Geben Sie die echte Fahrstrecke ein.",
+      "An Heimspieltagen ist der Verkehr rund um das Stadion stark.",
+      "A44, A52 und A61 erleichtern Fernumzüge.",
     ],
-    preishinweis:
-      "Mönchengladbach liegt preislich unter dem NRW-Durchschnitt. Die ausgedehnte Stadtstruktur kann Lokalumzüge etwas verlängern.",
-    halteverbotKosten: "80–180 €",
-    lokalKm: 15,
-    fernKm: 580,
-    fernZiel: "Berlin",
   },
   {
     slug: "muenchen",
     name: "München",
     bundesland: "BY",
     bundeslandName: "Bayern",
-    einwohner: "1,5 Mio.",
-    besonderheiten: [
-      "Höchstes Preisniveau unter allen deutschen Großstädten",
-      "Viele Umzüge in Neubaugebiete (Freiham, Obersendling)",
-      "Strenge Parkvorschriften in der Altstadt",
-      "Hohe Nachfrage — frühzeitig Firma buchen",
+    einwohner: "ca. 1,5 Mio.",
+    lat: 48.137,
+    lon: 11.575,
+    hinweise: [
+      "In Schwabing, Haidhausen und Sendling ist Parkraum knapp.",
+      "Zum Monatswechsel und in den Sommermonaten sind Termine schnell vergeben. Früh anfragen.",
+      "Während des Oktoberfests ist der Verkehr rund um die Theresienwiese stark eingeschränkt.",
     ],
-    preishinweis:
-      "München ist der teuerste Umzugsstandort Deutschlands. Der Regionalfaktor liegt rund 6 % über dem Bundesdurchschnitt.",
-    halteverbotKosten: "ab ca. 80 €",
-    lokalKm: 20,
-    fernKm: 600,
-    fernZiel: "Berlin",
   },
   {
     slug: "muenster",
     name: "Münster",
     bundesland: "NW",
     bundeslandName: "Nordrhein-Westfalen",
-    einwohner: "ca. 315.000",
-    besonderheiten: [
-      "Fahrradstadt Nummer 1 — Umzüge profitieren von gut organisierten Wegen",
-      "Westfälische Wilhelms-Universität mit 50.000 Studierenden",
-      "Historische Innenstadt nach dem Krieg wiederaufgebaut",
-      "Viele Neubauprojekte im Stadtumland",
+    einwohner: "ca. 320.000",
+    lat: 51.961,
+    lon: 7.626,
+    hinweise: [
+      "In der Innenstadt gibt es viele Fahrradstraßen und eingeschränkte Zufahrten.",
+      "Im April und Oktober ziehen viele Studierende um.",
+      "A1 und A43 erleichtern Fernumzüge.",
     ],
-    preishinweis:
-      "Münster liegt leicht über dem NRW-Durchschnitt. Die hohe Lebensqualität und Universitätsnachfrage treiben Mieten und Umzugspreise.",
-    halteverbotKosten: "90–190 €",
-    lokalKm: 15,
-    fernKm: 540,
-    fernZiel: "München",
   },
   {
     slug: "nuernberg",
     name: "Nürnberg",
     bundesland: "BY",
     bundeslandName: "Bayern",
-    einwohner: "520.000",
-    besonderheiten: [
-      "Altstadt mit engen Gassen und Fachwerk",
-      "Günstiger als München, aber bayerischer Regionalfaktor",
-      "Gute Autobahnanbindung nach Süd- und Mitteldeutschland",
-      "Viele Umzüge zwischen Nürnberg und München",
+    einwohner: "ca. 525.000",
+    lat: 49.452,
+    lon: 11.077,
+    hinweise: [
+      "In der Altstadt gibt es enge Gassen und Fußgängerzonen.",
+      "In Gostenhof und der Südstadt stehen viele Altbauten ohne Aufzug.",
+      "A3, A6 und A9 treffen sich bei Nürnberg.",
     ],
-    preishinweis:
-      "Nürnberg teilt sich den bayerischen Regionalfaktor (+6 %) mit München, liegt aber bei den Lebenshaltungskosten deutlich darunter.",
-    halteverbotKosten: "ab ca. 70 €",
-    lokalKm: 15,
-    fernKm: 450,
-    fernZiel: "Berlin",
   },
   {
     slug: "oberhausen",
@@ -745,37 +552,27 @@ export const CITIES: CityData[] = [
     bundesland: "NW",
     bundeslandName: "Nordrhein-Westfalen",
     einwohner: "ca. 210.000",
-    besonderheiten: [
-      "Centro Oberhausen — Europas größtes Einkaufszentrum beeinflusst Verkehrsflüsse",
-      "Günstigstes Mietpreisniveau im westlichen Ruhrgebiet",
-      "Viele Plattenbauten aus den 1960er-Jahren mit breiten Zugängen",
-      "Kurze Wege zu Duisburg, Essen und Mühlheim",
+    lat: 51.496,
+    lon: 6.864,
+    hinweise: [
+      "Viele ältere Mehrfamilienhäuser haben keinen Aufzug.",
+      "A2, A3, A40 und A42 liegen nah, zu Stoßzeiten aber oft voll.",
+      "Wege nach Duisburg, Essen und Mülheim sind kurz.",
     ],
-    preishinweis:
-      "Oberhausen gehört zu den günstigsten Ruhrgebietsstädten beim Umzug — niedriges Mietpreisniveau und guter Anbieterwettbewerb.",
-    halteverbotKosten: "70–160 €",
-    lokalKm: 10,
-    fernKm: 530,
-    fernZiel: "Berlin",
   },
   {
     slug: "oldenburg",
     name: "Oldenburg",
     bundesland: "NI",
     bundeslandName: "Niedersachsen",
-    einwohner: "ca. 170.000",
-    besonderheiten: [
-      "Universitätsstadt mit Carl von Ossietzky Universität",
-      "Fahrradfreundliche Flachland-Stadt mit gut erschlossenem Stadtgebiet",
-      "Moderate Mietpreise im niedersächsischen Vergleich",
-      "Nähe zur niederländischen Grenze — internationale Umzüge möglich",
+    einwohner: "ca. 175.000",
+    lat: 53.144,
+    lon: 8.214,
+    hinweise: [
+      "Viele Einfamilienhäuser lassen sich gut anfahren, haben aber oft mehr Keller- und Gartengut.",
+      "A28 und A29 verbinden die Stadt mit Bremen und Wilhelmshaven.",
+      "Zum Semesterstart sind Transporter stärker gefragt.",
     ],
-    preishinweis:
-      "Oldenburg bietet günstige Umzugspreise im niedersächsischen Mittelfeld. Die kompakte Stadtstruktur hält Lokalumzüge kurz.",
-    halteverbotKosten: "70–160 €",
-    lokalKm: 12,
-    fernKm: 580,
-    fernZiel: "München",
   },
   {
     slug: "osnabrueck",
@@ -783,37 +580,27 @@ export const CITIES: CityData[] = [
     bundesland: "NI",
     bundeslandName: "Niedersachsen",
     einwohner: "ca. 165.000",
-    besonderheiten: [
-      "Friedensstadt des Westfälischen Friedens mit historischer Altstadt",
-      "Hochschule Osnabrück und Universität sorgen für Studierenden-Umzüge",
-      "Günstige Mietpreise an der Grenze zu NRW",
-      "Gute Lage an der A1 und A30 für Fernumzüge",
+    lat: 52.279,
+    lon: 8.047,
+    hinweise: [
+      "In der Altstadt gibt es enge Gassen und beschränkte Zufahrten.",
+      "A1, A30 und A33 erleichtern Fernumzüge.",
+      "Zum Semesterstart sind Transporter stärker gefragt.",
     ],
-    preishinweis:
-      "Osnabrück liegt preislich unter dem Bundesdurchschnitt. Die Grenzlage zu NRW sorgt für guten Wettbewerb bei Umzugsfirmen.",
-    halteverbotKosten: "70–160 €",
-    lokalKm: 12,
-    fernKm: 510,
-    fernZiel: "München",
   },
   {
     slug: "potsdam",
     name: "Potsdam",
     bundesland: "BB",
     bundeslandName: "Brandenburg",
-    einwohner: "185.000",
-    besonderheiten: [
-      "Viele denkmalgeschützte Gebäude mit Auflagen",
-      "Nähe zu Berlin — oft Pendler-Umzüge",
-      "Holländisches Viertel: enge Straßen",
-      "Wachsende Stadt mit vielen Neubaugebieten",
+    einwohner: "ca. 185.000",
+    lat: 52.391,
+    lon: 13.065,
+    hinweise: [
+      "Im Holländischen Viertel und in der Innenstadt ist Parkraum knapp.",
+      "Bei Umzügen nach Berlin den Berufsverkehr auf der A115 einplanen.",
+      "Über die Havel führen nur wenige Brücken, im Berufsverkehr staut es sich dort.",
     ],
-    preishinweis:
-      "Potsdam liegt auf Bundesdurchschnitt. Durch die Berlin-Nähe gibt es gute Auswahl an Umzugsfirmen aus beiden Städten.",
-    halteverbotKosten: "ab ca. 60 €",
-    lokalKm: 15,
-    fernKm: 550,
-    fernZiel: "München",
   },
   {
     slug: "regensburg",
@@ -821,37 +608,27 @@ export const CITIES: CityData[] = [
     bundesland: "BY",
     bundeslandName: "Bayern",
     einwohner: "ca. 155.000",
-    besonderheiten: [
-      "UNESCO-Weltkulturerbe Altstadt — strenge Zufahrtsbeschränkungen",
-      "Mittelalterliche Gassen erfordern oft Möbellift oder Kran",
-      "Universität und OTH sorgen für viele Studierenden-Umzüge",
-      "Mietpreise deutlich unter München, aber steigend",
+    lat: 49.013,
+    lon: 12.102,
+    hinweise: [
+      "Die Altstadt ist UNESCO-Welterbe und hat viele enge Gassen mit beschränkter Zufahrt.",
+      "A3 und A93 kreuzen sich bei Regensburg.",
+      "Zum Semesterstart sind Transporter stärker gefragt.",
     ],
-    preishinweis:
-      "Regensburg teilt den bayerischen Regionalfaktor, liegt aber bei Miet- und Umzugskosten deutlich unter München. Die Altstadtlage kann Zuschläge verursachen.",
-    halteverbotKosten: "100–200 €",
-    lokalKm: 12,
-    fernKm: 500,
-    fernZiel: "Berlin",
   },
   {
     slug: "rostock",
     name: "Rostock",
     bundesland: "MV",
     bundeslandName: "Mecklenburg-Vorpommern",
-    einwohner: "210.000",
-    besonderheiten: [
-      "Günstiges Preisniveau (Faktor -5 %)",
-      "Hafenstadt — Fernumzüge Richtung Süden dauern länger",
-      "Plattenbau-Gebiete: oft ohne Aufzug, aber breite Treppenhäuser",
-      "KTV (Kröpeliner-Tor-Vorstadt): beliebtes Altbau-Viertel",
+    einwohner: "ca. 210.000",
+    lat: 54.092,
+    lon: 12.099,
+    hinweise: [
+      "In der Kröpeliner-Tor-Vorstadt stehen viele Altbauten, Parkraum ist dort knapp.",
+      "In Lütten Klein und Evershagen gibt es Plattenbauten, teils ohne Aufzug.",
+      "Durch die Lage im Norden sind Fernumzüge nach Süddeutschland besonders weit.",
     ],
-    preishinweis:
-      "Mecklenburg-Vorpommern gehört zu den günstigsten Regionen Deutschlands. Die nördliche Lage macht Fernumzüge aber etwas teurer.",
-    halteverbotKosten: "ab ca. 50 €",
-    lokalKm: 15,
-    fernKm: 650,
-    fernZiel: "München",
   },
   {
     slug: "saarbruecken",
@@ -859,56 +636,41 @@ export const CITIES: CityData[] = [
     bundesland: "SL",
     bundeslandName: "Saarland",
     einwohner: "ca. 180.000",
-    besonderheiten: [
-      "Landeshauptstadt des Saarlands an der französischen Grenze",
-      "Viele grenzüberschreitende Umzüge nach Frankreich und Luxemburg",
-      "Günstigstes Mietpreisniveau unter den westdeutschen Landeshauptstädten",
-      "Universität des Saarlandes mit regelmäßigen Studierenden-Umzügen",
+    lat: 49.234,
+    lon: 6.996,
+    hinweise: [
+      "Einige Stadtteile liegen am Hang. Zufahrt und Treppen vorab prüfen.",
+      "Bei Umzügen nach Frankreich oder Luxemburg klären, ob die Firma grenzüberschreitend fährt.",
+      "Im Nauwieser Viertel ist Parkraum knapp.",
     ],
-    preishinweis:
-      "Saarbrücken bietet günstige Umzugspreise deutlich unter dem Bundesdurchschnitt. Die Grenznähe ermöglicht internationalen Vergleich.",
-    halteverbotKosten: "70–160 €",
-    lokalKm: 12,
-    fernKm: 660,
-    fernZiel: "Berlin",
   },
   {
     slug: "stuttgart",
     name: "Stuttgart",
     bundesland: "BW",
     bundeslandName: "Baden-Württemberg",
-    einwohner: "635.000",
-    besonderheiten: [
-      "Hügellage erschwert Zufahrt in manchen Stadtteilen",
-      "Stäffele (Treppen) statt Straßen in Halbhöhenlagen",
-      "Kessellage bedeutet oft steile Zufahrten",
-      "Hoher Anteil an Einfamilienhäusern im Umland",
+    einwohner: "ca. 630.000",
+    lat: 48.776,
+    lon: 9.183,
+    hinweise: [
+      "In Halbhöhenlagen sind Straßen steil und schmal. Manche Häuser sind nur über Treppen erreichbar.",
+      "Im Westen und Süden ist Parkraum besonders knapp.",
+      "Der Berufsverkehr im Kessel und auf der A8 kann Fahrzeiten verlängern.",
     ],
-    preishinweis:
-      "Stuttgart und Baden-Württemberg liegen rund 6 % über dem Bundesdurchschnitt. Die Topografie kann Sonderzuschläge verursachen.",
-    halteverbotKosten: "ab ca. 70 €",
-    lokalKm: 20,
-    fernKm: 600,
-    fernZiel: "Berlin",
   },
   {
     slug: "wiesbaden",
     name: "Wiesbaden",
     bundesland: "HE",
     bundeslandName: "Hessen",
-    einwohner: "ca. 280.000",
-    besonderheiten: [
-      "Landeshauptstadt Hessens und historische Kurstadt",
-      "Gehobenes Preisniveau in den Villenvierteln",
-      "Viele Altbauten mit hohen Decken und breiten Treppenhäusern",
-      "Nähe zu Frankfurt und Mainz für Pendler-Umzüge",
+    einwohner: "ca. 285.000",
+    lat: 50.083,
+    lon: 8.240,
+    hinweise: [
+      "Im Rheingauviertel und Westend stehen viele mehrstöckige Altbauten.",
+      "Am Neroberg und in Sonnenberg gibt es steile Zufahrten.",
+      "Bei Umzügen nach Mainz die Rheinbrücken im Berufsverkehr einplanen.",
     ],
-    preishinweis:
-      "Wiesbaden liegt preislich im oberen Bereich, besonders die Villenviertel und Kurgebiete treiben das Niveau nach oben.",
-    halteverbotKosten: "100–220 €",
-    lokalKm: 15,
-    fernKm: 600,
-    fernZiel: "Berlin",
   },
   {
     slug: "wolfsburg",
@@ -916,37 +678,27 @@ export const CITIES: CityData[] = [
     bundesland: "NI",
     bundeslandName: "Niedersachsen",
     einwohner: "ca. 125.000",
-    besonderheiten: [
-      "VW-Konzernzentrale — dominanter Arbeitgeber mit vielen Werksumzügen",
-      "Hoher Anteil an berufsbedingten Umzügen durch Automobilindustrie",
-      "Autostadt und Phaeno als architektonische Besonderheiten",
-      "Moderate Mieten trotz hohen Einkommenslevels",
+    lat: 52.423,
+    lon: 10.787,
+    hinweise: [
+      "Zum Schichtwechsel im Werk ist der Verkehr stark. Den Umzug besser außerhalb planen.",
+      "Über die A39 und A2 geht es nach Braunschweig, Hannover und Berlin.",
+      "Bei beruflichem Anlass können Umzugskosten steuerlich relevant sein.",
     ],
-    preishinweis:
-      "Wolfsburg liegt preislich im niedersächsischen Mittelfeld. Berufsbedingte Umzüge durch VW sind häufig steuerlich absetzbar.",
-    halteverbotKosten: "80–170 €",
-    lokalKm: 10,
-    fernKm: 550,
-    fernZiel: "München",
   },
   {
     slug: "wuppertal",
     name: "Wuppertal",
     bundesland: "NW",
     bundeslandName: "Nordrhein-Westfalen",
-    einwohner: "ca. 355.000",
-    besonderheiten: [
-      "Bergisches Land: steile Hänge erfordern besondere Umzugsplanung",
-      "Historische Schwebebahn als Wahrzeichen der stark hügeligen Stadt",
-      "Günstigere Mietpreise als im benachbarten Düsseldorf",
-      "Viele Altbauten in Barmen und Elberfeld mit engen Treppenhäusern",
+    einwohner: "ca. 360.000",
+    lat: 51.256,
+    lon: 7.151,
+    hinweise: [
+      "Viele Straßen sind steil, manche Häuser nur über Treppen erreichbar.",
+      "In Elberfeld und Barmen stehen viele Gründerzeithäuser ohne Aufzug.",
+      "A46 und A1 sind zu Stoßzeiten oft voll.",
     ],
-    preishinweis:
-      "Wuppertal liegt preislich unter dem NRW-Durchschnitt. Die bergige Topografie kann jedoch Sonderzuschläge für schwierige Zufahrten verursachen.",
-    halteverbotKosten: "80–180 €",
-    lokalKm: 15,
-    fernKm: 560,
-    fernZiel: "Berlin",
   },
   {
     slug: "wuerzburg",
@@ -954,18 +706,13 @@ export const CITIES: CityData[] = [
     bundesland: "BY",
     bundeslandName: "Bayern",
     einwohner: "ca. 130.000",
-    besonderheiten: [
-      "Mainfranken-Zentrum mit Residenz als UNESCO-Weltkulturerbe",
-      "Julius-Maximilians-Universität mit hoher Studierenden-Umzugsfrequenz",
-      "Historische Altstadt mit engen Gassen und strengen Parkauflagen",
-      "Weinbauregion Franken — viele Weingüter im unmittelbaren Stadtgebiet",
+    lat: 49.792,
+    lon: 9.953,
+    hinweise: [
+      "In der Altstadt gibt es enge Gassen und beschränkte Zufahrten.",
+      "In den Hanglagen rund um die Stadt sind Straßen teils steil.",
+      "A3 und A7 kreuzen sich bei Würzburg.",
     ],
-    preishinweis:
-      "Würzburg teilt den bayerischen Regionalfaktor, liegt aber bei Miet- und Umzugskosten deutlich unter München. Die Altstadt verursacht gelegentlich Liftkosten.",
-    halteverbotKosten: "90–200 €",
-    lokalKm: 12,
-    fernKm: 480,
-    fernZiel: "Berlin",
   },
 ];
 
@@ -975,4 +722,36 @@ export function getCityBySlug(slug: string): CityData | undefined {
 
 export function getAllCitySlugs(): string[] {
   return CITIES.map((c) => c.slug);
+}
+
+/** Straßen sind im Mittel rund ein Viertel länger als die Luftlinie. */
+const ROAD_FACTOR = 1.25;
+
+type Coordinates = Pick<CityData, "lat" | "lon">;
+
+/** Geschätzte Fahrstrecke in km, auf 10 km gerundet. */
+export function estimateRoadKm(a: Coordinates, b: Coordinates): number {
+  const rad = Math.PI / 180;
+  const h =
+    Math.sin(((b.lat - a.lat) * rad) / 2) ** 2 +
+    Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(((b.lon - a.lon) * rad) / 2) ** 2;
+  const airKm = 2 * 6371 * Math.asin(Math.sqrt(h));
+  return Math.round((airKm * ROAD_FACTOR) / 10) * 10;
+}
+
+export function nearestCities(city: CityData, count: number): CityData[] {
+  return CITIES.filter((c) => c.slug !== city.slug)
+    .sort((a, b) => estimateRoadKm(city, a) - estimateRoadKm(city, b) || a.name.localeCompare(b.name))
+    .slice(0, count);
+}
+
+const ROUTE_TARGETS = ["berlin", "hamburg", "muenchen", "koeln", "frankfurt", "stuttgart"];
+
+/** Beispielstrecken in andere Großstädte, sortiert nach Entfernung. Nahbereich ausgenommen. */
+export function exampleRoutes(city: CityData): { target: CityData; km: number }[] {
+  return ROUTE_TARGETS.map((slug) => getCityBySlug(slug))
+    .filter((t): t is CityData => !!t && t.slug !== city.slug)
+    .map((target) => ({ target, km: estimateRoadKm(city, target) }))
+    .filter((r) => r.km > 50)
+    .sort((a, b) => a.km - b.km);
 }

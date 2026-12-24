@@ -4,7 +4,7 @@ import { pageCanonical } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const R_TITLE = "Ratgeber | meinumzugsrechner.de";
+const R_TITLE = "Ratgeber";
 const R_DESC = "Experten-Ratgeber rund um Ihren Umzug: Ergonomie, Verpacken, Haustiere, Selbst vs. Profi und mehr.";
 
 export const metadata: Metadata = {
@@ -69,7 +69,7 @@ const guides = [
     ),
     title: "Entrümpelung vor dem Umzug: Kosten, Tipps & wann sich ein Profi lohnt",
     description:
-      "Was kostet eine Entrümpelung, was ist Wertanrechnung und wie viel kann man durch Eigenleistung sparen — vor dem Umzug richtig aussortieren.",
+      "Was kostet eine Entrümpelung, was ist Wertanrechnung und wie viel kann man durch Eigenleistung sparen, vor dem Umzug richtig aussortieren.",
   },
   {
     href: "/ratgeber/erste-eigene-wohnung/",
@@ -83,7 +83,7 @@ const guides = [
     ),
     title: "Erste eigene Wohnung: Checkliste, Kosten & Grundausstattung",
     description:
-      "Was Sie für die erste Wohnung brauchen: Budget, Grundausstattung, Mietvertrag und Versicherungen — alles auf einen Blick.",
+      "Was Sie für die erste Wohnung brauchen: Budget, Grundausstattung, Mietvertrag und Versicherungen: alles auf einen Blick.",
   },
   {
     href: "/ratgeber/ergonomie/",
@@ -104,7 +104,7 @@ const guides = [
     ),
     title: "Firmenumzug: Checkliste für Büro & Gewerbe",
     description:
-      "Planungsvorlauf, Mietvertrag kündigen, IT sichern, Mitarbeiter und Kunden informieren — alles Schritt für Schritt.",
+      "Planungsvorlauf, Mietvertrag kündigen, IT sichern, Mitarbeiter und Kunden informieren: alles Schritt für Schritt.",
   },
   {
     href: "/ratgeber/halteverbot/",
@@ -116,14 +116,14 @@ const guides = [
     ),
     title: "Halteverbot für den Umzug beantragen",
     description:
-      "Wie Sie eine temporäre Halteverbotszone beantragen: Wo, wie früh, was es kostet — und was passiert, wenn jemand trotzdem parkt.",
+      "Wie Sie eine temporäre Halteverbotszone beantragen: Wo, wie früh, was es kostet und was passiert, wenn jemand trotzdem parkt.",
   },
   {
     href: "/ratgeber/moderne-umzugslogistik/",
     icon: <TruckIcon />,
     title: "Leitbild: Moderne Umzugslogistik 2026",
     description:
-      "So planen Sie Ihren Umzug wie ein Profi — effizient, nachhaltig und stressfrei.",
+      "So planen Sie Ihren Umzug wie ein Profi, effizient, nachhaltig und stressfrei.",
   },
   {
     href: "/ratgeber/nachsendeauftrag/",
@@ -135,7 +135,7 @@ const guides = [
     ),
     title: "Nachsendeauftrag bei der Post",
     description:
-      "Was ein Nachsendeauftrag kostet, wie lange er dauert, online vs. Filiale — und welche Post trotzdem nicht weitergeleitet wird.",
+      "Was ein Nachsendeauftrag kostet, wie lange er dauert, online vs. Filiale und welche Post trotzdem nicht weitergeleitet wird.",
   },
   {
     href: "/ratgeber/lkw-mieten/",
@@ -151,7 +151,7 @@ const guides = [
     ),
     title: "LKW mieten: Führerschein, Größe & Kosten im Überblick",
     description:
-      "Welchen Führerschein braucht man, wie viel Laderaum reicht für Ihre Wohnung — und worauf Sie bei der Buchung achten sollten.",
+      "Welchen Führerschein braucht man, wie viel Laderaum reicht für Ihre Wohnung und worauf Sie bei der Buchung achten sollten.",
   },
   {
     href: "/ratgeber/moebel-einlagern/",
@@ -178,14 +178,14 @@ const guides = [
     ),
     title: "Renovierungspflicht beim Auszug: Was Mieter wirklich müssen",
     description:
-      "Schönheitsreparaturen, unwirksame Klauseln, besenrein — was Sie beim Auszug renovieren müssen und was nicht.",
+      "Schönheitsreparaturen, unwirksame Klauseln, besenrein: was Sie beim Auszug renovieren müssen und was nicht.",
   },
   {
     href: "/ratgeber/profi-guide-verpacken/",
     icon: <PackBoxIcon />,
     title: "Profi-Guide: Systematisches Verpacken 2026",
     description:
-      "Die richtige Packtechnik für Glas, Möbel und Dokumente — damit nichts zu Bruch geht.",
+      "Die richtige Packtechnik für Glas, Möbel und Dokumente, damit nichts zu Bruch geht.",
   },
   {
     href: "/ratgeber/selbst-vs-profi/",
@@ -198,7 +198,7 @@ const guides = [
     ),
     title: "Selbst umziehen oder Umzugsfirma? Ehrlicher Vergleich",
     description:
-      "Was kostet wirklich mehr — Eigenregie oder Profi? Versteckte Kosten, Risiken und wann welche Option sinnvoll ist.",
+      "Was kostet mehr: Eigenregie oder Profi? Versteckte Kosten, Risiken und wann welche Option sinnvoll ist.",
   },
   {
     href: "/ratgeber/seniorenumzug/",
@@ -211,7 +211,7 @@ const guides = [
     ),
     title: "Seniorenumzug: Stressfrei umziehen im Alter",
     description:
-      "Barrierefreiheit, Aussortieren, emotionale Vorbereitung — Tipps für Betroffene und Angehörige, die beim Umzug unterstützen.",
+      "Barrierefreiheit, Aussortieren, emotionale Vorbereitung: Tipps für Betroffene und Angehörige, die beim Umzug unterstützen.",
   },
   {
     href: "/ratgeber/sonderurlaub/",
@@ -226,7 +226,7 @@ const guides = [
     ),
     title: "Sonderurlaub beim Umzug: Wer hat Anspruch?",
     description:
-      "Gesetzlicher Anspruch, Tarifverträge, wie man den freien Tag beantragt — und was gilt, wenn keine Regelung existiert.",
+      "Wann es einen freien Tag gibt, was im öffentlichen Dienst gilt und wie Sie anfragen.",
   },
   {
     href: "/ratgeber/sperrgut/",
@@ -241,7 +241,7 @@ const guides = [
     ),
     title: "Sperrgut: Was gilt als sperrig & wie transportiert man es?",
     description:
-      "Kühlschrank, Waschmaschine, Klavier, Wasserbett — besondere Regeln für den Transport von Sperrgutstücken erklärt.",
+      "Kühlschrank, Waschmaschine, Klavier, Wasserbett: besondere Regeln für den Transport von Sperrgutstücken erklärt.",
   },
   {
     href: "/ratgeber/steuerspartipps/",
@@ -260,7 +260,7 @@ const guides = [
     ),
     title: "Studentenumzug: Günstig & stressfrei ins WG-Zimmer",
     description:
-      "Kosten senken, BAföG-Adressänderung nicht vergessen, Erstausstattung realistisch planen — ohne teure Fehler beim ersten Umzug.",
+      "Kosten senken, BAföG-Adressänderung nicht vergessen, Erstausstattung realistisch planen, ohne teure Fehler beim ersten Umzug.",
   },
   {
     href: "/ratgeber/teilumzug/",
@@ -275,7 +275,7 @@ const guides = [
     ),
     title: "Teilumzug: Wann er sich lohnt & wie man ihn plant",
     description:
-      "WG-Auszug, einzelne Möbel, Beiladung — was ein Teilumzug ist, wann welche Transportoption sinnvoll ist und wie man Kosten spart.",
+      "WG-Auszug, einzelne Möbel, Beiladung: was ein Teilumzug ist, wann welche Transportoption sinnvoll ist und wie man Kosten spart.",
   },
   {
     href: "/ratgeber/ummelden/",
@@ -290,7 +290,7 @@ const guides = [
     ),
     title: "Ummelden nach dem Umzug: Fristen & Checkliste",
     description:
-      "Wann muss man sich ummelden, was ist mitzubringen — und welche Behörden informiert man selbst? Alles auf einen Blick.",
+      "Wann muss man sich ummelden, was ist mitzubringen und welche Behörden informiert man selbst? Alles auf einen Blick.",
   },
   {
     href: "/ratgeber/umzugsfirma-finden/",
@@ -318,7 +318,7 @@ const guides = [
     ),
     title: "Umzug mit Kindern: Stressfrei umziehen mit der Familie",
     description:
-      "Schulwechsel, Kita-Anmeldung, emotionale Vorbereitung — wie Sie einen Umzug mit Kindern altersgerecht planen.",
+      "Schulwechsel, Kita-Anmeldung, emotionale Vorbereitung: wie Sie einen Umzug mit Kindern altersgerecht planen.",
   },
   {
     href: "/ratgeber/haustiere/",
@@ -333,7 +333,7 @@ const guides = [
     ),
     title: "Umzug mit Haustieren: Katze, Hund & Co. stressfrei umziehen",
     description:
-      "Was Tierbesitzer vor, während und nach dem Umzug beachten sollten — mit konkreten Tipps je nach Tierart.",
+      "Was Tierbesitzer vor, während und nach dem Umzug beachten sollten, mit konkreten Tipps je nach Tierart.",
   },
   {
     href: "/ratgeber/umzugshelfer/",
@@ -347,7 +347,7 @@ const guides = [
     ),
     title: "Umzugshelfer organisieren: Freunde, Studenten oder Profis?",
     description:
-      "Was kosten Umzugshelfer, was gilt bei Mindestlohn und Haftung — und wie Sie den Umzugstag mit der richtigen Mannschaft reibungslos planen.",
+      "Was kosten Umzugshelfer, was gilt bei Mindestlohn und Haftung und wie Sie den Umzugstag mit der richtigen Mannschaft reibungslos planen.",
   },
   {
     href: "/ratgeber/wohnungsaufloesung/",
@@ -359,7 +359,7 @@ const guides = [
     ),
     title: "Wohnungsauflösung: Todesfall, Pflegeheim & Umzug",
     description:
-      "Sonderkündigungsrecht § 580 BGB, Vollmacht bei Demenz, Sozialamt, Kosten und Steuerabzug — rechtlich sicher durch einen schwierigen Schritt.",
+      "Mietvertrag kündigen, Vollmacht, Kosten der Räumung und die Schritte der Reihe nach, nach Todesfall oder Umzug ins Pflegeheim.",
   },
 ];
 
@@ -374,7 +374,7 @@ export default function RatgeberPage() {
       <div className="mb-10">
         <h1 className="text-3xl font-bold text-[#0D2137] sm:text-4xl">Ratgeber</h1>
         <p className="mt-3 text-[#5A7A8A]">
-          Fundiertes Wissen für einen reibungslosen Umzug — kostenlos und ohne Anmeldung.
+          Fundiertes Wissen für einen reibungslosen Umzug, kostenlos und ohne Anmeldung.
         </p>
       </div>
 

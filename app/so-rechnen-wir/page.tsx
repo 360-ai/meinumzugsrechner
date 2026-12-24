@@ -1,45 +1,79 @@
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { METHODOLOGY_FAQS } from "@/lib/methodology-faq";
+import { HOME_SIZES, priceFor } from "@/lib/price-table";
 import { webPageAndFaqSchema } from "@/lib/schema";
-import { pageCanonical } from "@/lib/site";
-import { QUICK_MODEL_NOTICE } from "@/lib/market-benchmark";
+import { SITE_CONTENT_DATE_LABEL, pageCanonical } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
-const TITLE = "So rechnen wir: Annahmen und Grenzen | meinumzugsrechner.de";
-const DESC = "So entsteht die vorläufige Umzugskostenschätzung: Preisannahmen, Rechenweg und Grenzen des Schnell- und Detailmodus.";
-export const metadata: Metadata = { title: TITLE, description: DESC, ...pageCanonical("/so-rechnen-wir/") };
+import type { ReactNode } from "react";
+
+const TITLE = "So rechnen wir: Methode, Quellen und Grenzen";
+const DESC = "Wie der Umzugskostenrechner zu seinem Preisrahmen kommt: Preisbänder, Entfernung, Region, Möbelliste und wo die Grenzen liegen.";
+
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESC,
+  ...pageCanonical("/so-rechnen-wir/"),
+  openGraph: { title: TITLE, description: DESC, url: "/so-rechnen-wir/" },
+};
+
+function Block({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
+      <h2 className="mb-3 text-lg font-bold text-[#0D2137]">{title}</h2>
+      <div className="space-y-3 text-sm leading-relaxed text-[#5A7A8A]">{children}</div>
+    </section>
+  );
+}
+
 export default function SoRechnenWirPage() {
-  return <>
-    <JsonLd id="ld-so-rechnen-wir" data={webPageAndFaqSchema({ path: "/so-rechnen-wir/", title: TITLE, description: DESC, faqs: METHODOLOGY_FAQS })} />
-    <div className="mx-auto max-w-3xl px-4 pb-16 pt-10 sm:px-6">
-      <Link href="/" className="text-sm text-[#0088CC] hover:underline">Zur Startseite</Link>
-      <h1 className="mt-6 text-3xl font-bold text-[#0D2137]">So rechnen wir</h1>
-      <p className="mt-4 rounded-2xl border border-[#FF770040] bg-[#FFF3E8] p-4 text-sm leading-relaxed text-[#0D2137]">{QUICK_MODEL_NOTICE}</p>
-      <section className="mt-10 space-y-4 text-sm leading-relaxed text-[#5A7A8A]">
-        <h2 className="text-xl font-bold text-[#0D2137]">Was die Schnellschätzung berücksichtigt</h2>
-        <p>Wohnfläche, Zimmerzahl, Haushaltsgröße, Bundesland und Entfernung bestimmen den Preisrahmen. Grundlage sind interne Preisbänder. Sie wurden nicht durch eine repräsentative Auswertung aktueller Angebote bestätigt. Die Ergebnisse sind deshalb eine erste Rechenhilfe zur Vorbereitung Ihrer Anfrage.</p>
-        <p>Etagen, Aufzüge, Laufwege, Umzugstermin, besondere Möbel und Zusatzleistungen werden im Schnellmodus nicht abgefragt und verändern dort den Preis nicht. Bundeslandfaktoren sind pauschale Annahmen. Stadtseiten verwenden dasselbe Modell und enthalten keine eigenen lokalen Preisstudien.</p>
-      </section>
-      <section className="mt-10 space-y-4 text-sm leading-relaxed text-[#5A7A8A]">
-        <h2 className="text-xl font-bold text-[#0D2137]">Rechenweg und technische Stützpunkte</h2>
-        <p>Für die Größe verwenden wir Stützpunkte bei 30, 55, 75, 100 und 130 m² sowie bei 1 bis 5 Zimmern. Zwischen den Flächenwerten rechnen wir linear. Maßgeblich ist die größere Einordnung aus Fläche und Zimmerzahl. Haushaltsgröße und Bundesland verändern die Preisbänder über pauschale Faktoren.</p>
-        <p>Die bisherigen Preisbänder für lokale, regionale und weite Umzüge liegen rechnerisch bei 50, 200 und 600 km. Bis 50 km bleibt das lokale Band gleich. Dazwischen werden die Preise linear interpoliert; oberhalb von 600 km läuft die Steigung des letzten Abschnitts weiter. Insbesondere 600 km ist eine technische Annahme, kein aus Angeboten ermittelter Schwellenwert.</p>
-        <p>Über 130 m² oder 5 Zimmer wird das Haus-Preisband je weiterer Größenstufe um 25 Prozent erhöht. Eine Stufe entspricht 30 m² oder einem zusätzlichen Zimmer; die größere Überschreitung zählt. Diese Fortschreibung verhindert identische Ergebnisse für stark unterschiedlich große Haushalte. Für diese Bereiche fehlen belegte Preisgrundlagen.</p>
-        <p>Die Ausgabe wird auf 50 Euro gerundet. Kleine Eingabeänderungen können deshalb denselben angezeigten Betrag ergeben. Unterstützt werden 10 bis 500 m², 1 bis 15 Zimmer und 0 bis 2.000 km.</p>
-      </section>
-      <section className="mt-10 space-y-4 text-sm leading-relaxed text-[#5A7A8A]">
-        <h2 className="text-xl font-bold text-[#0D2137]">Beispiel und Grenzen</h2>
-        <p>75 m², 3 Zimmer, 2 Personen, Hessen und 50 km ergeben im Modell 900 bis 1.500 Euro. Bei 200 km sind es 1.300 bis 2.200 Euro. Dies sind Rechenbeispiele, keine verifizierten Angebote.</p>
-        <p>Volumen, Personal und Arbeitszeit werden separat überschlagen. Die Zeitangabe im Schnellmodus enthält keine Fahrzeit und ist kein Ablaufplan. Das geschätzte Volumen ist im bisherigen Modell auf 220 m³ begrenzt; bei sehr großen Haushalten ersetzt es keine Inventarliste. Auch die ergänzende Selbstumzugsschätzung ist vereinfacht und kann zusätzliche Fahrt- oder Miettage nicht zuverlässig abbilden.</p>
-        <p>Der Detailmodus nutzt eine eigene interne Zeit- und Preismatrix. Das Volumen wird je Gegenstandsart mit vorläufigen Ladevolumen angesetzt, zum Beispiel 0,2 m³ für einen Nachttisch und 3 m³ für einen großen Kleiderschrank. Das sind keine vermessenen Möbelmaße. Küchengeräte zählen unabhängig davon, ob eine Küchenzeile mitgenommen wird. Personenminuten werden durch die Helferzahl geteilt; für den Preis kann eine längere Mindestzeit gelten. Beide Zeiten werden getrennt angezeigt. Auch diese Berechnung befindet sich in der Erprobung. Mehr Eingaben helfen bei der Vorbereitung einer Angebotsanfrage, belegen aber noch keine höhere Preisgenauigkeit. Lassen Sie sich Leistungen, Umsatzsteuer, Versicherung und mögliche Zuschläge im konkreten Angebot ausweisen.</p>
-      </section>
-      <section className="mt-10 rounded-2xl bg-[#EBF6FD] p-6">
-        <h2 className="text-lg font-bold text-[#0D2137]">Den eigenen Umzug vorbereiten</h2>
-        <p className="mt-2 text-sm text-[#5A7A8A]">Nutzen Sie die Schätzung als Ausgangspunkt und vergleichen Sie Angebote mit demselben Leistungsumfang.</p>
-        <Link href="/rechner/" className="mt-4 inline-flex rounded-full bg-[#FFCC00] px-8 py-3 font-bold text-[#0D2137]">Zum Umzugskosten-Rechner</Link>
-      </section>
-      <section className="mt-10"><h2 className="mb-4 text-xl font-bold text-[#0D2137]">Fragen zur Methodik</h2><FaqAccordion items={METHODOLOGY_FAQS} /></section>
-    </div>
-  </>;
+  const three = HOME_SIZES[2];
+  return (
+    <>
+      <JsonLd id="ld-so-rechnen-wir" data={webPageAndFaqSchema({ path: "/so-rechnen-wir/", title: TITLE, description: DESC, faqs: METHODOLOGY_FAQS })} />
+      <div className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6">
+        <Breadcrumbs items={[{ name: "So rechnen wir", path: "/so-rechnen-wir/" }]} />
+        <h1 className="text-3xl font-bold text-[#0D2137]">So rechnen wir</h1>
+        <p className="mb-8 mt-3 leading-relaxed text-[#5A7A8A]">
+          Der Rechner zeigt, womit Sie bei einer Umzugsfirma ungefähr rechnen können. Hier steht, wie der Betrag entsteht und wo er ungenau wird. Stand: {SITE_CONTENT_DATE_LABEL}.
+        </p>
+        <div className="space-y-6">
+          <Block title="Woher die Preise kommen">
+            <p>Grundlage sind eigene Preisbänder für fünf Wohnungsgrößen. Wir haben sie mit veröffentlichten Preisspannen aus mehreren deutschen Umzugsratgebern und von Umzugsfirmen abgeglichen. Wo die Quellen auseinanderliegen, haben wir die Mitte gewählt.</p>
+            <p>Das ist keine eigene Marktstudie. Wir haben keine Sammlung echter Angebote ausgewertet. Die Beträge verstehen wir als Endpreise für Privatkunden, auch wenn nicht jede Quelle die Mehrwertsteuer ausweist.</p>
+          </Block>
+          <Block title="Schnellschätzung">
+            <p><strong className="text-[#0D2137]">Größe:</strong> Aus Wohnfläche und Zimmerzahl zählt der größere Wert. Stützpunkte sind 30, 55, 75, 100 und 130 m². Dazwischen rechnen wir gleichmäßig.</p>
+            <p><strong className="text-[#0D2137]">Entfernung:</strong> Bis 50 km bleibt der Preis gleich. Danach steigt er bis 200 und bis 400 km. Ab 400 km steigt er je Kilometer nur noch halb so stark.</p>
+            <p><strong className="text-[#0D2137]">Haushalt:</strong> Bei einer Person ziehen wir 8 Prozent ab. Ab drei Personen kommen 10 Prozent dazu, ab fünf Personen 20 Prozent.</p>
+            <p><strong className="text-[#0D2137]">Bundesland:</strong> Pauschale Faktoren von 6 Prozent Abschlag bis 8 Prozent Aufschlag. Sie sind Annahmen und gelten für das ganze Land, nicht für einzelne Städte.</p>
+            <p><strong className="text-[#0D2137]">Beispiel:</strong> 75 m², 3 Zimmer, 2 Personen, Hessen: {priceFor(three, 50).range} bei 50 km und {priceFor(three, 200).range} bei 200 km.</p>
+          </Block>
+          <Block title="Berechnung mit Möbelliste">
+            <p>Jedes Möbelstück und jeder Karton hat einen Wert für Volumen und Arbeitszeit. Daraus ergeben sich Fahrzeug, Teamgröße und Stunden. Etagen ohne Aufzug, enge Treppen, Altbau und lange Laufwege verlängern die Arbeitszeit.</p>
+            <p>Dazu kommen Fahrzeit und Kilometer für Hin- und Rückweg, ein Aufschlag für Samstag, Sonntag und bundesweite Feiertage sowie die gewählten Zusatzleistungen. Kleine Mengen tragen die Strecke nur anteilig, weil sie oft zusammen mit anderer Ladung fahren.</p>
+            <p>Regionale Feiertage, Saison und kurzfristige Buchung berücksichtigt der Rechner nicht.</p>
+          </Block>
+          <Block title="Wo der Rechner ungenau wird">
+            <ul className="list-disc space-y-1 pl-5">
+              <li>bei mehr als 130 m² oder mehr als 5 Zimmern</li>
+              <li>bei Strecken über 600 km und Umzügen ins Ausland</li>
+              <li>bei sehr wenig oder sehr viel Hausrat für die Wohnungsgröße, wenn Sie nur schnell schätzen</li>
+              <li>bei Klavier, Tresor, Kunst und schwer erreichbaren Häusern</li>
+            </ul>
+            <p>In diesen Fällen hilft eine Besichtigung vor Ort oder per Video. Alle Beträge sind auf 50 Euro gerundet.</p>
+          </Block>
+          <section>
+            <h2 className="mb-4 text-xl font-bold text-[#0D2137]">Fragen zur Methode</h2>
+            <FaqAccordion items={METHODOLOGY_FAQS} />
+          </section>
+          <div className="rounded-2xl p-6 text-center" style={{ backgroundColor: "#EBF6FD" }}>
+            <Link href="/rechner/" className="inline-flex rounded-full bg-[#FFCC00] px-8 py-3 font-bold text-[#0D2137]">Zum Umzugskosten-Rechner</Link>
+          </div>
+        </div>
+      </div>
+    </>
+  );
 }
