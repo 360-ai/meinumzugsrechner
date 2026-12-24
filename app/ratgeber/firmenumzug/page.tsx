@@ -116,7 +116,7 @@ export default function FirmenumzugRatgeberPage() {
               ].map((row) => (
                 <div key={row.zeitpunkt} className="flex gap-3 rounded-xl bg-white px-4 py-3">
                   <span className="w-36 flex-shrink-0 font-medium text-[#0088CC]">{row.zeitpunkt}</span>
-                  <span className="text-[#5A7A8A]">{row.aufgabe}</span>
+                  <span className="min-w-0 break-words text-[#5A7A8A]" lang="de" style={{ hyphens: "auto" }}>{row.aufgabe}</span>
                 </div>
               ))}
             </div>
