@@ -28,3 +28,11 @@ body {
     display: none !important;
   }
 }
+
+/* Lange deutsche Wörter in Überschriften auf schmalen Geräten trennen. */
+h1,
+h2,
+h3 {
+  hyphens: auto;
+  overflow-wrap: break-word;
+}

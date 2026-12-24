@@ -82,7 +82,7 @@ function DesktopNavLink({ entry }: { entry: NavEntry }) {
   return (
     <Link
       href={entry.href}
-      className="hidden md:inline-flex font-medium text-[var(--text-muted)] hover:text-primary transition-colors px-2 py-1.5"
+      className="hidden lg:inline-flex font-medium text-[var(--text-muted)] hover:text-primary transition-colors px-2 py-1.5"
     >
       {entry.label}
     </Link>
@@ -96,7 +96,7 @@ function DesktopNavDropdown({ entry }: { entry: NavEntry }) {
   if (!hasGroups && !hasItems) return <DesktopNavLink entry={entry} />;
 
   return (
-    <div className="relative group hidden md:block">
+    <div className="relative group hidden lg:block">
       <Link
         href={entry.href}
         className="font-medium text-[var(--text-muted)] hover:text-primary transition-colors px-2 py-1.5 inline-flex items-center gap-0.5"
@@ -183,13 +183,13 @@ export function Header() {
           ))}
           <Link
             href="/rechner/"
-            className="hidden md:inline-flex touch-target items-center justify-center whitespace-nowrap rounded-full bg-accent px-5 py-2 text-sm font-bold text-white hover:opacity-90 transition-opacity ml-2"
+            className="hidden lg:inline-flex touch-target items-center justify-center whitespace-nowrap rounded-full bg-accent px-5 py-2 text-sm font-bold text-white hover:opacity-90 transition-opacity ml-2"
           >
             Jetzt berechnen
           </Link>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden ml-1 p-2 rounded-md hover:bg-slate-100 transition-colors"
+            className="lg:hidden ml-1 p-2 rounded-md hover:bg-slate-100 transition-colors"
             aria-label={mobileOpen ? "Menü schließen" : "Menü öffnen"}
             aria-expanded={mobileOpen}
           >
@@ -212,7 +212,7 @@ export function Header() {
       </div>
 
       {mobileOpen && (
-        <div className="absolute top-full left-0 w-full border-t border-slate-200 bg-white shadow-lg md:hidden z-50 max-h-[min(80vh,calc(100dvh-4rem))] overflow-y-auto">
+        <div className="absolute top-full left-0 w-full border-t border-slate-200 bg-white shadow-lg lg:hidden z-50 max-h-[min(80vh,calc(100dvh-4rem))] overflow-y-auto">
           <nav className="flex flex-col px-4 py-2" aria-label="Mobilmenü">
             {NAV_STRUCTURE.map((entry) => {
               const hasGroups = entry.groups && entry.groups.length > 0;
