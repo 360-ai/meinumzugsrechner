@@ -98,7 +98,7 @@ export default function MaterialtippsPage() {
         },
         {
           name: "Matratzenhülle / Matratzenfolie",
-          description: "Schützt die Matratze vor Schmutz, Feuchtigkeit und Beschädigungen beim Transport, unverzichtbar bei jedem Umzug.",
+          description: "Schützt die Matratze vor Schmutz, Feuchtigkeit und Beschädigungen beim Transport.",
           tag: "Hygieneschutz",
           href: "https://www.amazon.de/dp/B0C4LJ1G2L?th=1&linkCode=ll2&tag=360ai07-21&linkId=8173093651701ca711fa75799aec885b&ref_=as_li_ss_tl",
         },
@@ -111,7 +111,7 @@ export default function MaterialtippsPage() {
       products: [
         {
           name: "Möbeltransportgurt (Schultertragegurt)",
-          description: "Verteilt das Gewicht auf Schultern und Hüfte statt auf den Rücken, unverzichtbar für schwere Möbel.",
+          description: "Verteilt das Gewicht auf Schultern und Hüfte statt auf den Rücken. Hilfreich bei schweren Möbeln.",
           tag: "Rückenschonend",
           href: "https://www.amazon.de/dp/B0CFPP9GW2?linkCode=ll2&tag=360ai07-21&linkId=188da7fdeee4cbc5b3e808bff4206bf5&ref_=as_li_ss_tl",
         },

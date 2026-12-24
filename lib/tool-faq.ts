@@ -170,7 +170,7 @@ export const SONDERURLAUB_FAQS: { question: string; answer: string }[] = [
   {
     question: "Was ist der Unterschied zwischen Sonderurlaub und Urlaub?",
     answer:
-      "Sonderurlaub wird zusätzlich zum regulären Jahresurlaub gewährt und verringert diesen nicht. Er ist in der Regel bezahlt. Regulärer Urlaub zählt dagegen auf das Jahreskontingent. Wer keinen Sonderurlaubsanspruch hat, muss also seinen regulären Urlaub nutzen, oder mit dem Arbeitgeber eine unbezahlte Freistellung vereinbaren.",
+      "Sonderurlaub wird zusätzlich zum regulären Jahresurlaub gewährt und verringert diesen nicht. Er ist in der Regel bezahlt. Regulärer Urlaub zählt dagegen auf das Jahreskontingent. Wer keinen Sonderurlaubsanspruch hat, muss also seinen regulären Urlaub nutzen oder mit dem Arbeitgeber eine unbezahlte Freistellung vereinbaren.",
   },
 ];
 
@@ -196,7 +196,7 @@ export const STUDENTENUMZUG_FAQS: { question: string; answer: string }[] = [
   {
     question: "Wo bekomme ich günstig Umzugskartons?",
     answer:
-      "Schwarzes Brett und Aushänge an der Universität sind die erste Anlaufstelle. Dort werden Kartons nach Umzügen oft kostenlos abgegeben. Auch Kleinanzeigenportale und lokale Facebook-Gruppen sind ergiebig. Supermärkte und Getränkemärkte geben stabile Kartons oft gratis ab. Wer auf Nummer sicher gehen will, kauft oder mietet neue Kartons, für einen kleinen Haushalt sind 20 bis 30 Stück ausreichend.",
+      "Schwarzes Brett und Aushänge an der Universität sind die erste Anlaufstelle. Dort werden Kartons nach Umzügen oft kostenlos abgegeben. Auch Kleinanzeigenportale und lokale Facebook-Gruppen sind ergiebig. Supermärkte und Getränkemärkte geben stabile Kartons oft gratis ab. Wer auf Nummer sicher gehen will, kauft oder mietet neue Kartons. Für einen kleinen Haushalt sind 20 bis 30 Stück ausreichend.",
   },
   {
     question: "Was brauche ich wirklich für die erste eigene Wohnung?",
@@ -209,12 +209,12 @@ export const SENIORENUMZUG_FAQS: { question: string; answer: string }[] = [
   {
     question: "Wann sollte man mit der Planung eines Seniorenumzugs beginnen?",
     answer:
-      "Mindestens drei bis sechs Monate im Voraus. Anders als bei jüngeren Menschen sind Seniorenumzüge oft mit mehr Entscheidungen verbunden, Wohnform, Ausstattung, Barrierefreiheit, Aussortieren von Jahrzehnte altem Hausrat. Wer ausreichend Zeit einplant, vermeidet Zeitdruck und kann die Entscheidungen in Ruhe treffen.",
+      "Mindestens drei bis sechs Monate im Voraus. Anders als bei jüngeren Menschen sind Seniorenumzüge oft mit mehr Entscheidungen verbunden: Wohnform, Ausstattung, Barrierefreiheit und das Aussortieren von altem Hausrat. Wer ausreichend Zeit einplant, vermeidet Zeitdruck und kann die Entscheidungen in Ruhe treffen.",
   },
   {
     question: "Worauf achte ich bei der neuen Wohnung auf Barrierefreiheit?",
     answer:
-      "Wichtige Punkte: ebener Zugang ohne Stufen, Aufzug im Gebäude (oder Erdgeschosslage), bodengleiche Dusche, Haltegriffe im Bad, breite Türen (mindestens 80 cm für Rollator), rutschfeste Böden. Vor der Entscheidung sollte die Wohnung persönlich besichtigt werden, Fotos zeigen Barrieren oft nicht zuverlässig.",
+      "Wichtige Punkte: ebener Zugang ohne Stufen, Aufzug im Gebäude (oder Erdgeschosslage), bodengleiche Dusche, Haltegriffe im Bad, breite Türen (mindestens 80 cm für Rollator), rutschfeste Böden. Vor der Entscheidung sollte die Wohnung persönlich besichtigt werden. Fotos zeigen Barrieren oft nicht zuverlässig.",
   },
   {
     question: "Wie gehe ich mit dem Aussortieren um, wenn ich Jahrzehnte angesammelt habe?",
@@ -233,7 +233,7 @@ export const SENIORENUMZUG_FAQS: { question: string; answer: string }[] = [
   {
     question: "Wie unterstütze ich ältere Eltern beim Umzug am besten?",
     answer:
-      "Nicht alles übernehmen, Selbstbestimmung ist wichtig. Besser: gemeinsam planen, Entscheidungen nicht abnehmen sondern begleiten. Am Umzugstag selbst für Rückzugsmöglichkeit sorgen, damit die Person nicht mitten im Chaos stehen muss. Nach dem Umzug Zeit mitbringen, um die neue Umgebung gemeinsam zu erkunden und beim Einrichten zu helfen.",
+      "Nicht alles übernehmen. Selbstbestimmung ist wichtig. Besser: gemeinsam planen, Entscheidungen nicht abnehmen sondern begleiten. Am Umzugstag selbst für Rückzugsmöglichkeit sorgen, damit die Person nicht mitten im Chaos stehen muss. Nach dem Umzug Zeit mitbringen, um die neue Umgebung gemeinsam zu erkunden und beim Einrichten zu helfen.",
   },
 ];
 
@@ -255,7 +255,7 @@ export const FIRMENUMZUG_FAQS: { question: string; answer: string }[] = [
   {
     question: "Was passiert mit der IT beim Firmenumzug?",
     answer:
-      "IT ist oft der kritischste Punkt. Internetzugang an der neuen Adresse muss rechtzeitig bestellt werden, Vorlaufzeiten von sechs bis acht Wochen sind je nach Anbieter normal. Server, Workstations und Netzwerkinfrastruktur sollten von Fachleuten transportiert und neu aufgesetzt werden. Am Umzugstag selbst ist ein dediziertes IT-Team oder ein externer Dienstleister sinnvoll.",
+      "IT ist oft der kritischste Punkt. Internetzugang an der neuen Adresse muss rechtzeitig bestellt werden. Vorlaufzeiten von sechs bis acht Wochen sind je nach Anbieter normal. Server, Workstations und Netzwerkinfrastruktur sollten von Fachleuten transportiert und neu aufgesetzt werden. Am Umzugstag selbst ist ein dediziertes IT-Team oder ein externer Dienstleister sinnvoll.",
   },
   {
     question: "Muss das Gewerbe beim Umzug umgemeldet werden?",
@@ -264,7 +264,7 @@ export const FIRMENUMZUG_FAQS: { question: string; answer: string }[] = [
   {
     question: "Wie binde ich Mitarbeiter in die Umzugsplanung ein?",
     answer:
-      "So früh wie möglich informieren, Gerüchte entstehen schnell und verunsichern. Klare Kommunikation über Termin, neue Adresse und Erreichbarkeit per ÖPNV ist essenziell. Mitarbeiter, die auf ihren eigenen Weg zur Arbeit angewiesen sind, brauchen Zeit, um Anfahrtswege zu planen. Wer den Umzug im Team kommuniziert und bei der Planung einbezieht, reduziert Widerstand und Unsicherheit.",
+      "So früh wie möglich informieren. Gerüchte entstehen schnell und verunsichern. Klare Kommunikation über Termin, neue Adresse und Erreichbarkeit per ÖPNV ist essenziell. Mitarbeiter, die auf ihren eigenen Weg zur Arbeit angewiesen sind, brauchen Zeit, um Anfahrtswege zu planen. Wer den Umzug im Team kommuniziert und bei der Planung einbezieht, reduziert Widerstand und Unsicherheit.",
   },
 ];
 
@@ -277,12 +277,12 @@ export const TEILUMZUG_FAQS: { question: string; answer: string }[] = [
   {
     question: "Wann lohnt sich eine Beiladung?",
     answer:
-      "Beiladung bedeutet: das eigene Umzugsgut fährt im LKW eines anderen Kunden mit, der in die gleiche Richtung fährt. Das lohnt sich, wenn man wenig Gepäck hat, beim Termin flexibel ist und nicht in Eile umziehen muss. Die Kosten liegen oft bei 30 bis 70 Prozent eines Direkttransports. Anbieter vermitteln Beiladungen über spezialisierte Plattformen, die Vorlaufzeit beträgt meist mehrere Wochen.",
+      "Beiladung bedeutet: das eigene Umzugsgut fährt im LKW eines anderen Kunden mit, der in die gleiche Richtung fährt. Das lohnt sich, wenn man wenig Gepäck hat, beim Termin flexibel ist und nicht in Eile umziehen muss. Je nach Menge und Strecke liegen die Kosten oft bei 150 bis 500 Euro. Rechnen Sie mit mehreren Wochen Vorlauf.",
   },
   {
     question: "Brauche ich für einen Teilumzug eine Umzugsfirma?",
     answer:
-      "Nicht zwingend. Ein Transporter, den man selbst fährt, reicht für kleine Mengen oft aus. Wer schwere Einzelmöbel wie ein Sofa, einen Kleiderschrank oder ein Bett transportieren muss, ist mit mindestens zwei kräftigen Personen gut beraten, oder beauftragt eine Firma nur für den Transport der schweren Teile.",
+      "Nicht zwingend. Ein Transporter, den man selbst fährt, reicht für kleine Mengen oft aus. Wer schwere Einzelmöbel wie ein Sofa, einen Kleiderschrank oder ein Bett transportieren muss, ist mit mindestens zwei kräftigen Personen gut beraten oder beauftragt eine Firma nur für den Transport der schweren Teile.",
   },
   {
     question: "Wie plane ich den Platzbedarf für einen Teilumzug?",
@@ -302,7 +302,7 @@ export const LKW_MIETEN_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "Welche Transportergröße brauche ich für meinen Umzug?",
-    answer: "Als Orientierung: etwa 11 m³ für 1 Zimmer, 23 m³ für 2 Zimmer und 34 m³ für 3 Zimmer. Ein 3,5-Tonner fasst je nach Aufbau etwa 10 bis 20 m³. Ab 2 Zimmern planen Sie also mehrere Fahrten oder einen größeren LKW ein.",
+    answer: "Als Orientierung: etwa 11 m³ für 1 Zimmer, 23 bis 25 m³ für 2 Zimmer und 34 m³ für 3 Zimmer. Ein 3,5-Tonner fasst je nach Aufbau etwa 10 bis 20 m³. Ab 2 Zimmern planen Sie also mehrere Fahrten oder einen größeren LKW ein.",
   },
   {
     question: "Lohnt sich eine Ladebordwand?",
@@ -311,12 +311,12 @@ export const LKW_MIETEN_FAQS: { question: string; answer: string }[] = [
   {
     question: "Was sollte ich bei der Beladung beachten?",
     answer:
-      "Schwere Kartons und Möbel nach unten, leichte nach oben. Gewicht gleichmäßig auf beide Fahrzeugseiten verteilen, Schieflage erzeugt beim Fahren gefährliche Fliehkräfte. Möbel mit Packdecken schützen, nicht mit Schnüren, die ins Material einschneiden. Alles mit Spanngurten gegen Verrutschen sichern. Kühlschrank und Waschmaschine immer aufrecht stellen.",
+      "Schwere Kartons und Möbel nach unten, leichte nach oben. Gewicht gleichmäßig auf beide Fahrzeugseiten verteilen. Schieflage erzeugt beim Fahren gefährliche Fliehkräfte. Möbel mit Packdecken schützen, nicht mit Schnüren, die ins Material einschneiden. Alles mit Spanngurten gegen Verrutschen sichern. Kühlschrank und Waschmaschine immer aufrecht stellen.",
   },
   {
     question: "Brauche ich eine Vollkaskoversicherung für den Mietwagen?",
     answer:
-      "Empfehlenswert ja. Die meisten Mietverträge haben eine Haftungsbeschränkung, ohne Vollkasko zahlt man bei Schäden bis zur vereinbarten Selbstbeteiligung selbst. Gerade bei Einparkschäden in engen Höfen oder Tiefgaragen ist das Risiko real. Manche Kreditkarten bieten Mietwagenschutz, aber oft nur für PKW, nicht für Transporter, vorher prüfen.",
+      "Empfehlenswert ja. Die meisten Mietverträge haben eine Haftungsbeschränkung. Ohne Vollkasko zahlt man bei Schäden bis zur vereinbarten Selbstbeteiligung selbst. Gerade bei Einparkschäden in engen Höfen oder Tiefgaragen ist das Risiko real. Manche Kreditkarten bieten Mietwagenschutz, aber oft nur für PKW, nicht für Transporter. Vorher prüfen.",
   },
   {
     question: "Wie früh sollte ich den Transporter buchen?",
@@ -383,7 +383,7 @@ export const MOEBEL_EINLAGERN_FAQS: { question: string; answer: string }[] = [
   {
     question: "Wie bereite ich Möbel optimal für die Lagerung vor?",
     answer:
-      "Möbel demontieren wo möglich, spart Platz und verhindert Schäden durch Eigengewicht. Holzmöbel mit Decken einwickeln, nicht in Plastikfolie, die verhindert die Belüftung und fördert Schimmel. Polstermöbel aufrecht stellen, nicht stapeln. Schränke können gestapelt werden, wenn sie stabil genug sind. Einen Lageplan erstellen, damit man später findet, was man sucht.",
+      "Möbel demontieren wo möglich. Das spart Platz und verhindert Schäden durch Eigengewicht. Holzmöbel mit Decken einwickeln, nicht in Plastikfolie. Die verhindert die Belüftung und fördert Schimmel. Polstermöbel aufrecht stellen, nicht stapeln. Schränke können gestapelt werden, wenn sie stabil genug sind. Einen Lageplan erstellen, damit man später findet, was man sucht.",
   },
 ];
 
@@ -400,7 +400,7 @@ export const ENTRUEMPELUNG_FAQS: { question: string; answer: string }[] = [
   {
     question: "Was ist Wertanrechnung und lohnt sie sich?",
     answer:
-      "Seriöse Entrümpler schauen sich verwertbare Gegenstände an, gut erhaltene Möbel, Antiquitäten, funktionstüchtige Elektrogeräte und ziehen deren Marktwert vom Gesamtpreis ab. Im besten Fall, bei sehr hochwertigem Inventar, kann die Entrümpelung dadurch kostenlos oder sogar mit einer kleinen Auszahlung enden. Fordern Sie immer eine schriftliche Aufschlüsselung.",
+      "Seriöse Entrümpler schauen sich verwertbare Gegenstände an, etwa gut erhaltene Möbel, Antiquitäten und funktionierende Elektrogeräte, und ziehen deren Marktwert vom Gesamtpreis ab. Im besten Fall, bei sehr hochwertigem Inventar, kann die Entrümpelung dadurch kostenlos oder sogar mit einer kleinen Auszahlung enden. Fordern Sie immer eine schriftliche Aufschlüsselung.",
   },
   {
     question: "Kann ich vor dem Umzug selbst entrümpeln?",
@@ -492,7 +492,7 @@ export const WOHNUNGSAUFLOESUNG_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "Was kostet eine Wohnungsauflösung für eine 60-m²-Wohnung?",
-    answer: "Bei normaler Füllung rechnen wir mit rund 12 m³ und damit etwa 950 bis 1.950 Euro. Eine volle Wohnung mit Keller kann deutlich mehr kosten. Verwertbare Möbel senken den Preis, wenn die Firma sie anrechnet.",
+    answer: "Bei normaler Füllung rechnen wir mit rund 12 m³ und damit etwa 950 bis 1.900 Euro. Eine volle Wohnung mit Keller kann deutlich mehr kosten. Verwertbare Möbel senken den Preis, wenn die Firma sie anrechnet.",
   },
   {
     question: "Können die Kosten der Wohnungsauflösung steuerlich abgesetzt werden?",
@@ -538,7 +538,7 @@ export const UMZUG_MIT_KINDERN_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "Muss die Kita-Anmeldung am neuen Wohnort vorab erfolgen?",
-    answer: "Ja, unbedingt. Kita-Plätze sind knapp, melden Sie Ihr Kind so früh wie möglich am neuen Wohnort an, idealerweise 3 bis 6 Monate vor dem Umzug. In vielen Städten gibt es zentrale Online-Portale (z. B. Little Bird, Kita-Navigator).",
+    answer: "Ja, unbedingt. Kita-Plätze sind knapp. Melden Sie Ihr Kind so früh wie möglich am neuen Wohnort an, idealerweise 3 bis 6 Monate vor dem Umzug. In vielen Städten gibt es zentrale Online-Portale (z. B. Little Bird, Kita-Navigator).",
   },
 ];
 
@@ -622,7 +622,7 @@ export const UEBERGABEPROTOKOLL_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "Wer erstellt das Übergabeprotokoll?",
-    answer: "Üblicherweise der Vermieter oder die Hausverwaltung. Aber: Wenn der Vermieter keins mitbringt, erstellen Sie selbst eines. Es gibt kein festgelegtes Format, wichtig ist nur, dass beide Parteien es unterschreiben.",
+    answer: "Üblicherweise der Vermieter oder die Hausverwaltung. Aber: Wenn der Vermieter keins mitbringt, erstellen Sie selbst eines. Es gibt kein festgelegtes Format. Wichtig ist nur, dass beide Parteien es unterschreiben.",
   },
   {
     question: "Soll ich Fotos beim Übergabeprotokoll machen?",

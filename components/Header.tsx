@@ -118,6 +118,7 @@ function DesktopNavDropdown({ entry }: { entry: NavEntry }) {
       <div
         className={`invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity absolute top-full pt-1 z-[60] ${hasGroups ? "right-0" : "left-0"}`}
         style={{ pointerEvents: "auto" }}
+        onClick={() => (document.activeElement as HTMLElement | null)?.blur()}
       >
         {hasGroups ? (
           <div className="flex rounded-xl border border-slate-100 bg-white shadow-lg max-h-[min(70vh,600px)] overflow-y-auto">

@@ -122,7 +122,7 @@ const PHASES: Phase[] = [
       { id: "p7-online-shops", label: "Online-Shop-Adressen aktualisieren", text: "Amazon, Zalando, eBay, Apotheke, Lebensmittellieferung, sonstige Lieferdienste: neue Standardadresse setzen." },
       { id: "p7-notruf", label: "Neue Notfallkontakte speichern", text: "Nächstgelegener Arzt, Apotheke, Krankenhaus, Handwerker-Notdienst. Besonders wichtig mit Kindern oder pflegebedürftigen Personen im Haushalt." },
       { id: "p7-nachbarn", label: "Neue Nachbarn kennenlernen", text: "Eine kurze Vorstellung schafft eine gute Grundlage für spätere Anfragen (Paketannahme, Lärm, Gemeinschaftsflächen)." },
-      { id: "p7-kaution", label: "Kaution zurückfordern", text: "Alte Kaution schriftlich anfordern. Vermieter hat üblicherweise bis zu 6 Monate Zeit, bei unrechtmäßigen Abzügen kann man widersprechen." },
+      { id: "p7-kaution", label: "Kaution zurückfordern", text: "Alte Kaution schriftlich anfordern. Vermieter hat üblicherweise bis zu 6 Monate Zeit. Bei unrechtmäßigen Abzügen kann man widersprechen." },
     ],
   },
 ];
@@ -170,7 +170,7 @@ export function UmzugschecklisteClient() {
           />
         </div>
         {progress === 100 && (
-          <p className="mt-3 text-sm font-semibold text-green-600">Alles erledigt, viel Spaß in der neuen Wohnung!</p>
+          <p className="mt-3 text-sm font-semibold text-green-600">Alles erledigt. Viel Spaß in der neuen Wohnung!</p>
         )}
       </div>
 

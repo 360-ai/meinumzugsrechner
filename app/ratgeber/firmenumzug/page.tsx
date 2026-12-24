@@ -38,7 +38,7 @@ const sections: GuideSection[] = [
     heading: "Mietvertrag und Gewerbeanmeldung",
     items: [
       { label: "Kündigungsfrist im Vertrag prüfen", text: "Befristete Verträge enden zum vereinbarten Termin. Bei unbefristeten Verträgen über Geschäftsräume gilt ohne andere Regelung § 580a BGB: Kündigung bis zum dritten Werktag eines Quartals zum Ende des nächsten Quartals." },
-      { label: "Schriftlich kündigen", text: "Kündigung per Einschreiben mit Rückschein, damit ist der Empfang belegt. E-Mail reicht rechtlich oft nicht aus, wenn der Vertrag Schriftform vorschreibt." },
+      { label: "Schriftlich kündigen", text: "Kündigung schriftlich und mit Nachweis zustellen, zum Beispiel per Bote oder Einwurf-Einschreiben. E-Mail reicht rechtlich oft nicht aus, wenn der Vertrag Schriftform vorschreibt." },
       { label: "Gewerbeummeldung", text: "Bei einem Ortswechsel muss das Gewerbe am alten Standort abgemeldet und am neuen neu angemeldet werden. Zuständig ist das Gewerbeamt der jeweiligen Gemeinde." },
       { label: "Handelsregister und Finanzamt", text: "Handelsregistereintrag und Finanzamt über die neue Adresse informieren. Bei Finanzamtswechsel prüfen, ob sich die USt-Identifikationsnummer ändert." },
     ],
@@ -66,7 +66,7 @@ const sections: GuideSection[] = [
       { label: "Impressum und Website", text: "Das Impressum auf der Unternehmenswebsite muss die neue Adresse enthalten. Das ist gesetzlich vorgeschrieben. Außerdem: Google Business-Profil, Social-Media-Profile." },
       { label: "Kunden und Lieferanten", text: "Aktive Geschäftspartner per E-Mail informieren und die neue Adresse in die Signatur aufnehmen. Rechnungen und Vertragsunterlagen auf neue Briefköpfe umstellen." },
       { label: "Behörden und Institutionen", text: "Finanzamt, Gewerbeamt, Handelsregister, Berufsgenossenschaft, Krankenkassen der Mitarbeiter, Berufsverbände. Alles schriftlich und mit Bestätigung." },
-      { label: "Nachsendeauftrag für Post", text: "Einen gewerblichen Nachsendeauftrag bei der Deutschen Post einrichten, fängt Briefe auf, die trotz aller Änderungen noch an die alte Adresse gehen." },
+      { label: "Nachsendeauftrag für Post", text: "Einen gewerblichen Nachsendeauftrag bei der Deutschen Post einrichten. Er fängt Briefe auf, die trotz aller Änderungen noch an die alte Adresse gehen." },
     ],
   },
 ];
@@ -98,7 +98,7 @@ export default function FirmenumzugRatgeberPage() {
           <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
             <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Ein Firmenumzug ist kein Privatumzug. Er braucht mehr Vorlauf</h2>
             <p className="text-sm text-[#5A7A8A] leading-relaxed">
-              Beim Privatumzug hängt der Erfolg vor allem von Planung und Muskelkraft ab. Beim Firmenumzug kommen Mietrecht, IT-Infrastruktur, Mitarbeiterkommunikation und Hunderte von Adressänderungen dazu. Wer zu spät anfängt, arbeitet am ersten Tag im neuen Büro ohne Internet, oder zahlt noch Monate Miete für Räume, die längst leer stehen. Dieser Ratgeber zeigt, was in welcher Reihenfolge zu tun ist.
+              Beim Privatumzug hängt der Erfolg vor allem von Planung und Muskelkraft ab. Beim Firmenumzug kommen Mietrecht, IT-Infrastruktur, Mitarbeiterkommunikation und Hunderte von Adressänderungen dazu. Wer zu spät anfängt, arbeitet am ersten Tag im neuen Büro ohne Internet oder zahlt noch Monate Miete für Räume, die längst leer stehen. Dieser Ratgeber zeigt, was in welcher Reihenfolge zu tun ist.
             </p>
           </div>
 
@@ -128,7 +128,7 @@ export default function FirmenumzugRatgeberPage() {
             <ul className="space-y-3">
               {[
                 { label: "Kündigungsfrist im Vertrag prüfen", text: "Gewerbemietverträge haben keine gesetzliche Einheitsfrist. Üblich sind sechs Monate zum Quartal. Den exakten Stichtag im Kalender vormerken." },
-                { label: "Schriftlich per Einschreiben kündigen", text: "E-Mail reicht rechtlich oft nicht aus, wenn der Vertrag Schriftform vorschreibt. Kündigung per Einschreiben mit Rückschein, damit ist der Empfang belegt." },
+                { label: "Schriftlich per Einschreiben kündigen", text: "E-Mail reicht rechtlich oft nicht aus, wenn der Vertrag Schriftform vorschreibt. Kündigung schriftlich und mit Nachweis zustellen, zum Beispiel per Bote oder Einwurf-Einschreiben." },
                 { label: "Gewerbe ummelden", text: "Am alten Standort abmelden, am neuen anmelden. Zuständig ist das Gewerbeamt der jeweiligen Gemeinde." },
                 { label: "Handelsregister und Finanzamt", text: "Neue Adresse in den Registern aktualisieren. Bei Finanzamtswechsel prüfen, ob sich etwas an der USt-IdNr. ändert." },
               ].map((item) => (
@@ -146,9 +146,9 @@ export default function FirmenumzugRatgeberPage() {
             <ul className="space-y-3">
               {[
                 { label: "Internetanschluss 8 bis 12 Wochen vorher bestellen", text: "Vorlaufzeiten für Geschäftsanschlüsse sind lang. Wer zu spät bestellt, arbeitet am ersten Tag ohne Netz." },
-                { label: "Datensicherung vor dem Transport", text: "Vollständige Sicherung aller Daten auf externen Medien oder in der Cloud, kein IT-Umzug ohne aktuelles Backup." },
+                { label: "Datensicherung vor dem Transport", text: "Vollständige Sicherung aller Daten auf externen Medien oder in der Cloud. Kein IT-Umzug ohne aktuelles Backup." },
                 { label: "Server und Workstations professionell umziehen", text: "Antivibrations-Verpackung, dokumentiertes Verkabeln, Funktionstest vor und nach dem Umzug." },
-                { label: "Telefonnummern portieren", text: "Bestehende Nummern können mitgenommen werden, Portierung frühzeitig beauftragen, das dauert mehrere Wochen." },
+                { label: "Telefonnummern portieren", text: "Bestehende Nummern können mitgenommen werden. Portierung frühzeitig beauftragen, das dauert mehrere Wochen." },
               ].map((item) => (
                 <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
                   <span className="mt-1.5 h-1.5 w-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: "#FF7700", marginTop: "6px" }} />

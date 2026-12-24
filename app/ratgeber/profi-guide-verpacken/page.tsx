@@ -156,7 +156,7 @@ export default function ProfiGuideVerpackenPage() {
               <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
               <span>
                 <strong className="text-[#0D2137]">Reserve-Kartons bereithalten:</strong>{" "}
-                Es tauchen immer Last-Minute-Gegenstände auf, Gardinen, Reinigungsutensilien,
+                Es tauchen immer Last-Minute-Gegenstände auf: Gardinen, Reinigungsutensilien,
                 vergessene Küchenutensilien. 3 bis 5 leere Kartons plus Packpapier griffbereit lassen.
               </span>
             </li>

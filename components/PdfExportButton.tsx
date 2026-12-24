@@ -72,7 +72,7 @@ export function PdfExportButton({ form, result }: Props) {
     addText(`Preisrahmen: ${money(result.korridorUnten)} bis ${money(result.korridorOben)}`, { bold: true });
     if (result.modelNotice) addText(result.modelNotice, { size: 10, gap: 8 });
     addText(`Region: ${result.regionName}`);
-    addText(`Volumen: ca. ${result.meta.volumenM3Schaetzung.toLocaleString("de-DE")} m³`);
+    addText(`Volumen: rund ${Math.round(result.meta.volumenM3Schaetzung)} m³`);
     if (form.summary.quickEstimate) addText(`Karton-Richtwert: ${volume.cartonRange}`);
     addText(`Fahrzeug-Richtwert: ${volume.vehicleLabel}`);
     addText(`Team: ${result.meta.helfer} Personen, Be- und Entladen rund ${result.meta.zeitStunden.toLocaleString("de-DE")} Stunden`);

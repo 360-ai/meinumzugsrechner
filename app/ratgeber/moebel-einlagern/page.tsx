@@ -29,7 +29,7 @@ const sections: GuideSection[] = [
     heading: "Wie viel Platz Sie brauchen",
     items: [
       { label: "WG-Zimmer, 8 bis 11 m³", text: "Etwa 4 bis 5 m²." },
-      { label: "2 Zimmer, rund 23 m³", text: "Etwa 9 bis 12 m²." },
+      { label: "2 Zimmer, rund 23 bis 25 m³", text: "Etwa 9 bis 12 m²." },
       { label: "3 Zimmer, rund 34 m³", text: "Etwa 14 bis 17 m²." },
       { label: "Gang lassen", text: "Wer regelmäßig an etwas muss, braucht mehr Fläche." },
     ],

@@ -30,9 +30,9 @@ const sections: GuideSection[] = [
     heading: "Welche Größe passt",
     items: [
       { label: "1 Zimmer, rund 11 m³", text: "Transporter, eine bis zwei Fahrten." },
-      { label: "2 Zimmer, rund 23 m³", text: "Großer Transporter mit Kofferaufbau, zwei Fahrten." },
+      { label: "2 Zimmer, rund 23 bis 25 m³", text: "Großer Transporter mit Kofferaufbau, zwei Fahrten." },
       { label: "3 Zimmer, rund 34 m³", text: "7,5-Tonner oder drei Transporterfahrten." },
-      { label: "4 Zimmer, rund 48 m³", text: "12-Tonner oder Umzugsfirma." },
+      { label: "4 Zimmer, rund 48 bis 55 m³", text: "12-Tonner bei wenig Hausrat, sonst zwei Fahrten. Hier lohnt sich der Vergleich mit einer Umzugsfirma." },
       { label: "Nutzlast", text: "Ein 3,5-Tonner mit Koffer darf oft nur 700 bis 1.000 Kilogramm laden. Bücher und Geräte bringen ihn schnell ans Limit." },
     ],
   },

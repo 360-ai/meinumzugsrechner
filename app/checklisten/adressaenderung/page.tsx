@@ -113,7 +113,7 @@ const sections: GuideSection[] = [
     items: [
       { label: "Bank / Sparkasse", text: "Adresse im Online-Banking oder in der Filiale ändern." },
       { label: "Kreditkartenunternehmen", text: "Rechnungsadresse aktualisieren." },
-      { label: "Versicherungen", text: "Haftpflicht, Hausrat, KFZ, BU etc. Adresse und ggf. Wohnfläche melden." },
+      { label: "Versicherungen", text: "Haftpflicht, Hausrat, KFZ, BU und andere: Adresse und ggf. Wohnfläche melden." },
       { label: "Bausparkasse", text: "Adresse für Bescheide und Kontoauszüge aktualisieren." },
       { label: "Depot / Broker", text: "Adresse im Kundenkonto ändern." },
     ],
@@ -133,7 +133,7 @@ const sections: GuideSection[] = [
       { label: "Nachsendeauftrag", text: "Aktuelle Preise, Vorlauf und ausgeschlossene Sendungen direkt bei der Deutschen Post prüfen." },
       { label: "Zeitungen / Zeitschriften", text: "Adresse direkt beim Verlag ändern." },
       { label: "Streaming-Dienste", text: "Rechnungsadresse aktualisieren." },
-      { label: "Online-Shops", text: "Amazon, Zalando etc. Lieferadresse in den Einstellungen ändern." },
+      { label: "Online-Shops", text: "Amazon, Zalando und andere: Lieferadresse in den Einstellungen ändern." },
       { label: "Vereinsmitgliedschaften", text: "Adresse für Beitragseinzug und Post melden." },
     ],
   },
@@ -206,7 +206,7 @@ export default function AdressaenderungPage() {
           >
             <h2 className="mb-1 text-lg font-bold text-[#0D2137]">Behörden & Pflichtmeldungen</h2>
             <p className="mb-4 text-xs font-bold uppercase tracking-wider text-[#FF7700]">
-              Pflicht, zuerst erledigen
+              Pflicht: zuerst erledigen
             </p>
             <CheckList
               color="#FF7700"
@@ -275,9 +275,9 @@ export default function AdressaenderungPage() {
               items={[
                 { label: "Nachsendeauftrag", text: "Nachsendung bei Bedarf einrichten. Aktuelle Konditionen direkt bei der Deutschen Post prüfen; sie ersetzt keine Adressänderungen bei Absendern." },
                 { label: "Zeitungen und Zeitschriften", text: "Adresse direkt beim Verlag ändern, der Nachsendeauftrag erfasst diese oft nicht." },
-                { label: "Streaming-Dienste", text: "Netflix, Spotify, Disney+ etc. Rechnungsadresse im Konto aktualisieren." },
-                { label: "Online-Shops", text: "Amazon, Zalando, Otto & Co. neue Standardadresse setzen, bevor das erste Paket weggeht." },
-                { label: "Vereinsmitgliedschaften", text: "Sportverein, Gewerkschaft, Berufsverband etc. Adresse für Beitragseinzug und Post melden." },
+                { label: "Streaming-Dienste", text: "Netflix, Spotify, Disney+ und andere: Rechnungsadresse im Konto aktualisieren." },
+                { label: "Online-Shops", text: "Amazon, Zalando, Otto und andere: neue Standardadresse setzen, bevor das erste Paket weggeht." },
+                { label: "Vereinsmitgliedschaften", text: "Sportverein, Gewerkschaft, Berufsverband: Adresse für Beitragseinzug und Post melden." },
               ]}
             />
           </div>

@@ -29,7 +29,7 @@ const sections: GuideSection[] = [
     heading: "Was gilt als Sperrgut?",
     items: [
       { label: "Haushaltsgeräte", text: "Kühlschrank, Gefrierschrank, Waschmaschine, Geschirrspüler, Trockner: alle großen Weißgeräte gelten als Sperrgut, weil sie wegen Gewicht, Empfindlichkeit oder Sperrigkeit besondere Handhabung erfordern." },
-      { label: "Musikinstrumente", text: "Klavier, Flügel, Orgel, durch ihr Gewicht (150 bis 500 kg) und ihre Empfindlichkeit gegenüber Erschütterungen und Temperatur eine eigene Kategorie." },
+      { label: "Musikinstrumente", text: "Klavier, Flügel, Orgel: durch ihr Gewicht (150 bis 500 kg) und ihre Empfindlichkeit gegenüber Erschütterungen und Temperatur eine eigene Kategorie." },
       { label: "Wasserbett", text: "Muss vor dem Transport vollständig entleert werden. Das Vinyl ist empfindlich gegen Knicke und scharfe Kanten." },
       { label: "Großmöbel und Spezialstücke", text: "Übergroße L-Sofas, schwere Esstische aus Massivholz, Kaminöfen, Werkbänke, Tresore: alles was durch Gewicht oder Abmessung den normalen Rahmen sprengt." },
     ],
@@ -57,14 +57,14 @@ const sections: GuideSection[] = [
     items: [
       { label: "Warum Profis?", text: "Ein Klavier wiegt 150 bis 300 kg, ein Flügel bis zu 500 kg. Ohne Spezialausrüstung ist das Transport-Risiko für Gerät und Helfer zu hoch. Schäden am Instrument können teurer werden als der Transport selbst." },
       { label: "Was Profis mitbringen", text: "Flügeltransportrollen, Tragegurte, Schutzdecken und das Know-how, das Instrument sicher über Treppen oder durch enge Türen zu bewegen. Flügel werden dafür auf eine Seite gestellt und teilzerlegt." },
-      { label: "Empfindlichkeit gegenüber Erschütterungen", text: "Klaviere reagieren auf Erschütterungen und Temperaturwechsel. Ein Umzug im Winter sollte kurz sein, lange Standzeiten in der Kälte können die Stimmung beeinträchtigen. Nach dem Umzug neu stimmen lassen." },
+      { label: "Empfindlichkeit gegenüber Erschütterungen", text: "Klaviere reagieren auf Erschütterungen und Temperaturwechsel. Ein Umzug im Winter sollte kurz sein. Lange Standzeiten in der Kälte können die Stimmung beeinträchtigen. Nach dem Umzug neu stimmen lassen." },
     ],
   },
   {
     heading: "Wasserbett: Erst entleeren, dann transportieren",
     items: [
       { label: "Vollständig entleeren", text: "Wasserbetten müssen vor dem Transport restlos entleert werden. Dafür eine Pumpe mit passendem Adapter und einen Ablaufschlauch verwenden. Je nach Matratzentyp dauert das 20 bis 60 Minuten." },
-      { label: "Vinyl vorsichtig behandeln", text: "Die Vinylmatte nicht knicken und nicht mit scharfen Kanten in Berührung bringen. Aufgerollt und in einer Decke eingewickelt transportieren, Risse im Vinyl sind schwer zu reparieren." },
+      { label: "Vinyl vorsichtig behandeln", text: "Die Vinylmatte nicht knicken und nicht mit scharfen Kanten in Berührung bringen. Aufgerollt und in einer Decke eingewickelt transportieren. Risse im Vinyl sind schwer zu reparieren." },
       { label: "Rahmen getrennt transportieren", text: "Den Holz- oder MDF-Rahmen demontieren und getrennt vom Vinyl transportieren. Das schützt beide Teile und spart Platz im Fahrzeug." },
     ],
   },
@@ -131,7 +131,7 @@ export default function SperrgutRatgeberPage() {
             <ul className="space-y-3">
               {[
                 { label: "24 Stunden vorher ausschalten", text: "Vollständig abtauen, Schmelzwasser entfernen. Nasse Wände im Laderaum sind rutschig und schimmelig." },
-                { label: "Immer aufrecht transportieren", text: "Nie auf die Rückwand legen, Kompressor und Kältemittelleitungen sitzen dort und sind empfindlich." },
+                { label: "Immer aufrecht transportieren", text: "Nie auf die Rückwand legen. Kompressor und Kältemittelleitungen sitzen dort und sind empfindlich." },
                 { label: "12 Stunden Wartezeit nach Transport", text: "Wenn das Gerät kurz geneigt war: mindestens 12 Stunden aufrecht stehen lassen, bevor es eingeschaltet wird." },
                 { label: "Tür und Kabel sichern", text: "Tür mit Klebeband oder Spanngurt schließen, Kabel festkleben, damit nichts beim Transport aufschwingt oder scheuert." },
               ].map((item) => (

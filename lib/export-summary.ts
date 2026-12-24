@@ -270,7 +270,7 @@ export function getExportSections(form: UmzugFormData): ExportSection[] {
       ...buildingLines("Auszug", form.buildingA), "",
       ...buildingLines("Einzug", getTargetBuilding(form)),
       `Distanz: ${form.distance.km} km`,
-      `Umzugsdatum: ${form.distance.umzugsdatum || "nicht angegeben"}`,
+      `Umzugsdatum: ${form.distance.umzugsdatum.split("-").reverse().join(".") || "nicht angegeben"}`,
       `Nutzungsart: ${form.summary.nutzungsart === "gewerbe" ? "Gewerbe" : "Privat"}`,
     ] },
     { title: "Inventar und Kartons", lines: inventoryLines(form) },

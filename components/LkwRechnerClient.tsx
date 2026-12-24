@@ -173,7 +173,7 @@ export function LkwRechnerClient() {
           </p>
           <p>
             <strong className="text-[#0D2137]">Klasse C:</strong> Fahrzeuge über 7,5t.
-            Für private Umzüge kaum relevant.
+            Nötig für den 12-Tonner. Den übernimmt meist eine Umzugsfirma.
           </p>
         </div>
         <p className="mt-3 text-xs text-[#5A7A8A]">

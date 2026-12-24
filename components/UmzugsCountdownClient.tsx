@@ -149,7 +149,7 @@ export function UmzugsCountdownClient() {
           </div>
           {pct === 100 && (
             <p className="mt-2 text-sm font-medium text-green-600">
-              Alles erledigt, viel Erfolg beim Umzug!
+              Alles erledigt. Viel Erfolg beim Umzug!
             </p>
           )}
         </div>

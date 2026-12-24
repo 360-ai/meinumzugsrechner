@@ -47,7 +47,7 @@ const sections: GuideSection[] = [
     heading: "Katzen: mehr Zeit einplanen",
     items: [
       { label: "Zunächst ein Zimmer", text: "Katzen fühlen sich in kleinen, kontrollierbaren Bereichen sicherer. Erst ein Zimmer freigeben, nach 1 bis 2 Tagen schrittweise erweitern." },
-      { label: "Mindestens 2 bis 4 Wochen drinnen lassen", text: "Freigänger sollten die neue Wohnung vollständig als Heimat akzeptiert haben, bevor sie nach draußen dürfen, sonst besteht Weglaufgefahr." },
+      { label: "Mindestens 2 bis 4 Wochen drinnen lassen", text: "Freigänger sollten die neue Wohnung vollständig als Heimat akzeptiert haben, bevor sie nach draußen dürfen. Sonst besteht Weglaufgefahr." },
       { label: "Bekannte Möbel zuerst aufstellen", text: "Kratzbäume, Schlafplätze und Futternäpfe an ähnlichen Positionen wie vorher aufstellen. Vertraute Gerüche wirken beruhigend." },
       { label: "Stress-Signale erkennen", text: "Verstecken, Futterverweigerung oder übermäßiges Miauen können auf Überforderung hinweisen. In der Regel legt sich das nach einigen Tagen." },
     ],
@@ -55,7 +55,7 @@ const sections: GuideSection[] = [
   {
     heading: "Hunde: Bewegung hilft",
     items: [
-      { label: "Spaziergänge von Anfang an", text: "Bereits am ersten Tag in der neuen Umgebung mehrfach Gassi gehen, Hunde erschließen sich Territorien über Geruch und Bewegung." },
+      { label: "Spaziergänge von Anfang an", text: "Bereits am ersten Tag in der neuen Umgebung mehrfach Gassi gehen. Hunde erschließen sich Territorien über Geruch und Bewegung." },
       { label: "Neue Nachbarschaft gemeinsam erkunden", text: "Ruhige Spaziergänge in der direkten Umgebung helfen dem Hund, die neue Gegend als sicher einzustufen." },
       { label: "Schlafplatz sofort einrichten", text: "Das eigene Körbchen oder die Decke sollte am neuen Ort als erstes aufgebaut werden. Sie ist der Anker." },
       { label: "Auf Verhaltensänderungen achten", text: "Anhänglichkeit, Unruhe oder Appetitlosigkeit in den ersten Tagen sind normal. Hält es länger als zwei Wochen an, lohnt ein Tierarztbesuch." },
@@ -67,13 +67,13 @@ const sections: GuideSection[] = [
       { label: "Kleintiere & Vögel im eigenen Behälter transportieren", text: "Hamster, Kaninchen, Vögel und Reptilien bleiben während des Transports in ihrer gewohnten Unterkunft. Abdecken schützt vor Reizüberflutung." },
       { label: "Aquarium: 24 Stunden vorher nicht füttern", text: "Weniger Ausscheidungen im Wasser bedeuten stabilere Wasserqualität beim Transport. Fische erst mehrere Stunden nach dem Umzug wieder füttern." },
       { label: "Temperatur beim Aquarium-Transport kritisch", text: "Styroporboxen oder spezielle Fischtransportbeutel mit Sauerstoff nutzen. Temperaturschwankungen von mehr als 2 bis 3 Grad können Fische stressen oder töten." },
-      { label: "Filterbiologie erhalten", text: "Das Filterwasser nicht komplett wechseln, die eingesessenen Bakterien sind wichtig für das biologische Gleichgewicht." },
+      { label: "Filterbiologie erhalten", text: "Das Filterwasser nicht komplett wechseln. Die eingesessenen Bakterien sind wichtig für das biologische Gleichgewicht." },
     ],
   },
   {
     heading: "Nach dem Umzug: Geduld ist der Schlüssel",
     items: [
-      { label: "Routinen sofort wiederaufnehmen", text: "Gleiche Fütterungszeiten, gleiche Spielzeiten, Tiere stabilisieren sich über vorhersehbare Abläufe, nicht über die Umgebung." },
+      { label: "Routinen sofort wiederaufnehmen", text: "Gleiche Fütterungszeiten, gleiche Spielzeiten. Tiere stabilisieren sich über vorhersehbare Abläufe, nicht über die Umgebung." },
       { label: "Mehr Aufmerksamkeit geben", text: "In den ersten Wochen mehr Zeit mit dem Tier verbringen als üblich. Körpernähe signalisiert Sicherheit." },
       { label: "Altbekannte Gegenstände nicht sofort waschen", text: "Decken, Körbchen und Spielzeug riechen nach Zuhause. Das ist gewollt. Vertraute Gerüche helfen bei der Eingewöhnung mehr als jede neue Einrichtung." },
       { label: "Tierarzt informieren", text: "Neue Adresse beim Tierarzt melden und bei Bedarf einen Tierarzt in der Nähe suchen, am besten bevor man ihn dringend braucht." },
@@ -171,9 +171,9 @@ export default function HaustiereRatgeberPage() {
             <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Hunde: Bewegung hilft</h2>
             <ul className="space-y-3">
               {[
-                { label: "Spaziergänge von Anfang an", text: "Bereits am ersten Tag mehrfach Gassi, Hunde erschließen neue Reviere über Geruch und Bewegung." },
+                { label: "Spaziergänge von Anfang an", text: "Bereits am ersten Tag mehrfach Gassi gehen. Hunde erschließen neue Reviere über Geruch und Bewegung." },
                 { label: "Umgebung gemeinsam erkunden", text: "Ruhige Runden in der Nachbarschaft helfen, die neue Gegend als sicher einzustufen." },
-                { label: "Schlafplatz als erstes aufbauen", text: "Das eigene Körbchen ist der Anker, sollte als erstes Möbelstück stehen." },
+                { label: "Schlafplatz als erstes aufbauen", text: "Das eigene Körbchen ist der Anker und sollte als erstes Möbelstück stehen." },
                 { label: "Anhänglichkeit ist normal", text: "Unruhe und mehr Körpernähe in den ersten Wochen sind typisch. Hält es über zwei Wochen an: Tierarzt." },
               ].map((item) => (
                 <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
@@ -193,7 +193,7 @@ export default function HaustiereRatgeberPage() {
               { label: "Im eigenen Behälter transportieren", text: "Hamster, Kaninchen, Vögel und Reptilien bleiben in ihrer gewohnten Unterkunft. Abdecken schützt vor Reizüberflutung." },
               { label: "Aquarium: 24 Stunden vorher nicht füttern", text: "Weniger Ausscheidungen stabilisieren die Wasserqualität. Fische erst mehrere Stunden nach dem Umzug wieder füttern." },
               { label: "Temperaturschwankungen vermeiden", text: "Styroporboxen oder Fischtransportbeutel mit Sauerstoff nutzen. Mehr als 2 bis 3 Grad Abweichung sind für viele Fischarten kritisch." },
-              { label: "Filterbiologie erhalten", text: "Das Filterwasser nicht komplett austauschen, die eingesessenen Bakterienkulturen sind entscheidend für das biologische Gleichgewicht." },
+              { label: "Filterbiologie erhalten", text: "Das Filterwasser nicht komplett austauschen. Die eingesessenen Bakterienkulturen sind entscheidend für das biologische Gleichgewicht." },
             ].map((item) => (
               <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
                 <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
@@ -209,7 +209,7 @@ export default function HaustiereRatgeberPage() {
           <ul className="space-y-3">
             {[
               { label: "Routinen sofort wiederaufnehmen", text: "Gleiche Fütterungszeiten, gleiche Spielzeiten. Vorhersehbare Abläufe sind für Tiere beruhigender als jede neue Einrichtung." },
-              { label: "Mehr Aufmerksamkeit geben", text: "In den ersten Wochen mehr Zeit mit dem Tier verbringen als üblich, Körpernähe signalisiert Sicherheit." },
+              { label: "Mehr Aufmerksamkeit geben", text: "In den ersten Wochen mehr Zeit mit dem Tier verbringen als üblich. Körpernähe signalisiert Sicherheit." },
               { label: "Altbekannte Gegenstände nicht sofort waschen", text: "Decken und Körbchen riechen nach Zuhause. Vertraute Gerüche helfen mehr als eine schnell aufgeräumte Wohnung." },
               { label: "Neuen Tierarzt frühzeitig suchen", text: "Neue Adresse beim Tierarzt melden und einen Arzt in der Nähe recherchieren, am besten bevor man ihn dringend braucht." },
             ].map((item) => (
