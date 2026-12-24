@@ -132,7 +132,7 @@ export function HomeLanding() {
               {
                 icon: <MapPinIcon />,
                 title: "Für Deutschland gedacht",
-                text: "Die Schätzung arbeitet mit regionalen Faktoren und soll typische Preisunterschiede besser abbilden als pauschale Rechner.",
+                text: "Regionale Faktoren sind Teil des vorläufigen Modells. Eine Prüfung anhand repräsentativer aktueller Angebote steht noch aus.",
               },
             ].map((f) => (
               <div
@@ -149,104 +149,23 @@ export function HomeLanding() {
         </div>
       </section>
 
-      <section className="py-16" style={{ backgroundColor: "#0D2137" }}>
+      <section className="py-16" style={{ backgroundColor: "#0D2137" }} aria-labelledby="estimate-heading">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <div className="mb-10 text-center">
-            <span
-              className="mb-3 inline-block rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider"
-              style={{ backgroundColor: "#FF7700", color: "white" }}
-            >
-              Unser Versprechen
-            </span>
-            <h2 className="text-3xl font-black text-white">
-              Kein Anruf. Kein Formular. Kein Haken.
-            </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-white/60">
-              Die meisten Portale verdienen ihr Geld, wenn Sie eine Anfrage abschicken. Deshalb ist
-              deren Rechner oft nur ein Türöffner zum Lead-Formular — und danach melden sich mehrere
-              Firmen bei Ihnen. Hier läuft das anders.
-            </p>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-              <p className="mb-5 text-xs font-bold uppercase tracking-wider text-white/40">
-                Typische Vergleichsportale
-              </p>
-              <ul className="space-y-3">
-                {[
-                  "Preisschätzung nur als Einstieg zur Angebotsanfrage",
-                  "Kontaktdaten gehen gleichzeitig an mehrere Firmen",
-                  "Firmen rufen aktiv zurück — oft mehrfach",
-                  "Detaillierte Infos oder Checklisten nur mit Konto",
-                  "Rechner bewusst simpel, um zur Anfrage zu drängen",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-white/50">
-                    <span
-                      className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full"
-                      style={{ backgroundColor: "rgba(239,68,68,0.15)" }}
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="#ef4444"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        className="h-3 w-3"
-                      >
-                        <line x1="18" y1="6" x2="6" y2="18" />
-                        <line x1="6" y1="6" x2="18" y2="18" />
-                      </svg>
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
+          <h2 id="estimate-heading" className="text-3xl font-bold text-white">Was möchten Sie für Ihren Umzug wissen?</h2>
+          <p className="mt-4 max-w-2xl text-white/80">Starten Sie mit einer Kostenschätzung oder vergleichen Sie bereits vorliegende Angebote. Für die Rechner brauchen Sie weder ein Konto noch Telefonnummer oder E-Mail-Adresse.</p>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="rounded-2xl border border-white/20 p-6">
+              <h3 className="text-xl font-bold text-white">Noch keinen Kostenrahmen?</h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/80">Im Schnellmodus geben Sie Wohnfläche, Zimmer, Haushaltsgröße, Region und Entfernung an. Der Detailmodus erfasst zusätzlich Ihr Inventar, die Gebäude und Zusatzleistungen.</p>
+              <Link href="/rechner/" className="mt-6 inline-flex rounded-full bg-[#FFCC00] px-6 py-3 font-bold text-[#0D2137]">Umzugskosten schätzen →</Link>
             </div>
-
-            <div
-              className="rounded-2xl border p-6"
-              style={{ borderColor: "rgba(0,136,204,0.35)", backgroundColor: "rgba(0,136,204,0.08)" }}
-            >
-              <p className="mb-5 text-xs font-bold uppercase tracking-wider" style={{ color: "#0088CC" }}>
-                meinumzugsrechner.de
-              </p>
-              <ul className="space-y-3">
-                {[
-                  "Sofortiges Ergebnis — ohne Formular, ohne Pflichtfelder",
-                  "Keine Kontaktdaten nötig, nichts wird weitergegeben",
-                  "Kein Anruf, keine E-Mail von fremden Firmen",
-                  "Alle Tools kostenlos und ohne Konto nutzbar",
-                  "Detaillierter Rechner: Möbel, Zugang, Zusatzaufwand",
-                  "Mit Ihrem Ergebnis gezielt auf Firmen zugehen — auf Ihre Initiative",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-white">
-                    <span
-                      className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full"
-                      style={{ backgroundColor: "rgba(0,136,204,0.25)" }}
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="#0088CC"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-3 w-3"
-                      >
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
+            <div className="rounded-2xl border border-white/20 p-6">
+              <h3 className="text-xl font-bold text-white">Schon Preise eingeholt?</h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/80">Tragen Sie Mietwagen, Kraftstoff, Material und Helferkosten ein. Vergleichen Sie die Summe mit einem Firmenangebot für denselben Leistungsumfang.</p>
+              <Link href="/vergleich/" className="mt-6 inline-flex rounded-full border border-white/60 px-6 py-3 font-bold text-white">Eigene Kosten vergleichen →</Link>
             </div>
           </div>
-
-          <p className="mt-8 text-center text-sm text-white/40">
-            Sie entscheiden selbst — wann, ob und an wen Sie sich mit Ihrer Anfrage wenden.
-          </p>
+          <p className="mt-6 text-sm leading-relaxed text-white/80">Die Kostenschätzung beruht auf vorläufigen Modellannahmen. Aktuelle Firmenangebote können außerhalb des angezeigten Rahmens liegen. Es werden keine Angebotsanfragen automatisch an Firmen verschickt.</p>
         </div>
       </section>
 
@@ -604,19 +523,15 @@ export function HomeLanding() {
       <section className="border-t border-slate-100 bg-[#FAFCFE] py-16">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <h2 className="mb-6 text-2xl font-bold text-[#0D2137]">
-            Umzugskosten berechnen — kostenlos und ohne Anmeldung
+            Umzugskosten berechnen: kostenlos und ohne Anmeldung
           </h2>
           <div className="space-y-4 text-sm leading-relaxed text-[#5A7A8A]">
             <p>
-              <strong>Was kostet ein Umzug?</strong> Diese Frage stellen sich Millionen Menschen in Deutschland jedes Jahr.
-              Ob Umzug innerhalb der Stadt, in eine andere Stadt oder der erste Umzug in die eigene Wohnung — die Kosten
-              hängen von vielen Faktoren ab: Wohnfläche, Entfernung, Etage, Möbelmenge und Zeitpunkt. Unser
-              Umzugskostenrechner berücksichtigt all diese Faktoren und zeigt Ihnen einen realistischen Preiskorridor.
+              <strong>Was kostet ein Umzug?</strong> Umfang, Entfernung, Zugänge und gebuchte Leistungen beeinflussen den Aufwand. Unser Rechner liefert einen vorläufigen Kostenrahmen. Der Schnellmodus und der Detailmodus berücksichtigen unterschiedliche Angaben; die Grenzen erklären wir auf der Methodikseite.
             </p>
             <p>
-              Anders als bei Vergleichsportalen müssen Sie hier <strong>keine E-Mail-Adresse, keine Telefonnummer und
-              kein Konto angeben</strong>. Es werden keine Daten an Umzugsfirmen weitergegeben. Sie berechnen Ihre
-              Umzugskosten kostenlos und anonym — und entscheiden danach selbst, ob und wann Sie Angebote einholen.
+              Für die Berechnung brauchen Sie <strong>keine E-Mail-Adresse, keine Telefonnummer und kein Konto</strong>. Es werden keine Daten an Umzugsfirmen weitergegeben. Sie berechnen Ihre
+              Umzugskosten kostenlos und entscheiden danach selbst, ob und wann Sie Angebote einholen.
             </p>
             <p>
               Neben dem Umzugskostenrechner finden Sie hier weitere kostenlose Tools: den{" "}
@@ -627,7 +542,7 @@ export function HomeLanding() {
               <Link href="/entruempelungsrechner/" className="font-medium text-[#0088CC] hover:underline">Entrümpelungsrechner</Link> und
               den{" "}
               <Link href="/umzugstag-planer/" className="font-medium text-[#0088CC] hover:underline">Umzugstag-Planer</Link>.
-              Dazu über 25 Ratgeber und Checklisten — von der{" "}
+              Dazu über 25 Ratgeber und Checklisten, von der{" "}
               <Link href="/ratgeber/erste-eigene-wohnung/" className="font-medium text-[#0088CC] hover:underline">ersten eigenen Wohnung</Link> über{" "}
               <Link href="/ratgeber/seniorenumzug/" className="font-medium text-[#0088CC] hover:underline">Seniorenumzug</Link> bis
               zum{" "}
@@ -662,4 +577,3 @@ export function HomeLanding() {
     </div>
   );
 }
-

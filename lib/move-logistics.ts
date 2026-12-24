@@ -86,7 +86,7 @@ const ROOM_VOLUME_M3: Record<number, number> = {
 };
 
 function normalizeVolume(volumenM3: number): number {
-  return Math.max(1, Math.round(volumenM3));
+  return Math.max(1, volumenM3);
 }
 
 export function estimateTruckTrips(volumenM3: number): TruckTripEstimate[] {

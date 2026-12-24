@@ -92,7 +92,7 @@ const sections: GuideSection[] = [
     items: [
       { label: "Einwohnermeldeamt", text: "Innerhalb von 14 Tagen ummelden (Pflicht). Wohnungsgeberbestätigung + Ausweis mitbringen." },
       { label: "Finanzamt / ELSTER", text: "Zuständigkeit wechselt zum Finanzamt am neuen Wohnort." },
-      { label: "KFZ-Zulassungsstelle", text: "Bei Kreiswechsel: Fahrzeug ummelden." },
+      { label: "KFZ-Zulassungsstelle", text: "Halteranschrift auch bei Umzügen im selben Zulassungsbezirk aktualisieren. Ein bisheriges Kennzeichen kann bei Bezirkswechsel behalten werden. Unterlagen und Verfahren bei der Zulassungsbehörde prüfen." },
       { label: "Beitragsservice / GEZ", text: "Adresse online unter rundfunkbeitrag.de ändern." },
       { label: "Bundesagentur für Arbeit", text: "Falls ALG-Bezug: Adresse melden, Zuständigkeit kann wechseln." },
       { label: "BAföG-Amt", text: "Falls Student: Adresse melden, ggf. neues Amt zuständig." },
@@ -130,7 +130,7 @@ const sections: GuideSection[] = [
   {
     heading: "Post & Abonnements",
     items: [
-      { label: "Nachsendeauftrag", text: "Deutsche Post: ab 28,90 Euro für 6 Monate. Mindestens 7-10 Tage vor Umzug." },
+      { label: "Nachsendeauftrag", text: "Aktuelle Preise, Vorlauf und ausgeschlossene Sendungen direkt bei der Deutschen Post prüfen." },
       { label: "Zeitungen / Zeitschriften", text: "Adresse direkt beim Verlag ändern." },
       { label: "Streaming-Dienste", text: "Rechnungsadresse aktualisieren." },
       { label: "Online-Shops", text: "Amazon, Zalando etc. — Lieferadresse in den Einstellungen ändern." },
@@ -218,7 +218,7 @@ export default function AdressaenderungPage() {
               items={[
                 { label: "Einwohnermeldeamt", text: "Innerhalb von 14 Tagen ummelden (Pflicht!). Wohnungsgeberbestätigung + Personalausweis mitbringen. Wer die Frist versäumt, riskiert ein Bußgeld bis 1.000 Euro." },
                 { label: "Finanzamt / ELSTER", text: "Zuständigkeit wechselt zum Finanzamt am neuen Wohnort. Adressänderung online über ELSTER oder per Brief melden." },
-                { label: "KFZ-Zulassungsstelle", text: "Bei Kreiswechsel: Fahrzeug ummelden. Fahrzeugschein, Personalausweis und eVB-Nummer der KFZ-Versicherung mitbringen." },
+                { label: "KFZ-Zulassungsstelle", text: "Halteranschrift auch bei Umzügen im selben Zulassungsbezirk aktualisieren. Ein bisheriges Kennzeichen kann bei Bezirkswechsel behalten werden. Unterlagen und Verfahren bei der Zulassungsbehörde prüfen." },
                 { label: "Beitragsservice / GEZ", text: "Adresse online unter rundfunkbeitrag.de ändern. Bei Zusammenzug: eine Person zahlt, andere abmelden." },
                 { label: "Bundesagentur für Arbeit", text: "Falls ALG-Bezug: Adresse melden, Zuständigkeit kann wechseln." },
                 { label: "BAföG-Amt", text: "Falls Student: Adresse melden, ggf. wird ein anderes Amt zuständig." },
@@ -285,7 +285,7 @@ export default function AdressaenderungPage() {
             <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Post & Abonnements</h2>
             <CheckList
               items={[
-                { label: "Nachsendeauftrag", text: "Bei der Deutschen Post einrichten (ab 28,90 Euro für 6 Monate). Mindestens 7-10 Tage vor dem Umzug bestellen." },
+                { label: "Nachsendeauftrag", text: "Nachsendung bei Bedarf einrichten. Aktuelle Konditionen direkt bei der Deutschen Post prüfen; sie ersetzt keine Adressänderungen bei Absendern." },
                 { label: "Zeitungen und Zeitschriften", text: "Adresse direkt beim Verlag ändern — der Nachsendeauftrag erfasst diese oft nicht." },
                 { label: "Streaming-Dienste", text: "Netflix, Spotify, Disney+ etc. — Rechnungsadresse im Konto aktualisieren." },
                 { label: "Online-Shops", text: "Amazon, Zalando, Otto & Co. — neue Standardadresse setzen, bevor das erste Paket weggeht." },

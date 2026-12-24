@@ -69,68 +69,48 @@ export const HAUSTIERE_FAQS: { question: string; answer: string }[] = [
 
 export const SELBST_VS_PROFI_FAQS: { question: string; answer: string }[] = [
   {
-    question: "Was kostet ein Selbstumzug wirklich?",
-    answer:
-      "Die direkten Kosten umfassen LKW-Miete (80–200 Euro pro Tag), Kraftstoff, Verpackungsmaterial (80–150 Euro) und Verpflegung für Helfer (50–150 Euro). Dazu kommen ein bis zwei Urlaubstage und das Risiko, bei Schäden selbst zu haften — ohne Versicherung. Rechnet man alles zusammen, ist die Differenz zu einer Umzugsfirma oft kleiner als gedacht.",
+    "question": "Was kostet ein Selbstumzug?",
+    "answer": "Das hängt von Ihren konkreten Miet-, Material- und Helferkosten ab. Erfassen Sie alle Miettage, gefahrenen Kilometer und Zusatzkosten. Unser Kostenvergleich summiert Ihre eigenen Beträge; er setzt keine pauschalen Marktpreise voraus."
   },
   {
-    question: "Ab wann lohnt sich eine Umzugsfirma?",
-    answer:
-      "Ab einem Drei-Zimmer-Haushalt, hohen Etagen ohne Aufzug, langen Strecken (ab ca. 100 km) oder wenn empfindliche Gegenstände wie Klavier, Antiquitäten oder Kunst transportiert werden müssen. Auch wer keine verlässlichen Helfer hat oder keine Urlaubstage nehmen möchte, ist mit Profis meist besser bedient.",
+    "question": "Ab wann lohnt sich eine Umzugsfirma?",
+    "answer": "Es gibt keine allgemeine Zimmer- oder Kilometergrenze. Vergleichen Sie Angebote für Ihren Leistungsumfang und prüfen Sie daneben Zeit, Helfer, Zugänge und schwere Gegenstände."
   },
   {
-    question: "Haftet eine Umzugsfirma für Schäden?",
-    answer:
-      "Ja, seriöse Umzugsunternehmen haften für Schäden, die während des Transports entstehen, und verfügen über eine Transportversicherung. Beim Selbstumzug haftet man selbst — sowohl für Schäden an eigenen Möbeln als auch an Treppenhäusern oder Wohnungen.",
+    "question": "Sind bei einer Umzugsfirma alle Schäden versichert?",
+    "answer": "Das sollten Sie nicht voraussetzen. Gesetzliche Haftung hat Grenzen und mögliche Ausschlüsse. Lassen Sie sich Haftungsumfang und eine gegebenenfalls zusätzliche Transportversicherung vor dem Auftrag erklären."
   },
   {
-    question: "Kann ich Kosten sparen, indem ich teilweise selbst packe?",
-    answer:
-      "Ja, das ist die effektivste Methode, um Kosten zu reduzieren. Wenn alle Kartons bereits fertig gepackt und beschriftet bereitstehen, sparen Profis erheblich Zeit — und damit Geld. Küche und Wohnzimmer vom Profi einpacken lassen, den Rest selbst erledigen, ist ein guter Kompromiss.",
+    "question": "Kann ich einen Teil selbst übernehmen?",
+    "answer": "Ja, wenn dies mit der Firma vereinbart ist. Lassen Sie sich Varianten mit und ohne Eigenleistung anbieten und klären Sie Verpackungsanforderungen und Zuständigkeiten schriftlich."
   },
   {
-    question: "Wie viele Helfer brauche ich für einen Selbstumzug?",
-    answer:
-      "Als Faustregel: mindestens zwei bis drei kräftige Personen für eine Zwei-Zimmer-Wohnung, vier bis fünf für drei Zimmer. Wichtig ist, dass die Helfer wirklich zuverlässig kommen — kurzfristige Absagen am Umzugstag sind einer der häufigsten Stressfaktoren beim Eigenumzug.",
-  },
-  {
-    question: "Brauche ich eine Halteverbotszone?",
-    answer:
-      "Bei den meisten Umzügen im städtischen Bereich ist eine temporäre Halteverbotszone sinnvoll, damit der LKW nah an der Haustür parken kann. Die Beantragung beim zuständigen Ordnungsamt kostet in der Regel 30–80 Euro und sollte mindestens eine Woche im Voraus erfolgen. Viele Umzugsfirmen übernehmen diesen Service.",
-  },
+    "question": "Wie viele Helfer brauche ich?",
+    "answer": "Planen Sie nach tatsächlichem Inventar, Tragewegen, Zeitfenster und den Möglichkeiten Ihrer Helfer. Eine pauschale Anzahl allein nach Zimmern reicht dafür nicht."
+  }
 ];
 
 export const UMMELDEN_FAQS: { question: string; answer: string }[] = [
   {
-    question: "Wie lange habe ich nach dem Umzug Zeit, mich umzumelden?",
-    answer:
-      "In den meisten Bundesländern gilt eine Frist von 14 Tagen nach dem Einzug. In einigen Ländern sind es nur sieben Tage. Wer die Frist versäumt, riskiert ein Bußgeld von bis zu 1.000 Euro. Die Ummeldung ist gesetzlich vorgeschrieben und kann nicht auf mehrere Wochen aufgeschoben werden.",
+    "question": "Welche Frist gilt nach dem Einzug?",
+    "answer": "Regulär müssen Sie sich innerhalb von zwei Wochen nach dem Einzug anmelden. § 17 Absatz 1 BMG gilt bundesweit; eine allgemeine Sieben-Tage-Frist nach Bundesland gibt es dort nicht."
   },
   {
-    question: "Was brauche ich für die Ummeldung beim Einwohnermeldeamt?",
-    answer:
-      "Mitbringen: gültiger Personalausweis oder Reisepass sowie die Wohnungsgeberbestätigung vom Vermieter. Die Wohnungsgeberbestätigung ist seit 2015 Pflicht und muss vom Vermieter innerhalb von zwei Wochen nach Einzug ausgestellt werden. Ohne dieses Dokument ist die Ummeldung nicht möglich.",
+    "question": "Was mache ich ohne Wohnungsgeberbestätigung?",
+    "answer": "Fehlt die Bestätigung oder wird sie verweigert, teilen Sie dies der Meldebehörde unverzüglich mit. Das schreibt § 19 Absatz 2 BMG vor. Klären Sie mit der Behörde das weitere Vorgehen."
   },
   {
-    question: "Kann ich mich online ummelden?",
-    answer:
-      "In einigen Städten ist die Online-Ummeldung möglich, wenn man bereits registriert ist und einen Online-Ausweis (NPA mit aktivierter eID) besitzt. Das Angebot ist jedoch nicht flächendeckend. Am zuverlässigsten ist nach wie vor der persönliche Gang zum Einwohnermeldeamt — viele Ämter bieten inzwischen Terminbuchungen online an.",
+    "question": "Kann ich mich online ummelden?",
+    "answer": "Prüfen Sie auf wohnsitzanmeldung.gov.de die Verfügbarkeit für Ihren Wohnort und die aktuellen persönlichen und technischen Voraussetzungen. Der Dienst ist für die Anmeldung einer Haupt- oder alleinigen Wohnung nach einem Umzug innerhalb Deutschlands vorgesehen."
   },
   {
-    question: "Welche Behörden muss ich nach der Ummeldung noch informieren?",
-    answer:
-      "Die Ummeldung beim Einwohnermeldeamt informiert nicht automatisch alle anderen Stellen. Separat informieren müssen Sie: Finanzamt, Krankenversicherung, Rentenversicherung, Beitragsservice (GEZ), KFZ-Zulassungsstelle bei Landkreiswechsel, Arbeitgeber, alle Banken sowie Internet- und Stromversorger.",
+    "question": "Muss ich mein Kennzeichen beim Umzug wechseln?",
+    "answer": "Bei einem Wechsel des Zulassungsbezirks können Sie das bisherige Kennzeichen weiterführen. Die Adressänderung und die Änderung der Zulassungsbescheinigung Teil I bleiben erforderlich. Auch ein Umzug innerhalb desselben Bezirks muss für ein zugelassenes Fahrzeug gemeldet werden."
   },
   {
-    question: "Muss ich auch das Auto ummelden?",
-    answer:
-      "Ja, aber nur bei einem Wechsel des Landkreises oder der kreisfreien Stadt. Dann ist eine Ummeldung bei der neuen Zulassungsstelle Pflicht, und es gibt in der Regel ein neues Kennzeichen. Mitbringen: Fahrzeugschein, Personalausweis und die eVB-Nummer der KFZ-Versicherung. Die Versicherung muss ebenfalls informiert werden, da sich die Regionalklasse ändern kann.",
-  },
-  {
-    question: "Was ist, wenn mein Vermieter die Wohnungsgeberbestätigung verweigert?",
-    answer:
-      "Der Vermieter ist gesetzlich verpflichtet, die Bestätigung auszustellen. Verweigert er das ohne Grund, kann man das Einwohnermeldeamt direkt informieren, das dann eigene Ermittlungen einleiten kann. In diesem Fall muss man nachweisen können, dass man tatsächlich in der Wohnung lebt — etwa durch Mietvertrag und Kontoauszüge.",
-  },
+    "question": "Wer wird durch die Anmeldung automatisch informiert?",
+    "answer": "Gehen Sie nicht davon aus, dass sämtliche Vertragspartner informiert werden. Prüfen Sie Ihre eigene Liste von Arbeitgeber, Banken, Versicherungen, Versorgern und weiteren Stellen."
+  }
 ];
 
 export const HALTEVERBOT_FAQS: { question: string; answer: string }[] = [
@@ -460,42 +440,24 @@ export const ENTRUEMPELUNG_FAQS: { question: string; answer: string }[] = [
 
 export const UMZUGSHELFER_FAQS: { question: string; answer: string }[] = [
   {
-    question: "Was kostet ein professioneller Umzugshelfer?",
-    answer:
-      "Studentische und private Umzugshelfer kosten je nach Stadt und Erfahrung zwischen 13 und 17 Euro pro Stunde — wobei der gesetzliche Mindestlohn bei 13,90 Euro liegt (Stand 2026) und auch für privat bezahlte Helfer gilt. Professionelle Möbelpacker von Umzugsfirmen liegen bei 17 bis 28 Euro pro Stunde, bringen aber eigenes Werkzeug und Versicherungsschutz mit.",
+    "question": "Ist ein Helferpreis dasselbe wie der Mindestlohn?",
+    "answer": "Nein. Der gesetzliche Mindestlohn betrifft den Bruttostundenlohn von Arbeitnehmern im Anwendungsbereich des Gesetzes. Ein Firmenangebot kann weitere Leistungen und Kosten enthalten."
   },
   {
-    question: "Darf ich Freunde für die Umzugshilfe bezahlen?",
-    answer:
-      "Freunde helfen üblicherweise als Gefälligkeit — ohne formelle Bezahlung. Eine Aufwandsentschädigung für Fahrtkosten oder ein gemeinsames Abendessen danach ist problemlos möglich und üblich. Sobald Sie regelmäßig und in nennenswerter Höhe zahlen, kann das steuerlich als Arbeitsverhältnis eingestuft werden. Für einmalige Umzüge ist die Abgrenzung aber in der Regel unkritisch.",
+    "question": "Sind Freunde beim Umzug automatisch versichert?",
+    "answer": "Das lässt sich nicht pauschal zusagen. Klären Sie den konkreten Versicherungsschutz und mögliche Ausschlüsse vor dem Umzug mit dem Versicherer."
   },
   {
-    question: "Was passiert, wenn ein Freund beim Umzug etwas beschädigt?",
-    answer:
-      "Freundschaftshilfe gilt rechtlich als Gefälligkeitsdienst — Helfer haften in der Regel nicht für Schäden, solange keine grobe Fahrlässigkeit oder Absicht vorliegt. Seit einem BGH-Urteil von 2016 decken moderne Privathaftpflichtversicherungen solche Gefälligkeitsschäden jedoch ein. Prüfen Sie vorher, ob die Haftpflicht Ihres Helfers eine entsprechende Klausel enthält.",
-  },
-  {
-    question: "Wie viele Helfer brauche ich für meinen Umzug?",
-    answer:
-      "Als Faustregel: 2 Zimmer = 2 Helfer, 3–4 Zimmer = 3–4 Helfer. Wichtiger als die Anzahl ist die Rollenverteilung: Jemand koordiniert beim LKW, jemand führt in der alten Wohnung, jemand empfängt in der neuen. Ohne klare Aufgaben entsteht Chaos und der Umzug dauert länger.",
-  },
-  {
-    question: "Was muss ich für meine Umzugshelfer bereitstellen?",
-    answer:
-      "Verpflegung ist Pflicht: ausreichend Wasser, Snacks, eine warme Mahlzeit. Dazu: geeignetes Werkzeug (Sackkarre, Tragegurte, Inbusschlüssel, Akkuschrauber), Verpackungsmaterial und Kartons, die nicht überladen sind. Schwere Kisten sind nicht nur körperlich belastend — sie erhöhen auch das Verletzungsrisiko.",
-  },
-  {
-    question: "Wann sollte ich Profis statt Freunden beauftragen?",
-    answer:
-      "Profis lohnen sich bei schweren oder sperrigen Möbeln, engen Treppenhäusern, Klavieren oder wertvollen Gegenständen — und wenn Sie Versicherungsschutz wollen. Freunde sind eine gute Wahl für überschaubare Haushalte, wenn Sie genug Zeit einplanen und gut organisieren. Viele kombinieren beides: Freunde für leichte Kartons, Profis für die schweren Möbel.",
-  },
+    "question": "Wie viele Helfer brauche ich?",
+    "answer": "Entscheidend sind Inventar, Gewicht, Zugänge, Strecke und verfügbare Zeit. Klären Sie Aufgaben und Belastungsgrenzen vorab; Zimmerzahl allein reicht für die Planung nicht aus."
+  }
 ];
 
 export const RECHNER_FAQS: { question: string; answer: string }[] = [
   {
     question: "Was ist der Unterschied zwischen Schnellschätzung und Detailrechner?",
     answer:
-      "Die Schnellschätzung liefert in wenigen Eingaben eine erste Preisorientierung. Die detaillierte Berechnung berücksichtigt zusätzlich Inventar, Gebäude und Zusatzleistungen und ist dadurch belastbarer.",
+      "Die Schnellschätzung liefert in wenigen Eingaben eine erste Preisorientierung. Die detaillierte Berechnung berücksichtigt zusätzlich Inventar, Gebäude und Zusatzleistungen und hilft damit bei der Vorbereitung einer Angebotsanfrage. Eine höhere Preisgenauigkeit ist bislang nicht belegt.",
   },
   {
     question: "Ist das Ergebnis ein verbindlicher Preis?",
@@ -526,25 +488,17 @@ export const RECHNER_FAQS: { question: string; answer: string }[] = [
 
 export const NACHSENDEAUFTRAG_FAQS: { question: string; answer: string }[] = [
   {
-    question: "Was kostet ein Nachsendeauftrag bei der Post?",
-    answer: "Ein Nachsendeauftrag kostet bei der Deutschen Post online 31,90 € für 6 Monate (Privat), in der Filiale 34,90 €. Geschäftskunden zahlen 51,90 €. Verlängerung um weitere 6 Monate möglich.",
+    "question": "Wie lange läuft ein regulärer Nachsendeauftrag?",
+    "answer": "Die Deutsche Post bietet sechs Monate an. Konditionen für einen späteren Auftrag bitte direkt beim Anbieter prüfen."
   },
   {
-    question: "Wie lange dauert es, bis der Nachsendeauftrag aktiv ist?",
-    answer: "Online-Aufträge sind in der Regel nach 5 Werktagen aktiv. In der Filiale kann es etwas schneller gehen. Es empfiehlt sich, den Auftrag mindestens eine Woche vor dem Umzug einzurichten.",
+    "question": "Werden DHL-Pakete nachgesendet?",
+    "answer": "Nein. Lieferadressen für Pakete und Päckchen müssen separat aktualisiert werden."
   },
   {
-    question: "Werden alle Sendungen nachgesendet?",
-    answer: "Der Nachsendeauftrag gilt für Briefe, Postkarten und Pakete der Deutschen Post und DHL. Sendungen anderer Zusteller wie Hermes, DPD oder GLS werden nicht nachgesendet — diese müssen separat informiert werden.",
-  },
-  {
-    question: "Kann ich den Nachsendeauftrag verlängern?",
-    answer: "Ja, ein Nachsendeauftrag kann einmalig um weitere 6 oder 12 Monate verlängert werden. Die maximale Gesamtlaufzeit beträgt 24 Monate. Danach muss ein neuer Auftrag eingerichtet werden.",
-  },
-  {
-    question: "Nachsendeauftrag online oder in der Filiale?",
-    answer: "Online ist günstiger und bequemer. Sie brauchen nur Ihre alte und neue Adresse, eine E-Mail-Adresse und ein Zahlungsmittel. In der Filiale zahlen Sie einen Aufschlag, haben aber den Vorteil der sofortigen Identitätsprüfung.",
-  },
+    "question": "Wann sollte ich den Auftrag bestellen?",
+    "answer": "Spätestens fünf Werktage vor dem gewünschten Beginn. Planen Sie zusätzlich Zeit ein, um Ihre Angaben zu kontrollieren."
+  }
 ];
 
 export const WOHNUNGSAUFLOESUNG_FAQS: { question: string; answer: string }[] = [
@@ -583,19 +537,19 @@ export const WOHNUNGSAUFLOESUNG_FAQS: { question: string; answer: string }[] = [
 export const ADRESSAENDERUNG_FAQS: { question: string; answer: string }[] = [
   {
     question: "Welche Stellen muss ich bei einem Umzug informieren?",
-    answer: "Pflicht sind: Einwohnermeldeamt (Ummeldung), KFZ-Zulassungsstelle (bei Kreiswechsel), Arbeitgeber, Finanzamt, Krankenkasse und Rentenversicherung. Dazu kommen Banken, Versicherungen, Versorger, Abos, Online-Shops und der Nachsendeauftrag bei der Post.",
+    answer: "Die Wohnsitzanmeldung und gegebenenfalls die Aktualisierung der Fahrzeugadresse sind gesondert zu erledigen. Prüfen Sie außerdem Arbeitgeber, Banken, Versicherungen, Versorger, Beitragsservice und zuständige Leistungsstellen anhand Ihrer persönlichen Situation. Ein Nachsendeauftrag ist freiwillig und ersetzt diese Änderungen nicht.",
   },
   {
     question: "In welcher Reihenfolge sollte ich die Adressänderungen vornehmen?",
-    answer: "Zuerst: Nachsendeauftrag einrichten (1–2 Wochen vor Umzug). Dann am Umzugstag: Einwohnermeldeamt (innerhalb von 14 Tagen). Danach: Arbeitgeber, Bank, Versicherungen und Versorger. Zuletzt: Online-Shops, Vereine, Abos.",
+    answer: "Bereiten Sie wichtige Adressänderungen vor dem Umzug vor. Melden Sie den Wohnsitz regulär innerhalb von zwei Wochen nach dem Einzug an. Aktualisieren Sie außerdem Fahrzeugdaten und Ihre Vertragspartner; beachten Sie die jeweils geltenden Fristen.",
   },
   {
     question: "Kann ich die Adressänderung online erledigen?",
-    answer: "Viele Stellen bieten Online-Formulare an — Banken, Versicherungen, Online-Shops und der Nachsendeauftrag. Das Einwohnermeldeamt erfordert in den meisten Gemeinden noch einen persönlichen Besuch. Einige Kommunen bieten inzwischen digitale Ummeldung an.",
+    answer: "Viele Vertragspartner bieten digitale Adressänderungen an. Für die Wohnsitzanmeldung prüfen Sie auf wohnsitzanmeldung.gov.de die Verfügbarkeit am neuen Wohnort und die Voraussetzungen des offiziellen Dienstes.",
   },
   {
     question: "Was passiert, wenn ich mich nicht ummelde?",
-    answer: "Die Ummeldung beim Einwohnermeldeamt ist gesetzlich vorgeschrieben. Wer die Frist versäumt, riskiert ein Bußgeld von bis zu 1.000 Euro. Bei anderen Stellen drohen keine Bußgelder, aber wichtige Post kann verloren gehen.",
+    answer: "Die Wohnsitzanmeldung ist gesetzlich vorgeschrieben. Auch bei anderen Stellen können Mitteilungspflichten bestehen. Klären Sie verspätete Änderungen direkt mit der zuständigen Stelle und verlassen Sie sich nicht auf eine pauschale Straffreiheit.",
   },
 ];
 

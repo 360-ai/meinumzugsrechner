@@ -7,7 +7,7 @@ import { Suspense } from "react";
 
 const PAGE_TITLE = "Selbst umziehen oder Umzugsfirma beauftragen? Kosten & Aufwand im Vergleich | meinumzugsrechner.de";
 const PAGE_DESC =
-  "Lohnt sich eine Umzugsfirma oder ist Selbstumzug günstiger? Kosten, Aufwand, Zeit und Risiko direkt vergleichen — mit konkreten Zahlen und Rechenbeispielen.";
+  "Selbstumzug und Firmenangebot vergleichen: eigene Miet-, Fahrt-, Material- und Helferkosten eintragen und die Geldbeträge gegenüberstellen.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -33,8 +33,7 @@ export default function VergleichPage() {
           Selbst umziehen oder Profis beauftragen?
         </h1>
         <p className="mt-3 leading-relaxed text-[#5A7A8A]">
-          Diese Seite hilft bei der Abwägung: Was sparen Sie in Eigenregie wirklich, wo entsteht
-          zusätzlicher Aufwand und wann kippt der Vorteil zugunsten einer Umzugsfirma?
+          Vergleichen Sie Ihre geplanten Selbstumzugskosten mit einem konkreten Firmenangebot. Berücksichtigen Sie denselben Leistungsumfang und alle Fahrt- und Miettage.
         </p>
       </div>
       <Suspense fallback={<p className="py-12 text-center text-[#5A7A8A]">Lädt…</p>}>

@@ -1,11 +1,26 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {
+import { createRequire } from "node:module";
+import path from "node:path";
+
+const require = createRequire(import.meta.url);
+const Module = require("node:module");
+const originalResolve = Module._resolveFilename;
+
+Module._resolveFilename = function resolveAlias(request, parent, isMain, options) {
+  if (typeof request === "string" && request.startsWith("@/")) {
+    request = path.join(process.cwd(), request.slice(2));
+  }
+  return originalResolve.call(this, request, parent, isMain, options);
+};
+
+const jiti = require("jiti")(path.join(process.cwd(), "tests", "jiti-entry.cjs"));
+const {
   MOVING_TRUCKS,
   describeRoomSelection,
   describeVolume,
   estimateTruckTrips,
-} from "../lib/move-logistics.ts";
+} = jiti("../lib/move-logistics.ts");
 
 test("uses one shared truck table for all calculator views", () => {
   assert.deepEqual(

@@ -43,7 +43,7 @@ const GEB = new Set<string>(["altbau", "neubau", "efh", "mfh"]);
 const KUECHE_LFM = new Set<string>(["bis_2m", "2_3m", "3_4m", "ueber_4m"]);
 const KUEHL = new Set<string>(["keiner", "standard", "sidebyside"]);
 const EINBAU = new Set<string>(["einbau", "freistehend", "keiner"]);
-const GARTEN = new Set<string>(["wenig", "mittel", "viel"]);
+const GARTEN = new Set<string>(["keine", "wenig", "mittel", "viel"]);
 const HAUSHALT = new Set<string>(["1", "2", "3_4", "5plus"]);
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;

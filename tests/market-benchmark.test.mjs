@@ -1,8 +1,23 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { estimateMarketBenchmark } from "../lib/market-benchmark.ts";
+import { createRequire } from "node:module";
+import path from "node:path";
 
-test("benchmarks a local three-room move against public market ranges", () => {
+const require = createRequire(import.meta.url);
+const Module = require("node:module");
+const originalResolve = Module._resolveFilename;
+
+Module._resolveFilename = function resolveAlias(request, parent, isMain, options) {
+  if (typeof request === "string" && request.startsWith("@/")) {
+    request = path.join(process.cwd(), request.slice(2));
+  }
+  return originalResolve.call(this, request, parent, isMain, options);
+};
+
+const jiti = require("jiti")(path.join(process.cwd(), "tests", "jiti-entry.cjs"));
+const { estimateMarketBenchmark } = jiti("../lib/market-benchmark.ts");
+
+test("retains the provisional local three-room model anchor", () => {
   const result = estimateMarketBenchmark({
     bundesland: "HE",
     wohnflaecheM2: 75,

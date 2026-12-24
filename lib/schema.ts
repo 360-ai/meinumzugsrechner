@@ -1,4 +1,4 @@
-import { absoluteUrl, getSiteUrl, SITE_CONTENT_DATE, SITE_NAME } from "@/lib/site";
+import { absoluteUrl, getSiteUrl, SITE_NAME } from "@/lib/site";
 
 const ORG_ID = `${getSiteUrl().origin}/#organization`;
 const WEBSITE_ID = `${getSiteUrl().origin}/#website`;
@@ -187,8 +187,8 @@ export function articleAndBreadcrumbSchema(args: {
     author: { "@id": AUTHOR_ID },
     publisher: { "@id": ORG_ID },
     image: [`${origin}/logo.png`],
-    datePublished: args.datePublished ?? SITE_CONTENT_DATE,
-    dateModified: args.dateModified ?? SITE_CONTENT_DATE,
+    ...(args.datePublished ? { datePublished: args.datePublished } : {}),
+    ...(args.dateModified ? { dateModified: args.dateModified } : {}),
   };
 
   const breadcrumb = {

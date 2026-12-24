@@ -8,7 +8,7 @@ import { pageCanonical } from "@/lib/site";
 
 const PAGE_TITLE = "Umzugskosten nach Stadt — 50 Städte im Vergleich | meinumzugsrechner.de";
 const PAGE_DESC =
-  "Was kostet ein Umzug in Ihrer Stadt? Regionale Preiskorridore für 50 deutsche Städte, kostenlos und ohne Anmeldung einsehen.";
+  "Was kostet ein Umzug in Ihrer Stadt? Vorläufige Modellwerte für 50 deutsche Städte, kostenlos und ohne Anmeldung einsehen.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   ...pageCanonical("/umzugskosten/"),
   openGraph: {
     type: "website",
-    title: "Umzugskosten nach Stadt — Regionale Preisübersicht",
+    title: "Umzugskosten nach Stadt — Vorläufige Modellübersicht",
     description: PAGE_DESC,
     url: "/umzugskosten/",
   },
@@ -58,10 +58,11 @@ export default function UmzugskostenHubPage() {
       />
 
       <div className="mx-auto max-w-5xl px-4 pb-16 pt-8 sm:px-6">
+        <p className="mb-4 rounded-xl bg-[#FFF3E8] p-4 text-sm text-[#0D2137]">Die Preisrahmen sind vorläufige Modellschätzungen mit pauschalen Bundeslandfaktoren. Es liegen keine eigenen Preiserhebungen für die einzelnen Städte vor.</p>
         {/* Hero */}
         <div className="mb-10 rounded-2xl p-8 text-center" style={{ backgroundColor: "#0D2137" }}>
           <p className="mb-2 text-xs font-bold uppercase tracking-wider" style={{ color: "#FFCC00" }}>
-            Regionale Preisübersicht
+            Vorläufige Modellübersicht
           </p>
           <h1 className="text-3xl font-black text-white sm:text-4xl">
             Umzugskosten nach Stadt

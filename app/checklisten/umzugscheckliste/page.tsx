@@ -33,7 +33,7 @@ const FAQS = [
   {
     question: "Was ist ein Nachsendeauftrag und wie lange dauert er?",
     answer:
-      "Der Nachsendeauftrag der Deutschen Post leitet Post von der alten an die neue Adresse weiter. Er kostet ca. 28 Euro für 6 Monate und sollte mindestens eine Woche vor dem Umzug beantragt werden, da die Aktivierung 3–5 Werktage dauert. Online buchbar unter deutschepost.de. Er überbrückt die Zeit, bis alle Adressänderungen wirksam sind.",
+      "Der Nachsendeauftrag der Deutschen Post leitet Post von der alten an die neue Adresse weiter. Die reguläre Laufzeit beträgt sechs Monate. Aktuelle Preise und Leistungsgrenzen nennt die Deutsche Post. Spätestens fünf Werktage vor dem gewünschten Beginn bestellen. Online buchbar unter deutschepost.de. Er überbrückt die Zeit, bis alle Adressänderungen wirksam sind.",
   },
   {
     question: "Welche Stellen müssen bei einem Umzug unbedingt informiert werden?",

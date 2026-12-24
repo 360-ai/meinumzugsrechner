@@ -52,6 +52,7 @@ export default function RootLayout({
           defer
           src="https://stats.360-ai.org/script.js"
           data-website-id={UMAMI_WEBSITE_ID}
+          data-domains="meinumzugsrechner.de,www.meinumzugsrechner.de"
           strategy="afterInteractive"
         />
       </head>

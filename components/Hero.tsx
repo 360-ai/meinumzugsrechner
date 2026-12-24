@@ -67,7 +67,7 @@ export function Hero() {
           </h1>
 
           <p className="mx-auto mt-6 max-w-xl text-base text-white/80 md:mx-0 md:text-lg">
-            Transparenter Preisrahmen für deinen Umzug — deine Daten bleiben bei dir.
+            Schätzen Sie Ihren Kostenrahmen aus Wohnfläche und Entfernung. Für die ausführliche Planung ergänzen Sie Inventar und Zugänge.
           </p>
 
           <div className="mt-8 flex flex-col items-center gap-4 md:flex-row md:items-center">
@@ -76,13 +76,15 @@ export function Hero() {
               className="touch-target inline-flex items-center justify-center rounded-full px-8 py-3 text-lg font-bold text-[#0D2137] shadow-lg transition-transform hover:scale-105 active:scale-95"
               style={{ backgroundColor: "#FFCC00" }}
             >
-              Jetzt kostenlos berechnen →
+              Kostenlos zum Rechner →
             </Link>
           </div>
 
+          <p className="mt-4 text-sm text-white/80">Vorläufige Modellschätzung, kein verbindliches Firmenangebot.</p>
+
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-white/60 md:justify-start">
             {[
-              "Keine Datenweitergabe",
+              "Keine Kontaktangaben nötig",
               "Ohne Anmeldung",
               "Sofort Ergebnis",
             ].map((item) => (

@@ -1,5 +1,8 @@
 "use client";
 
+import { trackCalculatorEvent } from "@/lib/calculator-analytics";
+import { useCalculatorTracking } from "@/lib/use-calculator-tracking";
+
 import { getDefaultForm, STORAGE_KEY } from "@/lib/form-defaults";
 import { sanitizeUmzugForm } from "@/lib/form-sanitize";
 import { MAX_ROOM_SELECTION } from "@/lib/move-logistics";
@@ -35,6 +38,7 @@ const HAUSHALT_OPTIONS: { value: HaushaltGroesse; label: string; hint: string }[
 
 export function EinfacherRechnerForm() {
   const router = useRouter();
+  const trackInteraction = useCalculatorTracking("quick");
   const [bundesland, setBundesland] = useState<BundeslandCode>("HE");
   const [wohnflaeche, setWohnflaeche] = useState(70);
   const [zimmer, setZimmer] = useState(3);
@@ -48,14 +52,17 @@ export function EinfacherRechnerForm() {
   const submit = useCallback(() => {
     setErr(null);
     if (!agb) {
+      trackCalculatorEvent("calculator_validation_error", "quick");
       setErr("Bitte die AGB und Datenschutzhinweise bestätigen.");
       return;
     }
-    if (wohnflaeche < 10 || wohnflaeche > 500) {
+    if (!Number.isFinite(wohnflaeche) || wohnflaeche < 10 || wohnflaeche > 500) {
+      trackCalculatorEvent("calculator_validation_error", "quick");
       setErr("Bitte eine Wohnfläche zwischen 10 und 500 m² angeben.");
       return;
     }
-    if (km < 0 || km > 2000) {
+    if (!Number.isFinite(km) || km < 0 || km > 2000) {
+      trackCalculatorEvent("calculator_validation_error", "quick");
       setErr("Bitte eine Entfernung zwischen 0 und 2.000 km angeben.");
       return;
     }
@@ -92,14 +99,15 @@ export function EinfacherRechnerForm() {
       setErr("Speichern im Browser fehlgeschlagen.");
       return;
     }
+    trackCalculatorEvent("calculator_submit", "quick");
     router.push("/ergebnis/");
   }, [agb, bundesland, haushaltGroesse, km, wohnflaeche, zimmer, router]);
 
   return (
-    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+    <div onChangeCapture={() => trackInteraction()} onClickCapture={(event) => { if ((event.target as Element).closest("button")) trackInteraction(); }} className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
       <h2 className="text-lg font-bold text-[#0D2137]">Schnell schätzen</h2>
       <p className="mt-1 text-sm text-[#5A7A8A]">
-        Wohnfläche, Zimmer und Entfernung — ideal für eine erste Orientierung. Für Angebote mit
+        Vorläufige Modellschätzung aus Wohnfläche, Zimmerzahl, Haushaltsgröße, Bundesland und Entfernung. Keine geprüften aktuellen Marktpreise. Für Angebote mit
         detaillierter Möbelliste nutzen Sie die{" "}
         <a href="/rechner/?mode=detail" className="font-medium text-[#0088CC] hover:underline">
           detaillierte Kalkulation

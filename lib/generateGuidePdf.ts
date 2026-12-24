@@ -63,7 +63,7 @@ export function generateGuidePdf(
   addHeader();
 
   for (const section of sections) {
-    checkPageBreak(20);
+    checkPageBreak(30);
 
     // Section heading bar
     doc.setFillColor(...accentColor);

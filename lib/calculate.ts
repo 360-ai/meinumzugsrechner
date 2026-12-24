@@ -1,3 +1,4 @@
+import { estimateInventoryVolume } from "./inventory-volume";
 import preismatrix from "@/data/preismatrix.json";
 import { estimateMarketBenchmark } from "./market-benchmark";
 import { HELFER_VOLUMEN_SCHWELLE_M3 } from "./shared-constants";
@@ -54,44 +55,6 @@ function sumCounterMinutes(
   return sum;
 }
 
-function estimateM3(form: UmzugFormData): number {
-  const k = form.inventory.kartons;
-  let m3 =
-    (k.karton_standard ?? 0) * 0.06 +
-    (k.karton_buch ?? 0) * 0.04 +
-    (k.haengekarton ?? 0) * 0.1 +
-    (k.karton_spezial ?? 0) * 0.08;
-
-  const addItem = (n: number, per: number) => {
-    m3 += n * per;
-  };
-
-  const sz = form.inventory.schlafzimmer;
-  const wz = form.inventory.wohnzimmer;
-  const b = form.inventory.buero;
-  const kel = form.inventory.keller;
-  Object.values(sz).forEach((n) => addItem(n, 0.8));
-  Object.values(wz).forEach((n) => addItem(n, 1.0));
-  Object.values(b).forEach((n) => addItem(n, 0.4));
-  Object.values(kel).forEach((n) => addItem(n, 0.5));
-
-  if (form.inventory.kueche.kueche_vorhanden === "ja") {
-    m3 += 3;
-  }
-  if (form.inventory.kueche.kuehlschrank !== "keiner") m3 += 1;
-  m3 += form.inventory.kueche.waschmaschine * 0.4;
-  m3 += form.inventory.kueche.trockner * 0.4;
-
-  const sp = form.inventory.sperrgut;
-  m3 += sp.klavier * 2 + sp.fluegel * 3 + sp.safe_schwer * 0.5 + sp.aquarium_gross * 1;
-
-  const gg = form.inventory.gartengeraete;
-  if (gg === "mittel") m3 += 1.5;
-  if (gg === "viel") m3 += 3;
-
-  return Math.round(m3 * 10) / 10;
-}
-
 type RegionRow = Matrix["regions"][keyof Matrix["regions"]];
 
 function finalizeKorridor(
@@ -112,10 +75,9 @@ function finalizeKorridor(
   if (minuten > 720) helfer = 3;
 
   const mindestzeit = preismatrix.mindestzeit_stunden ?? 3;
-  let zeitStunden = minuten / 60 / helfer;
-  if (zeitStunden < mindestzeit) zeitStunden = mindestzeit;
+  const zeitStunden = minuten / 60 / helfer; const kalkulationsStunden = Math.max(zeitStunden, mindestzeit);
 
-  let stundenlohn = zeitStunden * region.stundensatz_helfer * helfer;
+  let stundenlohn = kalkulationsStunden * region.stundensatz_helfer * helfer;
 
   const etageA = etageToFloors(form.buildingA.etage);
   const etageB = etageToFloors(form.buildingB.etage);
@@ -192,6 +154,7 @@ function finalizeKorridor(
   if (oben < unten) oben = unten + rnd;
 
   return {
+    modelNotice: "Vorläufige Detailberechnung. Möbelvolumen, Arbeitszeiten und Preise beruhen auf Modellannahmen, nicht auf vermessenen Gegenständen oder einem bestätigten Firmenangebot. Die Zeitwerte enthalten keine Fahrzeit; Zugangs- und Leistungszuschläge verändern den Preis, sind aber kein vollständiger Zeitplan. Prüfen Sie Leistungsumfang und Umsatzsteuer im individuellen Angebot.",
     netto: Math.round(netto),
     korridorUnten: unten,
     korridorOben: oben,
@@ -200,6 +163,8 @@ function finalizeKorridor(
     mindestauftrag: region.mindestauftrag,
     meta: {
       gesamtMinuten: Math.round(minuten),
+      kalkulationsStunden: Math.round(kalkulationsStunden * 100) / 100,
+      mindestzeitStunden: mindestzeit,
       helfer,
       zeitStunden: Math.round(zeitStunden * 100) / 100,
       volumenM3Schaetzung: volumenM3,
@@ -241,6 +206,7 @@ export function calculateUmzug(form: UmzugFormData): CalculateResult {
     });
 
     return {
+      modelNotice: benchmark.modelNotice,
       netto: benchmark.netto,
       korridorUnten: Math.max(benchmark.korridorUnten, region.mindestauftrag),
       korridorOben: Math.max(benchmark.korridorOben, region.mindestauftrag + 50),
@@ -329,7 +295,7 @@ export function calculateUmzug(form: UmzugFormData): CalculateResult {
   const gg = form.inventory.gartengeraete;
   if (gg === "wenig") minuten += zm.gartengeraete_wenig;
   else if (gg === "mittel") minuten += zm.gartengeraete_mittel;
-  else minuten += zm.gartengeraete_viel;
+  else if (gg === "viel") minuten += zm.gartengeraete_viel;
 
   const sp = form.inventory.sperrgut;
   minuten += sp.klavier * zm.klavier;
@@ -344,6 +310,9 @@ export function calculateUmzug(form: UmzugFormData): CalculateResult {
     ["karton_standard", "karton_buch", "haengekarton", "karton_spezial"] as (keyof typeof zm)[],
   );
 
-  volumenM3 = estimateM3(form);
+  volumenM3 = estimateInventoryVolume(form);
+  if (!Number.isFinite(volumenM3) || volumenM3 <= 0) {
+    throw new RangeError("Bitte mindestens einen Gegenstand oder Karton im Inventar erfassen.");
+  }
   return finalizeKorridor(form, region, regionKeyOut, minuten, volumenM3);
 }

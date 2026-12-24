@@ -25,7 +25,7 @@ export type GebaeudeTyp = "altbau" | "neubau" | "efh" | "mfh";
 export type KuecheLfm = "bis_2m" | "2_3m" | "3_4m" | "ueber_4m";
 export type KuehlschrankKey = "keiner" | "standard" | "sidebyside";
 export type EinbauKey = "einbau" | "freistehend" | "keiner";
-export type GartenMenge = "wenig" | "mittel" | "viel";
+export type GartenMenge = "keine" | "wenig" | "mittel" | "viel";
 export type HaushaltGroesse = "1" | "2" | "3_4" | "5plus";
 
 export interface UmzugFormData {
@@ -112,6 +112,7 @@ export interface UmzugFormData {
 }
 
 export interface CalculateResult {
+  modelNotice?: string;
   netto: number;
   korridorUnten: number;
   korridorOben: number;
@@ -120,6 +121,8 @@ export interface CalculateResult {
   mindestauftrag: number;
   meta: {
     gesamtMinuten: number;
+    kalkulationsStunden?: number;
+    mindestzeitStunden?: number;
     helfer: number;
     zeitStunden: number;
     volumenM3Schaetzung: number;

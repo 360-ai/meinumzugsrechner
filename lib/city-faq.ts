@@ -29,11 +29,11 @@ export function generateCityFaqs(
   return [
     {
       question: `Was kostet ein Umzug in ${city.name}?`,
-      answer: `Ein lokaler Umzug in ${city.name} kostet je nach Wohnungsgröße zwischen ca. ${local1.korridorUnten.toLocaleString("de-DE")} € (1 Zimmer) und ${local3.korridorOben.toLocaleString("de-DE")} € (3 Zimmer). Die genauen Kosten hängen von Faktoren wie Etage, Zugang und Zusatzleistungen ab. Nutzen Sie unseren Rechner für eine individuelle Schätzung.`,
+      answer: `Unser vorläufiges Modell ergibt für lokale Umzüge in ${city.name} je nach Wohnungsgröße ca. ${local1.korridorUnten.toLocaleString("de-DE")} € (1 Zimmer) und ${local3.korridorOben.toLocaleString("de-DE")} € (3 Zimmer). Dies sind keine erhobenen lokalen Marktpreise. Die genauen Kosten hängen von Faktoren wie Etage, Zugang und Zusatzleistungen ab. Nutzen Sie unseren Rechner für eine individuelle Schätzung.`,
     },
     {
       question: `Was kostet ein Umzug von ${city.name} nach ${city.fernZiel}?`,
-      answer: `Ein Fernumzug einer 3-Zimmer-Wohnung von ${city.name} nach ${city.fernZiel} (ca. ${city.fernKm} km) kostet in der Regel zwischen ${fern3.korridorUnten.toLocaleString("de-DE")} € und ${fern3.korridorOben.toLocaleString("de-DE")} €. Bei größeren Haushalten oder Zusatzleistungen wie Einpackservice kann der Preis höher liegen.`,
+      answer: `Ein Fernumzug einer 3-Zimmer-Wohnung von ${city.name} nach ${city.fernZiel} (ca. ${city.fernKm} km) ergibt im vorläufigen Modell zwischen ${fern3.korridorUnten.toLocaleString("de-DE")} € und ${fern3.korridorOben.toLocaleString("de-DE")} €. Dies ist kein geprüftes Marktangebot. Bei größeren Haushalten oder Zusatzleistungen wie Einpackservice kann der Preis höher liegen.`,
     },
     {
       question: `Wann ist ein Umzug in ${city.name} am günstigsten?`,

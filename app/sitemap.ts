@@ -58,7 +58,6 @@ const ROUTES = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const cityRoutes: MetadataRoute.Sitemap = getAllCitySlugs().map((slug) => ({
     url: absoluteUrl(`/umzugskosten/${slug}/`),
-    lastModified: new Date(),
     changeFrequency: "monthly",
     priority: 0.8,
   }));
@@ -80,7 +79,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
                   : 0.65;
     return {
       url: absoluteUrl(path),
-      lastModified: new Date(),
       changeFrequency:
         path === "/" || path === "/rechner/" ? "weekly" : "monthly",
       priority,

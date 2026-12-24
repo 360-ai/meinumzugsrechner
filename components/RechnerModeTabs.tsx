@@ -135,18 +135,16 @@ export function RechnerModeTabs() {
               Beta
             </div>
             <p className="text-base font-black uppercase tracking-wide text-[#FF7700]">
-              ⚠ Nur Testdaten
+              Vorläufiges Modell
             </p>
             <p className="mt-1 text-sm font-bold text-[#0D2137]">
               Detaillierte Kalkulation in Testphase
             </p>
             <p className="mt-2 text-sm leading-relaxed text-[#5A7A8A]">
-              Die M&ouml;belliste hilft beim Vorbereiten einer Anfrage. Der Preisrahmen wird
-              schrittweise mit echten Angebotsdaten kalibriert und ist aktuell als Beta-Wert zu
-              verstehen.
+              Die M&ouml;belliste hilft beim Vorbereiten einer Anfrage. Der Preisrahmen beruht auf vorläufigen Annahmen und ist noch nicht durch eine repräsentative Auswertung aktueller Angebote bestätigt.
             </p>
             <p className="mt-3 text-sm font-bold text-[#FF7700]">
-              Achtung: Nur Testdaten — Rechner geht demnächst Live.
+              Preisangaben sind Modellwerte, keine verbindlichen Angebote.
             </p>
           </div>
           <RechnerForm />

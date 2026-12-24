@@ -7,9 +7,9 @@ import { RECHNER_FAQS } from "@/lib/tool-faq";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-const PAGE_TITLE = "Umzugskosten berechnen 2026 – kostenlos & ohne Anmeldung | meinumzugsrechner.de";
+const PAGE_TITLE = "Umzugskosten berechnen 2026: kostenlos & ohne Anmeldung | meinumzugsrechner.de";
 const PAGE_DESC =
-  "Ø 800–2.500 € für eine 3-Zimmer-Wohnung. Kostenlos in 2 Minuten berechnen – ohne Anmeldung, ohne Datenweitergabe. Mit regionalen Preisen und Möbelliste.";
+  "Umzugskosten kostenlos und ohne Anmeldung schätzen. Vorläufiges Modell mit Wohnfläche und Strecke oder Detailmodus mit Möbelliste.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -17,9 +17,9 @@ export const metadata: Metadata = {
   keywords: ["Umzugskostenrechner", "Umzugskostenrechner online", "Umzugskosten berechnen", "was kostet ein Umzug", "Umzugskosten berechnen ohne Anmeldung", "Umzug Kosten berechnen kostenlos"],
   ...pageCanonical("/rechner/"),
   openGraph: {
-    title: "Umzugskosten berechnen 2026 – kostenlos & ohne Anmeldung",
+    title: "Umzugskosten berechnen 2026: kostenlos & ohne Anmeldung",
     description:
-      "Ø 800–2.500 € für eine 3-Zimmer-Wohnung. Kostenlos in 2 Minuten berechnen – ohne Anmeldung, ohne Datenweitergabe. Mit regionalen Preisen und Möbelliste.",
+      "Umzugskosten kostenlos und ohne Anmeldung schätzen. Vorläufiges Modell mit Wohnfläche und Strecke oder Detailmodus mit Möbelliste.",
     url: "/rechner/",
   },
   robots: { index: true, follow: true },
@@ -41,10 +41,7 @@ export default function RechnerPage() {
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-[#0D2137] sm:text-3xl">Umzugskosten-Rechner</h1>
           <p className="mt-2 text-sm leading-relaxed text-[#5A7A8A]">
-            Wählen Sie zwischen einer marktnah kalibrierten Schnellschätzung und einem
-            detaillierteren Beta-Modus mit Inventar, Gebäudedetails und Zusatzleistungen. So sehen
-            Sie sofort, welcher Preisrahmen heute schon belastbar ist und wo wir noch Praxisdaten
-            nachschärfen.
+            Wählen Sie zwischen einer vorläufigen Schnellschätzung und dem Detailmodus mit Inventar, Gebäudedetails und Zusatzleistungen. Beide Preisrahmen beruhen auf Modellannahmen, nicht auf einer repräsentativen Auswertung aktueller Angebote.
           </p>
         </div>
         <Suspense fallback={<p className="py-12 text-center text-muted">Formular wird geladen...</p>}>
@@ -57,7 +54,7 @@ export default function RechnerPage() {
             Die Schnellschätzung ist ideal, wenn Sie in unter einer Minute ein Gefühl für den
             möglichen Kostenrahmen bekommen möchten. Der Detailmodus lohnt sich, wenn Sie Möbel,
             schwierige Zugänge oder Zusatzleistungen bereits konkreter einordnen wollen und mit
-            einer laufend kalibrierten Beta arbeiten können.
+            einer vorläufigen Berechnung arbeiten können.
           </p>
           <p className="text-sm leading-relaxed text-[#5A7A8A]">
             Wenn Sie verstehen möchten, wie der Korridor zustande kommt, finden Sie die Logik
@@ -71,25 +68,22 @@ export default function RechnerPage() {
 
         <section className="mt-14 rounded-2xl border border-slate-100 bg-[#FAFCFE] p-6">
           <h2 className="mb-4 text-lg font-bold text-[#0D2137]">
-            Umzugskosten berechnen — so funktioniert es
+            Umzugskosten berechnen: So funktioniert es
           </h2>
           <div className="space-y-3 text-sm leading-relaxed text-[#5A7A8A]">
             <p>
-              Unser <strong>Umzugskostenrechner</strong> zeigt Ihnen einen realistischen Preiskorridor
+              Unser <strong>Umzugskostenrechner</strong> zeigt Ihnen einen vorläufigen Preiskorridor
               für Ihren Umzug in Deutschland. Egal ob Lokalumzug innerhalb der Stadt oder Fernumzug in
-              eine andere Region — der Rechner berücksichtigt <strong>Wohnfläche, Zimmerzahl, Entfernung,
+              eine andere Region. Der Rechner berücksichtigt <strong>Wohnfläche, Zimmerzahl, Entfernung,
               Bundesland und Haushaltsgröße</strong>.
             </p>
             <p>
               Im Detailmodus können Sie zusätzlich Ihre Möbel, Etage, Aufzug, Zugangsweg und
               Zusatzleistungen wie Ein-/Auspacken oder Möbelmontage angeben. So erhalten Sie eine
-              Schätzung, die näher am tatsächlichen Firmenangebot liegt.
+              ausführlichere Grundlage für Ihre Angebotsanfrage. Eine höhere Preisgenauigkeit ist damit noch nicht belegt.
             </p>
             <p>
-              <strong>Typische Kosten:</strong> Ein lokaler Umzug (unter 50 km) einer 2-Zimmer-Wohnung
-              kostet mit Firma 500–1.200 Euro. Eine 3-Zimmer-Wohnung liegt bei 800–1.800 Euro. Bei
-              Fernumzügen ab 200 km verdoppeln sich die Kosten häufig. Die genauen Preise hängen von
-              Saison, Zugang und Sonderaufwand ab.
+              <strong>Rechenbeispiel:</strong> Für 75 m², 3 Zimmer, 2 Personen, Hessen und 50 km ergibt das Modell 900 bis 1.500 Euro. Dies ist kein verifiziertes Marktangebot. Etagen, Zugang, Saison und Zusatzleistungen sind im Schnellmodus nicht berücksichtigt.
             </p>
           </div>
         </section>

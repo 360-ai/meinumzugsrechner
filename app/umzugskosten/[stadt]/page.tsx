@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!city) return {};
 
   const title = `Umzugskosten ${city.name} — Was kostet ein Umzug ${new Date().getFullYear()}? | meinumzugsrechner.de`;
-  const description = `Was kostet ein Umzug in ${city.name}? Aktuelle Preiskorridore für 1–5 Zimmer, lokal & Fernumzug. Kostenlos berechnen — ohne Anmeldung.`;
+  const description = `Was kostet ein Umzug in ${city.name}? Vorläufige Modellwerte für 1–5 Zimmer, lokal & Fernumzug. Kostenlos berechnen — ohne Anmeldung.`;
 
   return {
     title,
@@ -103,7 +103,7 @@ export default async function CityPage({ params }: Props) {
   const faqs = generateCityFaqs(city);
 
   const PAGE_TITLE = `Umzugskosten ${city.name} — Was kostet ein Umzug ${new Date().getFullYear()}?`;
-  const PAGE_DESC = `Aktuelle Preiskorridore für Umzüge in ${city.name}: 1–5 Zimmer, lokal & Fernumzug.`;
+  const PAGE_DESC = `Vorläufige Modellwerte für Umzüge in ${city.name}: 1–5 Zimmer, lokal & Fernumzug.`;
 
   return (
     <>
@@ -185,7 +185,7 @@ export default async function CityPage({ params }: Props) {
             </table>
           </div>
           <p className="mt-4 text-xs text-[#5A7A8A]">
-            Alle Angaben sind unverbindliche Richtwerte auf Basis unserer Berechnungsmethodik.
+            Alle Angaben sind vorläufige Modellwerte, keine erhobenen lokalen Marktpreise. Die Faktoren unterscheiden sich nach Bundesland, nicht nach Stadt.
             Zuschläge für Etage, Zugang, Zusatzleistungen oder Wochenend-Termine sind nicht enthalten.
           </p>
         </div>
@@ -232,7 +232,7 @@ export default async function CityPage({ params }: Props) {
               "Frühzeitig buchen — 6–8 Wochen Vorlauf sichert bessere Preise",
               "Entrümpelung vorher — weniger Volumen bedeutet weniger Kosten",
               "Mehrere Angebote einholen und mit unserem Richtwert vergleichen",
-              "Steuerlich absetzen — bis zu 4.000 € bei berufsbedingtem Umzug",
+              "Steuerliche Möglichkeiten abhängig von Anlass und Voraussetzungen prüfen",
             ].map((tip) => (
               <li key={tip} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
                 <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[#EBF6FD]">

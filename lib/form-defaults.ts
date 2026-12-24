@@ -30,7 +30,7 @@ export function getDefaultForm(): UmzugFormData {
     },
     distance: {
       km: 0,
-      umzugsdatum: new Date().toISOString().slice(0, 10),
+      umzugsdatum: "",
     },
     inventory: {
       schlafzimmer: {
@@ -81,7 +81,7 @@ export function getDefaultForm(): UmzugFormData {
         werkzeugschrank: z(),
         kellerregal: z(),
       },
-      gartengeraete: "wenig",
+      gartengeraete: "keine",
       sperrgut: {
         klavier: z(),
         fluegel: z(),

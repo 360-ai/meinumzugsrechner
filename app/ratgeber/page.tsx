@@ -248,7 +248,7 @@ const guides = [
     icon: <EuroIcon />,
     title: "Steuern sparen beim Umzug",
     description:
-      "§35a EStG und Umzugskostenpauschale: So holen Sie sich bis zu 4.000 € vom Finanzamt zurück.",
+      "Private und beruflich veranlasste Umzüge: Welche steuerlichen Voraussetzungen und Nachweise wichtig sind.",
   },
   {
     href: "/ratgeber/studentenumzug/",

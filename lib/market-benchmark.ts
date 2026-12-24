@@ -13,6 +13,7 @@ export type MarketBenchmarkInput = {
 };
 
 export type MarketBenchmarkResult = {
+  modelNotice: string;
   korridorUnten: number;
   korridorOben: number;
   netto: number;
@@ -81,24 +82,30 @@ function distanceClass(km: number): BenchmarkDistanceClass {
   return "long_distance";
 }
 
-function roomSizeClass(zimmer: number): BenchmarkSizeClass {
-  if (zimmer <= 1) return "1_room";
-  if (zimmer === 2) return "2_rooms";
-  if (zimmer === 3) return "3_rooms";
-  if (zimmer === 4) return "4_rooms";
-  return "house";
+// Engineering assumptions, not empirically validated market anchors.
+const AREA_ANCHORS = [30, 55, 75, 100, 130];
+export const QUICK_MODEL_NOTICE = "Vorläufige Modellschätzung, kein geprüftes aktuelles Marktangebot. Etagen, Zugänge, Termin und Zusatzleistungen sind im Schnellmodus nicht berücksichtigt. Holen Sie individuelle Angebote ein.";
+
+function sizePosition(area: number, rooms: number): number {
+  let areaPosition = 4 + Math.max(0, area - 130) / 30;
+  for (let i = 1; i < AREA_ANCHORS.length; i++) {
+    if (area <= AREA_ANCHORS[i]) {
+      areaPosition = i - 1 + Math.max(0, area - AREA_ANCHORS[i - 1]) / (AREA_ANCHORS[i] - AREA_ANCHORS[i - 1]);
+      break;
+    }
+  }
+  return Math.max(areaPosition, rooms - 1);
 }
 
-function areaSizeClass(wohnflaecheM2: number): BenchmarkSizeClass {
-  if (wohnflaecheM2 <= 35) return "1_room";
-  if (wohnflaecheM2 <= 65) return "2_rooms";
-  if (wohnflaecheM2 <= 95) return "3_rooms";
-  if (wohnflaecheM2 <= 125) return "4_rooms";
-  return "house";
-}
-
-function maxSizeClass(a: BenchmarkSizeClass, b: BenchmarkSizeClass): BenchmarkSizeClass {
-  return SIZE_ORDER[Math.max(SIZE_ORDER.indexOf(a), SIZE_ORDER.indexOf(b))];
+function rangeForSize(dc: BenchmarkDistanceClass, position: number): [number, number] {
+  const lower = Math.min(4, Math.floor(position));
+  const upper = Math.min(4, lower + 1);
+  const fraction = position - lower;
+  const a = BENCHMARK_RANGES[dc][SIZE_ORDER[lower]];
+  const b = BENCHMARK_RANGES[dc][SIZE_ORDER[upper]];
+  // Beyond 130 m² / 5 rooms: each extra size step adds 25% of the house range.
+  const extra = 1 + Math.max(0, position - 4) * 0.25;
+  return [0, 1].map(i => (a[i] + (b[i] - a[i]) * Math.min(1, fraction)) * extra) as [number, number];
 }
 
 function estimateBenchmarkVolume(input: MarketBenchmarkInput): number {
@@ -106,12 +113,24 @@ function estimateBenchmarkVolume(input: MarketBenchmarkInput): number {
 }
 
 export function estimateMarketBenchmark(input: MarketBenchmarkInput): MarketBenchmarkResult {
-  const sizeClass = maxSizeClass(
-    roomSizeClass(Math.max(1, Math.round(input.zimmer))),
-    areaSizeClass(Math.max(10, input.wohnflaecheM2)),
-  );
-  const dc = distanceClass(Math.max(0, input.km));
-  const [baseLow, baseHigh] = BENCHMARK_RANGES[dc][sizeClass];
+  if (!Number.isFinite(input.wohnflaecheM2) || input.wohnflaecheM2 < 10 || input.wohnflaecheM2 > 500 ||
+      !Number.isInteger(input.zimmer) || input.zimmer < 1 || input.zimmer > 15 ||
+      !Number.isFinite(input.km) || input.km < 0 || input.km > 2000 ||
+      !Object.hasOwn(HOUSEHOLD_FACTOR, input.haushaltGroesse)) {
+    throw new RangeError("Ungültige Eingaben für die Schnellschätzung.");
+  }
+  const position = sizePosition(input.wohnflaecheM2, input.zimmer);
+  const sizeClass = SIZE_ORDER[Math.min(4, Math.ceil(position))];
+  const dc = distanceClass(input.km);
+  // Existing ranges now anchor 50, 200 and 600 km. Above 600 km the same slope continues.
+  const from = rangeForSize(input.km <= 200 ? "local" : "regional", position);
+  const to = rangeForSize(input.km <= 200 ? "regional" : "long_distance", position);
+  const distanceFraction = input.km <= 200 ? Math.max(0, input.km - 50) / 150 : (input.km - 200) / 400;
+  const [baseLow, baseHigh] = from.map((value, i) => value + (to[i] - value) * distanceFraction);
+  const extrapolated = position > 4 || input.km > 600;
+  const modelNotice = QUICK_MODEL_NOTICE + (extrapolated
+    ? " Für mehr als 130 m², mehr als 5 Zimmer oder über 600 km wird das Modell fortgeschrieben. Dafür fehlen belegte Preisgrundlagen; die Unsicherheit ist besonders hoch."
+    : "");
   const householdFactor = HOUSEHOLD_FACTOR[input.haushaltGroesse] ?? 1;
   const regionFactor = REGION_FACTOR[input.bundesland] ?? 1;
   const factor = householdFactor * regionFactor;
@@ -123,6 +142,7 @@ export function estimateMarketBenchmark(input: MarketBenchmarkInput): MarketBenc
   const gesamtMinuten = Math.round(zeitStunden * 60 * helfer);
 
   return {
+    modelNotice,
     korridorUnten,
     korridorOben,
     netto: Math.round((korridorUnten + korridorOben) / 2),

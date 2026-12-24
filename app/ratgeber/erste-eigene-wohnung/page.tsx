@@ -655,7 +655,7 @@ export default function ErsteEigeneWohnungPage() {
               </span>
               <span>
                 <strong className="text-[#0D2137]">Nachsendeauftrag</strong>{" "}
-                — bei der Post online beauftragen (ca. 30 Euro / 12 Monate)
+                bei der Deutschen Post beauftragen. Reguläre Laufzeit: sechs Monate. Aktuelle Preise und Ausnahmen beim Anbieter prüfen.
               </span>
             </li>
             <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">

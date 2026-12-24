@@ -44,7 +44,7 @@ const sections: GuideSection[] = [
     heading: "Was Sie praktisch vorbereiten sollten",
     items: [
       { label: "Rechnung sauber prüfen", text: "Lassen Sie Arbeitskosten möglichst nachvollziehbar ausweisen." },
-      { label: "Zahlungsweg dokumentieren", text: "Barzahlungen sind für §35a EStG regelmäßig problematisch; Überweisung ist der sichere Weg." },
+      { label: "Zahlungsweg dokumentieren", text: "Für die Steuerermäßigung nach §35a Absatz 2 und 3 sind eine Rechnung und die Zahlung auf das Konto des Leistungserbringers erforderlich." },
       { label: "Beruflichen Anlass festhalten", text: "Bei Jobwechsel, Versetzung oder ähnlichen Fällen helfen Unterlagen, den Anlass nachvollziehbar zu dokumentieren." },
       { label: "Einzelfall nicht überschätzen", text: "Steuerthemen rund um Umzüge hängen stark von der konkreten Situation ab." },
     ],
@@ -182,7 +182,7 @@ export default function SteuerspartippsPage() {
         </div>
 
         <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-800">
-          <strong>Hinweis:</strong> Diese Seite bietet nur eine allgemeine Orientierung. Für Ihren
+          <p className="mb-3">Quelle zu Arbeitskosten, Höchstgrenze und Zahlungsweg: <a href="https://www.gesetze-im-internet.de/estg/__35a.html" className="underline">§ 35a EStG</a>, geprüft am 15.10.2026.</p><strong>Hinweis:</strong> Diese Seite bietet nur eine allgemeine Orientierung. Für Ihren
           konkreten Fall können steuerliche Details anders zu bewerten sein. Maßgeblich sind die
           jeweils aktuellen amtlichen Regelungen und Ihre individuelle Situation.
         </div>

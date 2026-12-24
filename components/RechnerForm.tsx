@@ -1,8 +1,11 @@
 "use client";
 
+import { trackCalculatorEvent } from "@/lib/calculator-analytics";
+import { useCalculatorTracking } from "@/lib/use-calculator-tracking";
+
 import landkreiseData from "@/data/landkreise.json";
 import { getDefaultForm, STORAGE_KEY } from "@/lib/form-defaults";
-import { sanitizeUmzugForm } from "@/lib/form-sanitize";
+import { prepareDetailForm } from "@/lib/detail-form";
 import { validateFullForm, validateStepForm } from "@/lib/form-validation";
 import type { BundeslandCode, UmzugFormData } from "@/lib/types";
 import Link from "next/link";
@@ -96,11 +99,15 @@ type Lk = { ags: string; name: string; bl: string };
 
 export function RechnerForm() {
   const router = useRouter();
+  const trackInteraction = useCalculatorTracking("detail");
   const params = useSearchParams();
   const [step, setStep] = useState(1);
   const [form, setForm] = useState<UmzugFormData>(() => getDefaultForm());
   const formTopRef = useRef<HTMLDivElement | null>(null);
   const didMountRef = useRef(false);
+  const [storageReady, setStorageReady] = useState(false);
+  const [storageError, setStorageError] = useState<string | null>(null);
+  const [validationError, setValidationError] = useState<string | null>(null);
 
   useEffect(() => {
     const s = params.get("step");
@@ -115,20 +122,23 @@ export function RechnerForm() {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as UmzugFormData;
-        setForm(sanitizeUmzugForm(parsed));
+        setForm(prepareDetailForm(parsed));
       }
     } catch {
-      /* ignore */
+      /* A new form remains available if a saved draft cannot be read. */
+    } finally {
+      setStorageReady(true);
     }
   }, []);
 
   useEffect(() => {
+    if (!storageReady) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitizeUmzugForm(form)));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(prepareDetailForm(form)));
     } catch {
       /* ignore */
     }
-  }, [form]);
+  }, [form, storageReady]);
 
   useEffect(() => {
     if (!didMountRef.current) {
@@ -188,38 +198,49 @@ export function RechnerForm() {
   );
 
   const next = () => {
+    setValidationError(null);
     const err = validateStep(step);
     if (err) {
-      alert(err);
+      trackCalculatorEvent("calculator_validation_error", "detail", step);
+      setValidationError(err);
       return;
     }
     setStep((x) => Math.min(TOTAL_STEPS, x + 1));
   };
 
-  const back = () => setStep((x) => Math.max(1, x - 1));
+  const back = () => {
+    setValidationError(null);
+    setStep((x) => Math.max(1, x - 1));
+  };
 
   const lkA = useMemo(() => lkFor(form.buildingA.bundesland), [form.buildingA.bundesland, lkFor]);
   const lkB = useMemo(() => lkFor(form.buildingB.bundesland), [form.buildingB.bundesland, lkFor]);
 
   const goErgebnis = () => {
+    setStorageError(null);
+    setValidationError(null);
     const err = validateFullForm(form);
     if (err) {
-      alert(err);
+      trackCalculatorEvent("calculator_validation_error", "detail", step);
+      setValidationError(err);
       return;
     }
-    const cleaned = sanitizeUmzugForm(form);
+    const cleaned = prepareDetailForm(form);
     setForm(cleaned);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));
     } catch {
-      /* ignore */
+      setStorageError("Speichern im Browser fehlgeschlagen. Bitte erlauben Sie die lokale Speicherung und versuchen Sie es erneut.");
+      return;
     }
+    trackCalculatorEvent("calculator_submit", "detail");
     router.push("/ergebnis/");
   };
 
   return (
-    <div ref={formTopRef} className="scroll-mt-24">
+    <div onChangeCapture={() => trackInteraction(step)} onClickCapture={(event) => { if ((event.target as Element).closest("button")) trackInteraction(step); }} ref={formTopRef} className="scroll-mt-24">
       <Stepper current={step} total={TOTAL_STEPS} />
+      {storageError && <p role="alert" className="mt-4 rounded-lg bg-red-50 p-4 text-sm text-red-800">{storageError}</p>}
 
       {step === 1 && (
         <section className="space-y-4">
@@ -353,8 +374,9 @@ export function RechnerForm() {
       {step === 3 && (
         <section className="space-y-4">
           <h1 className="text-xl font-semibold text-primary">Distanz & Termin</h1>
-          <label className="block text-sm font-medium">Entfernung (km)</label>
+          <label htmlFor="move-distance" className="block text-sm font-medium">Entfernung (km)</label>
           <input
+            id="move-distance"
             type="number"
             min={0}
             className="w-full rounded-md border border-slate-300 p-3 text-base"
@@ -367,8 +389,9 @@ export function RechnerForm() {
             }
           />
           <p className="text-sm text-muted">Kürzeste Fahrstrecke (z. B. laut Karten-App).</p>
-          <label className="block text-sm font-medium">Umzugsdatum</label>
+          <label htmlFor="move-date" className="block text-sm font-medium">Umzugsdatum</label>
           <input
+            id="move-date"
             type="date"
             className="w-full rounded-md border border-slate-300 p-3 text-base"
             value={form.distance.umzugsdatum}
@@ -633,7 +656,8 @@ export function RechnerForm() {
                 }))
               }
             >
-              <option value="wenig">Wenig (1–5 Teile)</option>
+              <option value="keine">Keine</option>
+              <option value="wenig">Wenig (1 bis 5 Teile)</option>
               <option value="mittel">Mittel</option>
               <option value="viel">Viel</option>
             </select>
@@ -765,7 +789,7 @@ export function RechnerForm() {
         <section className="space-y-4">
           <h1 className="text-xl font-semibold text-primary">Zusammenfassung</h1>
           <p className="text-sm text-muted">
-            Der Richtwert ist unverbindlich und basiert auf regionalen Durchschnittswerten. Wir speichern
+            Der Richtwert ist unverbindlich und beruht auf vorläufigen Modellannahmen. Wir speichern
             keine Ihrer Umzugsdaten auf unseren Servern.
           </p>
           <RadioRow
@@ -773,7 +797,7 @@ export function RechnerForm() {
             value={form.summary.nutzungsart}
             options={[
               { v: "privat", l: "Privat" },
-              { v: "gewerbe", l: "Gewerbe / Büro (MVP ohne gespeicherte Rechnungsdaten)" },
+              { v: "gewerbe", l: "Gewerbe / Büro" },
             ]}
             onChange={(v) =>
               setForm((f) => ({
@@ -812,6 +836,7 @@ export function RechnerForm() {
         </section>
       )}
 
+      {validationError && <p role="alert" className="mt-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">{validationError}</p>}
       <div className="mt-10 flex flex-wrap gap-3">
         {step > 1 && (
           <button

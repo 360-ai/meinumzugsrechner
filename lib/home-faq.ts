@@ -8,7 +8,7 @@ export const HOME_PAGE_FAQS: { question: string; answer: string }[] = [
   {
     question: "Bekomme ich hier einen Festpreis?",
     answer:
-      "Nein. Der Rechner zeigt einen Preisrahmen für typische Marktbedingungen. Ein verbindlicher Preis entsteht erst, wenn ein Umzugsunternehmen Ihren Fall konkret anbietet oder besichtigt.",
+      "Nein. Der Rechner zeigt einen vorläufigen Preisrahmen aus internen Modellannahmen. Ein verbindlicher Preis entsteht erst, wenn ein Umzugsunternehmen Ihren Fall konkret anbietet oder besichtigt.",
   },
   {
     question: "Werden meine Angaben verkauft oder automatisch weitergeleitet?",
@@ -23,12 +23,12 @@ export const HOME_PAGE_FAQS: { question: string; answer: string }[] = [
   {
     question: "Wie detailliert kann ich meinen Umzug erfassen?",
     answer:
-      "Im ausführlichen Modus lassen sich Gebäude, Inventar und zusätzliche Leistungen deutlich genauer abbilden. Dadurch wird der Richtwert belastbarer als bei einer reinen Wohnflächen-Schätzung.",
+      "Im ausführlichen Modus lassen sich Gebäude, Inventar und zusätzliche Leistungen deutlich genauer abbilden. Das hilft bei Angebotsanfragen. Eine höhere Preisgenauigkeit ist bisher nicht belegt.",
   },
   {
     question: "Wie nah liegt die Schätzung später am Angebot?",
     answer:
-      "Das hängt stark von Zugang, Saison, Strecke und Sonderfällen ab. In vielen Standardsituationen ist der Preisrahmen gut zur Einordnung geeignet, bei Spezialfällen oder knappen Terminen können Angebote aber spürbar darüber oder darunter liegen.",
+      "Das hängt stark von Zugang, Saison, Strecke und Sonderfällen ab. Eine repräsentative Prüfung anhand aktueller Angebote fehlt. Angebote können auch außerhalb des Modellkorridors liegen.",
   },
   {
     question: "Sollte ich trotzdem Vergleichsangebote einholen?",
@@ -48,22 +48,22 @@ export const HOME_PAGE_FAQS: { question: string; answer: string }[] = [
   {
     question: "Was kostet ein Umzug mit einer 3-Zimmer-Wohnung?",
     answer:
-      "Für eine 3-Zimmer-Wohnung (ca. 75 m²) liegt der typische Preiskorridor bei einem lokalen Umzug zwischen 800 und 1.800 Euro mit Umzugsfirma. Bei Eigenregie fallen meist 300 bis 700 Euro an (Transporter, Verpackung, Helfer). Die genauen Kosten hängen von Entfernung, Etage, Zugang und Saison ab — unser Rechner berücksichtigt diese Faktoren.",
+      "Das Modell ergibt für 75 m², 3 Zimmer, 2 Personen, Hessen und 50 km einen vorläufigen Korridor von 900 bis 1.500 Euro. Dies ist kein geprüftes Marktangebot. Etagen, Zugänge, Termin und Zusatzleistungen berücksichtigt der Schnellmodus nicht.",
   },
   {
     question: "Kann ich Umzugskosten kostenlos und ohne Registrierung berechnen?",
     answer:
-      "Ja, genau dafür ist meinumzugsrechner.de gemacht. Alle Rechner und Tools sind kostenlos nutzbar — ohne Konto, ohne E-Mail-Adresse, ohne Telefonnummer. Ihre Daten werden nicht an Umzugsfirmen oder Dritte weitergegeben.",
+      "Ja, genau dafür ist meinumzugsrechner.de gemacht. Alle Rechner und Tools sind kostenlos nutzbar, ohne Konto, E-Mail-Adresse oder Telefonnummer. Ihre Umzugsangaben werden nicht automatisch an Umzugsfirmen weitergeleitet.",
   },
   {
     question: "Was kostet ein Umzug in eine andere Stadt?",
     answer:
-      "Ein Fernumzug (ab 100 km) mit einer 2- bis 3-Zimmer-Wohnung kostet mit Umzugsfirma typischerweise 1.200 bis 3.500 Euro. Die Kosten steigen mit Entfernung, Volumen und Zusatzleistungen wie Ein-/Auspacken. Auf unseren Stadtseiten finden Sie regionale Preiskorridore für 50 deutsche Städte.",
+      "Das hängt von Strecke, Umfang und Leistungen ab. Unser Rechner liefert eine vorläufige Modellschätzung. Die Stadtseiten zeigen Beispiele desselben Modells und enthalten keine lokalen Preiserhebungen.",
   },
   {
     question: "Wie kann ich bei meinem Umzug Geld sparen?",
     answer:
-      "Die größten Sparhebel: selbst packen und Kartons beschriften (spart 30–40 % bei der Firma), unter der Woche statt am Wochenende umziehen, Umzug außerhalb der Hochsaison (Oktober bis März), Transportervolumen realistisch planen und Entrümpeln vor dem Umzug. Unser Vergleichsrechner zeigt, ab wann sich eine Firma gegenüber Eigenregie lohnt.",
+      "Vergleichen Sie Angebote mit unterschiedlicher Eigenleistung und, wenn Sie flexibel sind, für mehrere Termine. Prüfen Sie vorab, welche Gegenstände tatsächlich mitziehen. Unser Kostenvergleich stellt Ihre selbst eingetragenen Kosten einem konkreten Firmenangebot gegenüber.",
   },
 ];
 
