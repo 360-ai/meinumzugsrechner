@@ -65,7 +65,7 @@ const sections: GuideSection[] = [
 export default function ProfiGuideVerpackenPage() {
   return (
     <GuideLayout
-      title="Profi-Guide: Systematisches Verpacken 2026"
+      title="Profi-Guide: Systematisches Verpacken"
       category="ratgeber"
       categoryLabel="Ratgeber"
       sections={sections}

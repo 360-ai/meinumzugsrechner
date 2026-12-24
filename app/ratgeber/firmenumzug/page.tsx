@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   keywords: ["Firmenumzug", "Büroumzug", "Gewerbeumzug Kosten"],
   ...pageCanonical("/ratgeber/firmenumzug/"),
   openGraph: {
-    title: "Firmenumzug planen: Checkliste für Büro & Gewerbe 2026",
+    title: "Firmenumzug planen: Checkliste für Büro & Gewerbe",
     description: PAGE_DESC,
     url: "/ratgeber/firmenumzug/",
     type: "article",

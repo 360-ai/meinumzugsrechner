@@ -68,7 +68,7 @@ export default function AgbPage() {
 
         <Section num="5" title="Nutzungsbedingungen">
           <p>
-            Die Nutzung des Rechners ist ausschließlich zu privaten, nicht-kommerziellen Zwecken gestattet.
+            Die Nutzung des Rechners ist für die Planung des eigenen Umzugs gestattet, privat oder für den eigenen Betrieb.
             Eine automatisierte Abfrage (Scraping, Bots) sowie ein Weiterverkauf der Ergebnisse sind
             untersagt.
           </p>
@@ -76,8 +76,8 @@ export default function AgbPage() {
 
         <Section num="6" title="Affiliate / Werbung">
           <p>
-            Partnerlinks können Provisionen generieren. Die Auswahl erfolgt unabhängig von Ihren
-            Umzugseingaben; es liegt kein Vermittlungsvertrag mit Festpreischarakter vor.
+            Partnerlinks können Provisionen generieren. Regionale Hinweise richten sich nach Bundesland und
+            gewünschter Leistung; es liegt kein Vermittlungsvertrag mit Festpreischarakter vor.
           </p>
         </Section>
       </div>

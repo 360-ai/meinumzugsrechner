@@ -13,11 +13,13 @@ export const metadata: Metadata = {
 
 export default function ErgebnisPage() {
   return (
-    <Suspense
-      fallback={<p className="py-12 text-center text-muted">Ergebnis wird geladen…</p>}
-    >
-      <ErgebnisClient />
-    </Suspense>
+    <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-10">
+      <Suspense
+        fallback={<p className="py-12 text-center text-muted">Ergebnis wird geladen…</p>}
+      >
+        <ErgebnisClient />
+      </Suspense>
+    </div>
   );
 }
 

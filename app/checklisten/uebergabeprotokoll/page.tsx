@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   ],
   ...pageCanonical("/checklisten/uebergabeprotokoll/"),
   openGraph: {
-    title: "Übergabeprotokoll Wohnung: Vorlage & Checkliste 2026",
+    title: "Übergabeprotokoll Wohnung: Vorlage & Checkliste",
     description: PAGE_DESC,
     url: "/checklisten/uebergabeprotokoll/",
     type: "article",

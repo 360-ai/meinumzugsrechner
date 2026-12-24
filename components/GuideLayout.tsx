@@ -47,7 +47,7 @@ export function GuideLayout({ title, category, categoryLabel, children, sections
 
       {/* Header bar */}
       <div
-        className="no-print mb-8 flex items-center justify-between rounded-2xl px-6 py-4"
+        className="no-print mb-8 flex flex-col items-start gap-4 rounded-2xl px-6 py-5 sm:flex-row sm:items-center sm:justify-between"
         style={{ backgroundColor: "#0088CC" }}
       >
         <div>

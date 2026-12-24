@@ -88,24 +88,7 @@ export default function DatenschutzPage() {
           </p>
         </Section>
 
-        <Section num="4" title="Werbung (Google AdSense)">
-          <p>
-            Google AdSense ist derzeit im Quellcode <strong>nicht aktiv</strong> (auskommentiert). Sobald AdSense
-            geladen wird, kann Google Cookies und Werbe-IDs nutzen, um Werbung zu personalisieren; dabei können
-            Daten in die USA übermittelt werden.{" "}
-            <a
-              href="https://policies.google.com/privacy"
-              className="font-medium text-[#0088CC] hover:underline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Google-Datenschutzerklärung
-            </a>
-          </p>
-          <p className="text-slate-400">Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO (Einwilligung)</p>
-        </Section>
-
-        <Section num="5" title="Affiliate-Links (Amazon Partnerprogramm)">
+        <Section num="4" title="Affiliate-Links (Amazon Partnerprogramm)">
           <p>
             Diese Website nimmt am Amazon-Partnerprogramm teil. Auf den Seiten /materialtipps/ und /ergebnis/
             sind Produkte bei Amazon verlinkt. Beim Klick auf einen solchen Link und bei einem anschließenden
@@ -138,14 +121,15 @@ export default function DatenschutzPage() {
           </p>
         </Section>
 
-        <Section num="6" title="Regionale Partnerhinweise">
+        <Section num="5" title="Regionale Partnerhinweise">
           <p>
-            Auf der Ergebnisseite können werbliche Hinweise zu regionalen Partnern erscheinen. Es findet kein
-            Abgleich Ihrer Umzugseingaben mit diesen Partnern statt.
+            Auf der Ergebnisseite können werbliche Hinweise zu regionalen Partnern erscheinen. Welcher
+            Hinweis passt, wählt Ihr Browser anhand von Bundesland und gewünschter Leistung aus. An die Partner
+            werden dabei keine Eingaben übermittelt.
           </p>
         </Section>
 
-        <Section num="7" title="Local Storage im Browser">
+        <Section num="6" title="Local Storage im Browser">
           <p>
             Zur Zwischenspeicherung des Formulars kann der Local Storage Ihres Browsers genutzt werden. Diese
             Daten verlassen Ihr Gerät nicht über diese Funktion hinweg.
@@ -153,7 +137,7 @@ export default function DatenschutzPage() {
           <p className="text-slate-400">Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse)</p>
         </Section>
 
-        <Section num="8" title="Datensparsame Webanalyse mit Umami">
+        <Section num="7" title="Datensparsame Webanalyse mit Umami">
           <p>
             Diese Website nutzt die selbst gehostete Open-Source-Software <strong>Umami</strong> zur
             statistischen Auswertung von Seitenaufrufen. Die Umami-Instanz wird von 360ai unter{" "}
@@ -182,7 +166,7 @@ export default function DatenschutzPage() {
           </p>
         </Section>
 
-        <Section num="9" title="Speicherdauer">
+        <Section num="8" title="Speicherdauer">
           <p>
             Serverseitige Protokolldaten beim Hosting werden nach den dortigen technischen und rechtlichen
             Vorgaben gelöscht oder anonymisiert. Umzugsdaten aus dem Rechner werden von uns nicht dauerhaft
@@ -190,7 +174,7 @@ export default function DatenschutzPage() {
           </p>
         </Section>
 
-        <Section num="10" title="Ihre Rechte">
+        <Section num="9" title="Ihre Rechte">
           <p>
             Sie haben nach Maßgabe der gesetzlichen Voraussetzungen das Recht auf Auskunft, Berichtigung,
             Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch. Erteilte
@@ -204,7 +188,7 @@ export default function DatenschutzPage() {
           </p>
         </Section>
 
-        <Section num="11" title="Beschwerderecht bei einer Aufsichtsbehörde">
+        <Section num="10" title="Beschwerderecht bei einer Aufsichtsbehörde">
           <p>
             Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren. Zuständig für Hessen ist:
           </p>

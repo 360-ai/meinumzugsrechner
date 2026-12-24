@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   ],
   ...pageCanonical("/checklisten/adressaenderung/"),
   openGraph: {
-    title: "Adressänderung beim Umzug: Vollständige Checkliste 2026",
+    title: "Adressänderung beim Umzug: Vollständige Checkliste",
     description: PAGE_DESC,
     url: "/checklisten/adressaenderung/",
     type: "article",

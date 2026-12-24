@@ -24,7 +24,7 @@ export function PriceTable({ caption, bundesland }: Props) {
         <tbody className="divide-y divide-slate-100">
           {rows.map((row) => (
             <tr key={row.label}>
-              <th scope="row" className="px-4 py-3 text-left font-bold text-[#0D2137]">
+              <th scope="row" className="min-w-[7.5rem] px-4 py-3 text-left font-bold text-[#0D2137]">
                 {row.label}
                 <span className="block text-xs font-normal text-[#5A7A8A]">{row.flaeche} m², rund {row.volume} m³</span>
               </th>

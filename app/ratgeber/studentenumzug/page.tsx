@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   keywords: ["Studentenumzug", "Umzug Studium", "günstig umziehen Student"],
   ...pageCanonical("/ratgeber/studentenumzug/"),
   openGraph: {
-    title: "Studentenumzug: Günstig & stressfrei ins WG-Zimmer 2026",
+    title: "Studentenumzug: Günstig & stressfrei ins WG-Zimmer",
     description: PAGE_DESC,
     url: "/ratgeber/studentenumzug/",
     type: "article",

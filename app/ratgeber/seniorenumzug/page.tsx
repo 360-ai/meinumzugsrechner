@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   keywords: ["Seniorenumzug", "Umzug Senioren", "altersgerecht umziehen"],
   ...pageCanonical("/ratgeber/seniorenumzug/"),
   openGraph: {
-    title: "Seniorenumzug: Stressfrei umziehen im Alter 2026",
+    title: "Seniorenumzug: Stressfrei umziehen im Alter",
     description: PAGE_DESC,
     url: "/ratgeber/seniorenumzug/",
     type: "article",

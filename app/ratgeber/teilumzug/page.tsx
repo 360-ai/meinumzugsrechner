@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   keywords: ["Teilumzug", "einzelne Möbel transportieren", "Beiladung Umzug"],
   ...pageCanonical("/ratgeber/teilumzug/"),
   openGraph: {
-    title: "Teilumzug: Was es ist, wann es sich lohnt & Kostentipps 2026",
+    title: "Teilumzug: Was es ist, wann es sich lohnt & Kostentipps",
     description: PAGE_DESC,
     url: "/ratgeber/teilumzug/",
     type: "article",

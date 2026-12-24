@@ -121,7 +121,7 @@ const guides = [
   {
     href: "/ratgeber/moderne-umzugslogistik/",
     icon: <TruckIcon />,
-    title: "Leitbild: Moderne Umzugslogistik 2026",
+    title: "Leitbild: Moderne Umzugslogistik",
     description:
       "So planen Sie Ihren Umzug wie ein Profi, effizient, nachhaltig und stressfrei.",
   },
@@ -183,7 +183,7 @@ const guides = [
   {
     href: "/ratgeber/profi-guide-verpacken/",
     icon: <PackBoxIcon />,
-    title: "Profi-Guide: Systematisches Verpacken 2026",
+    title: "Profi-Guide: Systematisches Verpacken",
     description:
       "Die richtige Packtechnik für Glas, Möbel und Dokumente, damit nichts zu Bruch geht.",
   },

@@ -116,7 +116,7 @@ function DesktopNavDropdown({ entry }: { entry: NavEntry }) {
         </svg>
       </Link>
       <div
-        className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-opacity absolute left-0 top-full pt-1 z-[60]"
+        className={`invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity absolute top-full pt-1 z-[60] ${hasGroups ? "right-0" : "left-0"}`}
         style={{ pointerEvents: "auto" }}
       >
         {hasGroups ? (

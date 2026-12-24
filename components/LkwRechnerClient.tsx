@@ -177,8 +177,8 @@ export function LkwRechnerClient() {
           </p>
         </div>
         <p className="mt-3 text-xs text-[#5A7A8A]">
-          Tipp: Ohne C1 einfach 2 Fahrten mit einem kleineren LKW einplanen, oft günstiger als der
-          große Führerschein.
+          Tipp: Ohne C1 mehrere Fahrten mit einem Transporter bis 3,5t einplanen. Bei kurzer Strecke ist
+          das oft die einfachste Lösung.
         </p>
       </div>
 
