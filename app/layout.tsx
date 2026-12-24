@@ -53,6 +53,9 @@ export default function RootLayout({
           src="https://stats.360-ai.org/script.js"
           data-website-id={UMAMI_WEBSITE_ID}
           data-domains="meinumzugsrechner.de,www.meinumzugsrechner.de"
+          data-do-not-track="true"
+          data-exclude-search="true"
+          data-exclude-hash="true"
           strategy="afterInteractive"
         />
       </head>

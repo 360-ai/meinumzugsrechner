@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Datenschutzerklärung | meinumzugsrechner.de",
   description:
-    "Informationen zur Verarbeitung personenbezogener Daten bei meinumzugsrechner.de (Stand April 2026).",
+    "Informationen zur Verarbeitung personenbezogener Daten bei meinumzugsrechner.de (Stand Dezember 2026).",
   ...pageCanonical("/datenschutz/"),
   robots: { index: true, follow: true },
 };
@@ -31,7 +31,7 @@ export default function DatenschutzPage() {
     <div className="mx-auto max-w-2xl px-4 pb-16 pt-10 sm:px-6">
       <h1 className="mb-1 text-3xl font-bold text-[#0D2137]">Datenschutzerklärung</h1>
       <p className="mb-8 text-sm text-slate-400">
-        Stand: April 2026 · meinumzugsrechner.de
+        Stand: Dezember 2026 · meinumzugsrechner.de
       </p>
 
       <div className="space-y-4">
@@ -153,7 +153,36 @@ export default function DatenschutzPage() {
           <p className="text-slate-400">Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse)</p>
         </Section>
 
-        <Section num="8" title="Speicherdauer">
+        <Section num="8" title="Datensparsame Webanalyse mit Umami">
+          <p>
+            Diese Website nutzt die selbst gehostete Open-Source-Software <strong>Umami</strong> zur
+            statistischen Auswertung von Seitenaufrufen. Die Umami-Instanz wird von 360ai unter{" "}
+            <strong>stats.360-ai.org</strong> auf eigener Infrastruktur betrieben.
+          </p>
+          <p>
+            Erfasst werden der aufgerufene Seitenpfad und Seitentitel, Zeitpunkt des Aufrufs, Referrer,
+            Browsersprache und Bildschirmgröße sowie Angaben zu Browser, Betriebssystem, Gerätetyp und
+            ungefährem Standort (Land, Region und Ort, aus der IP-Adresse geschätzt). Suchparameter und
+            URL-Fragmente werden nicht übertragen. Die IP-Adresse wird nur während der Anfrage zur anonymen
+            Sitzungs- und Standortermittlung verarbeitet und nicht gespeichert. Ihre Eingaben im
+            Umzugsrechner, Namen, E-Mail-Adressen oder andere direkte Identifikatoren werden nicht an Umami
+            übermittelt.
+          </p>
+          <p>
+            Es werden dabei keine Cookies gesetzt und keine Informationen im Browser gespeichert. Eine
+            aktivierte &bdquo;Do Not Track&ldquo;-Einstellung Ihres Browsers wird berücksichtigt.
+            Websiteübergreifendes Tracking und Profilbildung zu Werbezwecken finden nicht statt. Die
+            Analysedaten werden nicht für Werbezwecke weitergegeben und nur so lange gespeichert, wie sie für
+            die statistische Auswertung erforderlich sind. Sie können der Verarbeitung aus Gründen, die sich
+            aus Ihrer besonderen Situation ergeben, jederzeit widersprechen.
+          </p>
+          <p className="text-slate-400">
+            Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der anonymen
+            Reichweitenmessung und der Verbesserung des Angebots)
+          </p>
+        </Section>
+
+        <Section num="9" title="Speicherdauer">
           <p>
             Serverseitige Protokolldaten beim Hosting werden nach den dortigen technischen und rechtlichen
             Vorgaben gelöscht oder anonymisiert. Umzugsdaten aus dem Rechner werden von uns nicht dauerhaft
@@ -161,7 +190,7 @@ export default function DatenschutzPage() {
           </p>
         </Section>
 
-        <Section num="9" title="Ihre Rechte">
+        <Section num="10" title="Ihre Rechte">
           <p>
             Sie haben nach Maßgabe der gesetzlichen Voraussetzungen das Recht auf Auskunft, Berichtigung,
             Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch. Erteilte
@@ -175,7 +204,7 @@ export default function DatenschutzPage() {
           </p>
         </Section>
 
-        <Section num="10" title="Beschwerderecht bei einer Aufsichtsbehörde">
+        <Section num="11" title="Beschwerderecht bei einer Aufsichtsbehörde">
           <p>
             Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren. Zuständig für Hessen ist:
           </p>
