@@ -29,7 +29,12 @@ body {
   }
 }
 
-/* Lange deutsche Wörter in Überschriften auf schmalen Geräten trennen. */
+/* Lange deutsche Wörter auf schmalen Geräten trennen, auch in Flex-Zeilen. */
+main li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 h1,
 h2,
 h3 {
