@@ -66,7 +66,7 @@ export default function FirmenumzugPage() {
           </table>
         </div>
         <p className="mt-3 text-xs leading-relaxed text-muted">
-          Eigener Überschlag, Stand {SITE_CONTENT_DATE_LABEL}. Ohne IT, Montage, Entsorgung und Zuschläge. Für Firmenumzüge gibt es wenige veröffentlichte Preise, die Spanne ist deshalb breit.
+          Eigener Überschlag, Stand {SITE_CONTENT_DATE_LABEL}. Ohne IT, Montage, Entsorgung und Zuschläge. Veröffentlichte Richtwerte liegen bei 150 bis 200 € je Arbeitsplatz. Den oberen Wert haben wir aus unseren Umzugspreisen je Kubikmeter abgeleitet.
         </p>
         <div className="mt-8 space-y-12">
           {DRIVERS.map((d) => (

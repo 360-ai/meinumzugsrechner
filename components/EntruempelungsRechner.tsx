@@ -23,12 +23,12 @@ const FUELLGRAD_FACTOR: Record<Fuellgrad, number> = {
 /** m³ per m² living space (fully loaded baseline) */
 const CBM_PER_SQM = 0.4;
 
-/** Container cost ranges [min, max] per size in EUR */
+/** Sperrmüllcontainer inkl. Gestellung und Entsorgung, [min, max] in EUR. Quellen: docs/preisquellen-2026-12.md */
 const CONTAINER_COST: Record<number, [number, number]> = {
-  3: [150, 280],
-  5: [200, 400],
-  7: [300, 550],
-  10: [400, 750],
+  3: [280, 400],
+  5: [370, 580],
+  7: [510, 760],
+  10: [670, 1030],
 };
 
 /** Etage surcharge per floor (%) */

@@ -53,7 +53,7 @@ export default function SoRechnenWirPage() {
           </Block>
           <Block title="Berechnung mit Möbelliste">
             <p>Jedes Möbelstück und jeder Karton hat einen Wert für Volumen und Arbeitszeit. Daraus ergeben sich Fahrzeug, Teamgröße und Stunden. Etagen ohne Aufzug, enge Treppen, Altbau und lange Laufwege verlängern die Arbeitszeit.</p>
-            <p>Dazu kommen Fahrzeit und Kilometer für Hin- und Rückweg, ein Aufschlag für Samstag, Sonntag und bundesweite Feiertage sowie die gewählten Zusatzleistungen. Kleine Mengen tragen die Strecke nur anteilig, weil sie oft zusammen mit anderer Ladung fahren.</p>
+            <p>Dazu kommen Fahrzeit und Kilometer für Hin- und Rückweg, ein Aufschlag für Samstag, Sonntag und bundesweite Feiertage sowie die gewählten Zusatzleistungen. Packen, Montage und Material rechnen wir nach Kubikmetern, die Strecke ändert daran nichts. Kleine Mengen tragen die Strecke nur anteilig, weil sie oft zusammen mit anderer Ladung fahren.</p>
             <p>Regionale Feiertage, Saison und kurzfristige Buchung berücksichtigt der Rechner nicht.</p>
           </Block>
           <Block title="Wo der Rechner ungenau wird">

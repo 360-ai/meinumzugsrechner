@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 /** Spannen aus docs/preisquellen-2026-12.md */
 const EXTRAS = [
   { name: "Halteverbotszone, je Adresse", price: "80 bis 200 €" },
-  { name: "Küche ab- und aufbauen", price: "400 bis 1.200 €" },
+  { name: "Küche ab- und aufbauen", price: "400 bis 1.500 €" },
   { name: "Klavier transportieren", price: "150 bis 400 €" },
   { name: "Möbellift, je Tag", price: "150 bis 350 €" },
   { name: "Umzugskarton, je Stück", price: "2 bis 4 €" },

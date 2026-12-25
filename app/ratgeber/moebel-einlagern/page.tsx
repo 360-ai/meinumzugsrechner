@@ -69,7 +69,7 @@ export default function MoebelEinlagernPage() {
       path={PATH}
       title={TITLE}
       description={DESC}
-      answer="Self-Storage kostet je nach Stadt und Größe grob 10 bis 75 Euro je m² im Monat. Ein Lagercontainer mit 30 m³ beim Spediteur liegt bei etwa 120 bis 150 Euro. Für 3 Zimmer brauchen Sie rund 34 m³, also etwa 14 bis 17 m² bei 2 bis 2,5 Metern Stapelhöhe."
+      answer="Self-Storage kostet je nach Stadt und Größe grob 10 bis 75 Euro je m² im Monat. Beim Spediteur sind es meist 3 bis 18 Euro je m³ im Monat, dazu kommt oft das Ein- und Auslagern. Für 3 Zimmer brauchen Sie rund 34 m³, also etwa 14 bis 17 m² bei 2 bis 2,5 Metern Stapelhöhe."
       sections={sections}
       faqs={MOEBEL_EINLAGERN_FAQS}
       links={[

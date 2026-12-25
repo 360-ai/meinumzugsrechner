@@ -363,7 +363,7 @@ export const MOEBEL_EINLAGERN_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "Was kostet ein Lagerraum für Möbel?",
-    answer: "Self-Storage kostet je nach Stadt und Größe grob 10 bis 75 Euro je m² und Monat, kleine Boxen sind pro Quadratmeter teurer. Ein Lagercontainer mit 30 m³ beim Möbelspediteur liegt bei etwa 120 bis 150 Euro im Monat. Dazu kommen Transport und eventuell Versicherung.",
+    answer: "Self-Storage kostet je nach Stadt und Größe grob 10 bis 75 Euro je m² und Monat, kleine Boxen sind pro Quadratmeter teurer. Beim Möbelspediteur sind es meist 3 bis 18 Euro je m³ und Monat. Dazu kommen Ein- und Auslagern, Transport und eventuell Versicherung.",
   },
   {
     question: "Was ist der Unterschied zwischen Self-Storage und klassischem Möbellager?",
@@ -454,7 +454,7 @@ export const RECHNER_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "Welche Zusatzkosten werden beim Umzug oft vergessen?",
-    answer: "Halteverbot (80 bis 200 Euro je Adresse über Dienstleister), Kartons (2 bis 4 Euro je Stück), Nachsendeauftrag (31,90 Euro online für 6 Monate), Küchenmontage (400 bis 1.200 Euro), Renovierung, Kaution und doppelte Miete.",
+    answer: "Halteverbot (80 bis 200 Euro je Adresse über Dienstleister), Kartons (2 bis 4 Euro je Stück), Nachsendeauftrag (31,90 Euro online für 6 Monate), Küchenmontage (400 bis 1.500 Euro, je nach Länge), Renovierung, Kaution und doppelte Miete.",
   },
 ];
 
@@ -660,7 +660,7 @@ export const ENTRUEMPELUNG_RECHNER_FAQS: { question: string; answer: string }[] 
   },
   {
     question: "Was kostet ein Container für die Entrümpelung?",
-    answer: "Unser Rechner setzt für 5 m³ etwa 200 bis 400 Euro und für 10 m³ etwa 400 bis 750 Euro an, inklusive Lieferung und Abholung. Abfallart und Region verändern den Preis stark. Steht der Container auf der Straße, brauchen Sie eine Genehmigung.",
+    answer: "Unser Rechner setzt für 5 m³ Sperrmüll etwa 370 bis 580 Euro und für 10 m³ etwa 670 bis 1.030 Euro an, inklusive Lieferung, Abholung und Entsorgung. Abfallart und Region verändern den Preis stark. Steht der Container auf der Straße, brauchen Sie eine Genehmigung.",
   },
   {
     question: "Lohnt sich eine Entrümpelungsfirma?",

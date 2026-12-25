@@ -115,8 +115,10 @@ function vehicleLabelForVolume(volumenM3: number): string {
     return `1x ${oneTripTruck.name}`;
   }
 
-  const largest = estimates[estimates.length - 1];
-  return `${largest.fahrten}x ${largest.truck.name} oder Profi-Planung`;
+  // Kleinstes Fahrzeug, das mit ebenso wenigen Fahrten auskommt wie das größte.
+  const fewestTrips = estimates[estimates.length - 1].fahrten;
+  const truck = estimates.find((entry) => entry.fahrten === fewestTrips)?.truck;
+  return `${fewestTrips}x ${truck?.name} oder Profi-Planung`;
 }
 
 export function estimateRoomVolume(zimmer: number): number {
@@ -231,7 +233,7 @@ export function describeVolume(volumenM3: number): VolumeDescription {
     };
   }
 
-  if (volume <= 54) {
+  if (volume <= 56) {
     return {
       bandLabel: "4-Zimmer-Wohnung",
       cartonRange: "ca. 75 bis 110 Kartons plus Möbel",
