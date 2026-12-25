@@ -80,12 +80,12 @@ const sections:GuideSection[]=[
 export default function Page(){return <>
 <JsonLd id="ld-nachsendeauftrag-faq" data={webPageAndFaqSchema({path:PATH,title:TITLE,description:DESC,faqs:NACHSENDEAUFTRAG_FAQS})} />
 <GuideLayout title={TITLE} category="ratgeber" categoryLabel="Ratgeber" sections={sections} articleSeo={{path:PATH,description:DESC}}>
-<p className="text-sm leading-relaxed text-[#5A7A8A]">{DESC}</p>
-{sections.filter(s=>!s.heading.startsWith('Quelle')).map(section=><section key={section.heading} className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{borderLeft:'4px solid #0088CC'}}>
-<h2 className="mb-3 text-lg font-bold text-[#0D2137]">{section.heading}</h2>
-<ul className="space-y-3 text-sm leading-relaxed text-[#5A7A8A]">{section.items.map(item=><li key={item.label}><strong className="text-[#0D2137]">{item.label}: </strong>{item.text}</li>)}</ul>
+<p className="leading-relaxed text-muted">{DESC}</p>
+{sections.filter(s=>!s.heading.startsWith('Quelle')).map(section=><section key={section.heading} className="border-t border-line pt-8">
+<h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">{section.heading}</h2>
+<ul className="space-y-3 leading-relaxed text-muted">{section.items.map(item=><li key={item.label}><strong className="text-ink">{item.label}: </strong>{item.text}</li>)}</ul>
 </section>)}
-<section className="rounded-2xl bg-[#EBF6FD] p-6 text-sm text-[#5A7A8A]"><h2 className="mb-3 font-bold text-[#0D2137]">Quellen und Prüfstand</h2><p>Inhaltlich geprüft am 15.10.2026. Änderungen des Anbieters oder der Rechtslage sind möglich.</p><ul className="mt-3 space-y-2"><li><a className="text-[#0088CC] hover:underline" href="https://www.deutschepost.de/de/n/nachsendeservice.html">Deutsche Post: Produkt und Preise</a></li><li><a className="text-[#0088CC] hover:underline" href="https://www.deutschepost.de/de/n/nachsendeservice/haeufige-fragen.html">Deutsche Post: Fragen und Ausnahmen</a></li></ul></section>
-<section className="rounded-2xl border border-slate-100 bg-white p-6"><h2 className="mb-4 text-lg font-bold text-[#0D2137]">Häufige Fragen</h2><FaqAccordion items={NACHSENDEAUFTRAG_FAQS} /></section>
-<div className="rounded-2xl bg-[#EBF6FD] p-6 text-center"><p className="mb-4 font-bold text-[#0D2137]">Den eigenen Umzug vorbereiten</p><Link href="/rechner/" className="inline-flex rounded-full bg-[#FFCC00] px-8 py-3 font-bold text-[#0D2137]">Zum Umzugskosten-Rechner</Link></div>
+<section className="rounded-2xl bg-soft p-6 text-sm text-muted"><h2 className="mb-3 font-bold text-ink">Quellen und Prüfstand</h2><p>Inhaltlich geprüft am 15.10.2026. Änderungen des Anbieters oder der Rechtslage sind möglich.</p><ul className="mt-3 space-y-2"><li><a className="text-link hover:underline" href="https://www.deutschepost.de/de/n/nachsendeservice.html">Deutsche Post: Produkt und Preise</a></li><li><a className="text-link hover:underline" href="https://www.deutschepost.de/de/n/nachsendeservice/haeufige-fragen.html">Deutsche Post: Fragen und Ausnahmen</a></li></ul></section>
+<section className="border-t border-line pt-8"><h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Häufige Fragen</h2><FaqAccordion items={NACHSENDEAUFTRAG_FAQS} /></section>
+<div className="rounded-2xl bg-soft p-6 text-center"><p className="mb-4 font-bold text-ink">Den eigenen Umzug vorbereiten</p><Link href="/rechner/" className="inline-flex rounded-full bg-yellow px-8 py-3 font-bold text-ink transition-colors hover:bg-[#F2C200]">Zum Umzugskosten-Rechner</Link></div>
 </GuideLayout></>}

@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-slate-100 bg-[#FAFCFE] p-6 shadow-sm">
-      <h2 className="mb-3 text-base font-bold text-[#0D2137]">{title}</h2>
-      <div className="space-y-2 text-sm leading-relaxed text-slate-600">{children}</div>
+    <section className="border-t border-line pt-6">
+      <h2 className="mb-3 text-base font-bold text-ink">{title}</h2>
+      <div className="space-y-2 text-sm leading-relaxed text-muted">{children}</div>
     </section>
   );
 }
@@ -21,15 +21,15 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default function ImpressumPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 pb-16 pt-10 sm:px-6">
-      <h1 className="mb-1 text-3xl font-bold text-[#0D2137]">Impressum</h1>
-      <p className="mb-8 text-sm text-slate-400">
+      <h1 className="mb-1 text-3xl font-bold text-ink">Impressum</h1>
+      <p className="mb-8 text-sm text-muted">
         Informationspflichten nach dem Digitale-Dienste-Gesetz (DDG)
       </p>
 
-      <div className="space-y-4">
+      <div className="space-y-8">
         <Section title="Diensteanbieter">
           <p>
-            <strong className="text-[#0D2137]">Denis Schmidt</strong>
+            <strong className="text-ink">Denis Schmidt</strong>
             <br />
             Geschäftlich unter der Bezeichnung <strong>360ai</strong>
             <br />
@@ -44,18 +44,18 @@ export default function ImpressumPage() {
         <Section title="Kontakt">
           <p>
             E-Mail:{" "}
-            <a href="mailto:info@meinumzugsrechner.de" className="font-medium text-[#0088CC] hover:underline">
+            <a href="mailto:info@meinumzugsrechner.de" className="font-medium text-link hover:underline">
               info@meinumzugsrechner.de
             </a>
           </p>
-          <p className="text-slate-400">
+          <p className="text-muted">
             Telefon: nicht eingerichtet. Anfragen per E-Mail werden in der Regel innerhalb von 48 Stunden beantwortet.
           </p>
         </Section>
 
         <Section title="Umsatzsteuer / Steuernummer">
           <p>
-            Steuernummer: <strong className="text-[#0D2137]">027 866 03049</strong> (Finanzamt Frankenberg)
+            Steuernummer: <strong className="text-ink">027 866 03049</strong> (Finanzamt Frankenberg)
             <br />
             USt-IdNr.: wird nach Erteilung ergänzt, sofern umsatzsteuerpflichtig ausgewiesen wird.
           </p>
@@ -81,18 +81,9 @@ export default function ImpressumPage() {
           </p>
         </Section>
 
-        <Section title="Online-Streitbeilegung">
+        <Section title="Verbraucherstreitbeilegung">
           <p>
-            Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:{" "}
-            <a
-              href="https://ec.europa.eu/consumers/odr"
-              className="font-medium text-[#0088CC] hover:underline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              ec.europa.eu/consumers/odr
-            </a>
-            . Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer
+            Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer
             Verbraucherschlichtungsstelle teilzunehmen.
           </p>
         </Section>

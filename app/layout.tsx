@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Comfortaa } from "next/font/google";
+import { Comfortaa, Figtree } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
@@ -10,7 +10,8 @@ import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, getSiteUrl } from "@/lib/site";
 
 const UMAMI_WEBSITE_ID = "c2d72767-77ec-443b-b374-aa3bb4972e8b";
 
-const comfortaa = Comfortaa({ subsets: ["latin"], variable: "--font-comfortaa", weight: ["400", "700"] });
+const comfortaa = Comfortaa({ subsets: ["latin"], variable: "--font-comfortaa", weight: ["700"] });
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0088CC",
+  themeColor: "#0076B3",
   width: "device-width",
   initialScale: 1,
 };
@@ -46,7 +47,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="de" className={comfortaa.variable}>
+    <html lang="de" className={`${figtree.variable} ${comfortaa.variable}`}>
       <head>
         <Script
           defer

@@ -73,107 +73,107 @@ export default function ErgonomiePage() {
           "Präventionsleitfaden für rückenfreundliches Arbeiten beim Umzug. Tipps zum sicheren Heben und Tragen schwerer Möbel.",
       }}
     >
-      <div className="space-y-6">
+      <div className="space-y-10">
 
         {/* Section 1 */}
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Präventionsleitfaden: Rückenschonendes Arbeiten</h2>
-          <p className="mb-4 text-sm text-[#5A7A8A] leading-relaxed">
+        <div className="border-t border-line pt-8">
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Präventionsleitfaden: Rückenschonendes Arbeiten</h2>
+          <p className="mb-4 leading-relaxed text-muted">
             Um Verletzungen und Überlastungen der Wirbelsäule zu vermeiden, beachten
             Sie beim Möbeltransport folgende Regeln:
           </p>
           <ul className="space-y-3">
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-              <span><strong className="text-[#0D2137]">Stabilität:</strong> Sorgen Sie für einen festen Stand; die Füße stehen etwa schulterbreit auseinander.</span>
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+              <span><strong className="text-ink">Stabilität:</strong> Sorgen Sie für einen festen Stand; die Füße stehen etwa schulterbreit auseinander.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-              <span><strong className="text-[#0D2137]">Kraft aus den Beinen:</strong> Gehen Sie beim Anheben in die Hocke und nutzen Sie die Kraft Ihrer Beinmuskulatur. Der Rücken bleibt dabei absolut gerade.</span>
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+              <span><strong className="text-ink">Kraft aus den Beinen:</strong> Gehen Sie beim Anheben in die Hocke und nutzen Sie die Kraft Ihrer Beinmuskulatur. Der Rücken bleibt dabei absolut gerade.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-              <span><strong className="text-[#0D2137]">Körpernähe:</strong> Tragen Sie Lasten so nah wie möglich am Schwerpunkt Ihres Körpers.</span>
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+              <span><strong className="text-ink">Körpernähe:</strong> Tragen Sie Lasten so nah wie möglich am Schwerpunkt Ihres Körpers.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-              <span><strong className="text-[#0D2137]">Rotation vermeiden:</strong> Drehen Sie niemals den Oberkörper unter Last, sondern bewegen Sie immer die Füße mit.</span>
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+              <span><strong className="text-ink">Rotation vermeiden:</strong> Drehen Sie niemals den Oberkörper unter Last, sondern bewegen Sie immer die Füße mit.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-              <span><strong className="text-[#0D2137]">Gleichmaß:</strong> Vermeiden Sie ruckartige Bewegungen beim Anheben und Absetzen.</span>
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+              <span><strong className="text-ink">Gleichmaß:</strong> Vermeiden Sie ruckartige Bewegungen beim Anheben und Absetzen.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-              <span><strong className="text-[#0D2137]">Teamwork &amp; Technik:</strong> Nutzen Sie für schwere Objekte Transporthilfen wie Rollbretter oder Sackkarren. Sperrige Möbel sollten grundsätzlich von zwei Personen bewegt werden.</span>
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+              <span><strong className="text-ink">Teamwork &amp; Technik:</strong> Nutzen Sie für schwere Objekte Transporthilfen wie Rollbretter oder Sackkarren. Sperrige Möbel sollten grundsätzlich von zwei Personen bewegt werden.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-              <span><strong className="text-[#0D2137]">Sichtfeld:</strong> Achten Sie immer darauf, dass Ihr Laufweg frei von Hindernissen ist und Ihre Sicht nicht durch das Ladegut eingeschränkt wird.</span>
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+              <span><strong className="text-ink">Sichtfeld:</strong> Achten Sie immer darauf, dass Ihr Laufweg frei von Hindernissen ist und Ihre Sicht nicht durch das Ladegut eingeschränkt wird.</span>
             </li>
           </ul>
         </div>
 
         {/* Section 2 */}
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-          <h2 className="mb-4 text-lg font-bold text-[#0D2137]">Schnellübersicht: Die 5 wichtigsten Regeln</h2>
+        <div className="border-t border-line pt-8">
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Schnellübersicht: Die 5 wichtigsten Regeln</h2>
           <div className="space-y-3">
             <div className="flex gap-3 items-start">
-              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: "#FF7700" }}>1</div>
-              <span className="text-sm text-[#5A7A8A]">In die Hocke gehen, nie aus dem Rücken heben</span>
+              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white bg-link">1</div>
+              <span className="leading-relaxed text-muted">In die Hocke gehen, nie aus dem Rücken heben</span>
             </div>
             <div className="flex gap-3 items-start">
-              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: "#FF7700" }}>2</div>
-              <span className="text-sm text-[#5A7A8A]">Last eng am Körper halten</span>
+              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white bg-link">2</div>
+              <span className="leading-relaxed text-muted">Last eng am Körper halten</span>
             </div>
             <div className="flex gap-3 items-start">
-              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: "#FF7700" }}>3</div>
-              <span className="text-sm text-[#5A7A8A]">Füße bewegen statt Oberkörper drehen</span>
+              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white bg-link">3</div>
+              <span className="leading-relaxed text-muted">Füße bewegen statt Oberkörper drehen</span>
             </div>
             <div className="flex gap-3 items-start">
-              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: "#FF7700" }}>4</div>
-              <span className="text-sm text-[#5A7A8A]">Ruckartige Bewegungen vermeiden</span>
+              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white bg-link">4</div>
+              <span className="leading-relaxed text-muted">Ruckartige Bewegungen vermeiden</span>
             </div>
             <div className="flex gap-3 items-start">
-              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: "#FF7700" }}>5</div>
-              <span className="text-sm text-[#5A7A8A]">Bei schweren Gegenständen immer zu zweit oder Sackkarre nutzen</span>
+              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white bg-link">5</div>
+              <span className="leading-relaxed text-muted">Bei schweren Gegenständen immer zu zweit oder Sackkarre nutzen</span>
             </div>
           </div>
         </div>
 
         {/* Section 3 */}
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Empfohlene Hilfsmittel</h2>
-          <p className="mb-4 text-sm text-[#5A7A8A] leading-relaxed">
+        <div className="border-t border-line pt-8">
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Empfohlene Hilfsmittel</h2>
+          <p className="mb-4 leading-relaxed text-muted">
             Folgende Hilfsmittel reduzieren das Verletzungsrisiko erheblich und
             sind bei jedem Umzug empfehlenswert:
           </p>
           <ul className="space-y-3">
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-              <span><strong className="text-[#0D2137]">Sackkarre:</strong> Für Kühlschrank, Waschmaschine und schwere Kartons unverzichtbar.</span>
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+              <span><strong className="text-ink">Sackkarre:</strong> Für Kühlschrank, Waschmaschine und schwere Kartons unverzichtbar.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-              <span><strong className="text-[#0D2137]">Rollbrett / Möbelroller:</strong> Ideal für große Möbelstücke auf glattem Untergrund.</span>
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+              <span><strong className="text-ink">Rollbrett / Möbelroller:</strong> Ideal für große Möbelstücke auf glattem Untergrund.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-              <span><strong className="text-[#0D2137]">Transportgurte (Schultertragegurte):</strong> Verteilen das Gewicht auf Schultern und Hüfte, entlasten so den Rücken deutlich.</span>
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+              <span><strong className="text-ink">Transportgurte (Schultertragegurte):</strong> Verteilen das Gewicht auf Schultern und Hüfte, entlasten so den Rücken deutlich.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-              <span><strong className="text-[#0D2137]">Schutzhandschuhe:</strong> Verbesserter Grip und Schutz vor Schnittverletzungen.</span>
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+              <span><strong className="text-ink">Schutzhandschuhe:</strong> Verbesserter Grip und Schutz vor Schnittverletzungen.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-              <span><strong className="text-[#0D2137]">Rückenstützgurt:</strong> Für Personen mit Vorerkrankungen als zusätzliche Absicherung sinnvoll.</span>
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+              <span><strong className="text-ink">Rückenstützgurt:</strong> Für Personen mit Vorerkrankungen als zusätzliche Absicherung sinnvoll.</span>
             </li>
           </ul>
         </div>
 
         {/* Tip box */}
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-800">
+        <div className="rounded-2xl bg-note p-5 text-sm text-ink">
           <strong>Hinweis:</strong> Bei chronischen Rückenproblemen oder größeren
           Umzügen lohnt sich die Beauftragung eines professionellen
           Umzugsunternehmens. Nutzen Sie unseren{" "}

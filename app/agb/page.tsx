@@ -11,17 +11,14 @@ export const metadata: Metadata = {
 
 function Section({ num, title, children }: { num: string; title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-slate-100 bg-[#FAFCFE] p-6 shadow-sm">
-      <div className="mb-3 flex items-center gap-3">
-        <span
-          className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
-          style={{ backgroundColor: "#0D2137" }}
-        >
+    <section className="border-t border-line pt-6">
+      <div className="mb-2 flex items-baseline gap-3">
+        <span className="text-lg font-bold text-link">
           {num}
         </span>
-        <h2 className="text-base font-bold text-[#0D2137]">{title}</h2>
+        <h2 className="text-lg font-bold text-ink">{title}</h2>
       </div>
-      <div className="text-sm leading-relaxed text-slate-600">{children}</div>
+      <div className="leading-relaxed text-muted">{children}</div>
     </section>
   );
 }
@@ -29,13 +26,13 @@ function Section({ num, title, children }: { num: string; title: string; childre
 export default function AgbPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 pb-16 pt-10 sm:px-6">
-      <h1 className="mb-1 text-3xl font-bold text-[#0D2137]">Allgemeine Geschäftsbedingungen</h1>
-      <p className="mb-8 text-sm text-slate-400">Stand: Dezember 2026</p>
+      <h1 className="mb-1 text-3xl font-bold text-ink">Allgemeine Geschäftsbedingungen</h1>
+      <p className="mb-8 text-sm text-muted">Stand: Dezember 2026</p>
 
-      <div className="space-y-4">
+      <div className="space-y-8">
         <Section num="1" title="Leistungsgegenstand">
           <p>
-            meinumzugsrechner.de bietet eine <strong className="text-[#0D2137]">kostenlose, unverbindliche
+            meinumzugsrechner.de bietet eine <strong className="text-ink">kostenlose, unverbindliche
             Kostenschätzung</strong> (Preiskorridor) auf Basis Ihrer Angaben und einer internen Preismatrix.
             Es wird kein Umzug und kein Festpreis angeboten.
           </p>
@@ -51,7 +48,7 @@ export default function AgbPage() {
 
         <Section num="3" title="Haftungsausschluss für Schätzungen">
           <p>
-            Die Berechnung stellt einen <strong className="text-[#0D2137]">Richtwert</strong> dar. Tatsächliche
+            Die Berechnung stellt einen <strong className="text-ink">Richtwert</strong> dar. Tatsächliche
             Marktpreise können abweichen (z. B. Saison, Verfügbarkeit, Zusatzleistungen vor Ort). Für Schäden
             aus der Nutzung der Schätzung haften wir nur bei Vorsatz und grober Fahrlässigkeit; im Übrigen
             nach gesetzlichen Vorschriften.

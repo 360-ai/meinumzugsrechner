@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 /* ---------- Checkmark helper ---------- */
-function Check({ color = "#0088CC", bg = "#EBF6FD" }: { color?: string; bg?: string }) {
+function Check({ color = "#0076B3", bg = "#EBF6FD" }: { color?: string; bg?: string }) {
   return (
     <span
       className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full"
@@ -67,10 +67,10 @@ function CheckList({
   return (
     <ul className="space-y-3">
       {items.map((item) => (
-        <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
+        <li key={item.label} className="flex items-start gap-3 leading-relaxed text-muted">
           <Check color={color} bg={bg} />
           <span>
-            <strong className="text-[#0D2137]">{item.label}:</strong> {item.text}
+            <strong className="text-ink">{item.label}:</strong> {item.text}
           </span>
         </li>
       ))}
@@ -181,19 +181,18 @@ export default function AdressaenderungPage() {
           description: PAGE_DESC,
         }}
       >
-        <div className="space-y-6">
+        <div className="space-y-10">
           <div
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-            style={{ borderLeft: "4px solid #0088CC" }}
+            className="border-t border-line pt-8"
           >
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">
               Warum eine Checkliste für die Adressänderung?
             </h2>
-            <p className="text-sm leading-relaxed text-[#5A7A8A]">
+            <p className="leading-relaxed text-muted">
               Bei einem Umzug müssen dutzende Stellen über die neue Adresse informiert werden.
               Wer Stellen vergisst, riskiert verlorene Post, versäumte Fristen und im schlimmsten
               Fall Bußgelder. Ein{" "}
-              <Link href="/ratgeber/nachsendeauftrag/" className="font-medium text-[#0088CC] hover:underline">
+              <Link href="/ratgeber/nachsendeauftrag/" className="font-medium text-link hover:underline">
                 Nachsendeauftrag
               </Link>{" "}
               ist ein gutes Sicherheitsnetz, aber kein Ersatz für eine vollständige Adressänderung
@@ -201,16 +200,15 @@ export default function AdressaenderungPage() {
             </p>
           </div>
           <div
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-            style={{ borderLeft: "4px solid #0088CC" }}
+            className="border-t border-line pt-8"
           >
-            <h2 className="mb-1 text-lg font-bold text-[#0D2137]">Behörden & Pflichtmeldungen</h2>
-            <p className="mb-4 text-xs font-bold uppercase tracking-wider text-[#FF7700]">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Behörden & Pflichtmeldungen</h2>
+            <p className="mb-4 text-xs font-bold uppercase tracking-wider text-link">
               Pflicht: zuerst erledigen
             </p>
             <CheckList
-              color="#FF7700"
-              bg="#FFF3E8"
+              color="#0076B3"
+              bg="#EBF6FD"
               items={[
                 { label: "Einwohnermeldeamt", text: "Innerhalb von 14 Tagen ummelden (Pflicht!). Wohnungsgeberbestätigung + Personalausweis mitbringen. Wer die Frist versäumt, riskiert ein Bußgeld bis 1.000 Euro." },
                 { label: "Finanzamt / ELSTER", text: "Zuständigkeit wechselt zum Finanzamt am neuen Wohnort. Adressänderung online über ELSTER oder per Brief melden." },
@@ -222,10 +220,9 @@ export default function AdressaenderungPage() {
             />
           </div>
           <div
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-            style={{ borderLeft: "4px solid #0088CC" }}
+            className="border-t border-line pt-8"
           >
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Arbeitgeber & Sozialversicherung</h2>
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Arbeitgeber & Sozialversicherung</h2>
             <CheckList
               items={[
                 { label: "Arbeitgeber / Personalabteilung", text: "Neue Adresse für Lohnabrechnung, Lohnsteuer und Sozialversicherung melden." },
@@ -237,10 +234,9 @@ export default function AdressaenderungPage() {
             />
           </div>
           <div
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-            style={{ borderLeft: "4px solid #0088CC" }}
+            className="border-t border-line pt-8"
           >
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Finanzen & Versicherungen</h2>
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Finanzen & Versicherungen</h2>
             <CheckList
               items={[
                 { label: "Banken und Sparkassen", text: "Adresse im Online-Banking ändern oder in der Filiale. Wichtig für Kontoauszüge, Kreditkarten und TAN-Briefe." },
@@ -252,10 +248,9 @@ export default function AdressaenderungPage() {
             />
           </div>
           <div
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-            style={{ borderLeft: "4px solid #0088CC" }}
+            className="border-t border-line pt-8"
           >
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Versorger & Telekommunikation</h2>
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Versorger & Telekommunikation</h2>
             <CheckList
               items={[
                 { label: "Strom- und Gasanbieter", text: "Alten Vertrag kündigen oder Umzug melden. Zählerstand am Umzugstag an beiden Standorten notieren!" },
@@ -267,10 +262,9 @@ export default function AdressaenderungPage() {
             />
           </div>
           <div
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-            style={{ borderLeft: "4px solid #0088CC" }}
+            className="border-t border-line pt-8"
           >
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Post & Abonnements</h2>
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Post & Abonnements</h2>
             <CheckList
               items={[
                 { label: "Nachsendeauftrag", text: "Nachsendung bei Bedarf einrichten. Aktuelle Konditionen direkt bei der Deutschen Post prüfen; sie ersetzt keine Adressänderungen bei Absendern." },
@@ -282,10 +276,9 @@ export default function AdressaenderungPage() {
             />
           </div>
           <div
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-            style={{ borderLeft: "4px solid #0088CC" }}
+            className="border-t border-line pt-8"
           >
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Sonstiges</h2>
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Sonstiges</h2>
             <CheckList
               items={[
                 { label: "Schule / Kindergarten", text: "Neue Adresse melden. Bei Schulwechsel frühzeitig an der neuen Schule anmelden." },
@@ -298,10 +291,9 @@ export default function AdressaenderungPage() {
             />
           </div>
           <div
-            className="rounded-2xl border p-6"
-            style={{ borderColor: "#FF770040", backgroundColor: "#FFF3E8" }}
+            className="rounded-2xl p-6 bg-note"
           >
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">
               Profi-Tipp: Die richtige Reihenfolge
             </h2>
             <ul className="space-y-3">
@@ -311,15 +303,14 @@ export default function AdressaenderungPage() {
                 { label: "Erste 2 Wochen danach", text: "Bank, Versicherungen und Versorger (Strom, Gas, Internet) umstellen." },
                 { label: "Innerhalb von 1 Monat", text: "Online-Shops, Vereine, Abos und alle weiteren Stellen aktualisieren." },
               ].map((item) => (
-                <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
+                <li key={item.label} className="flex items-start gap-3 leading-relaxed text-muted">
                   <span
-                    className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full"
-                    style={{ backgroundColor: "#FFE0B3" }}
+                    className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-soft"
                   >
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
-                      stroke="#FF7700"
+                      stroke="#0076B3"
                       strokeWidth="2.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -329,28 +320,27 @@ export default function AdressaenderungPage() {
                     </svg>
                   </span>
                   <span>
-                    <strong className="text-[#0D2137]">{item.label}:</strong> {item.text}
+                    <strong className="text-ink">{item.label}:</strong> {item.text}
                   </span>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-            <h2 className="mb-4 text-lg font-bold text-[#0D2137]">
+          <div className="border-t border-line pt-8">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">
               Häufige Fragen zur Adressänderung
             </h2>
             <FaqAccordion items={ADRESSAENDERUNG_FAQS} />
           </div>
-          <div className="rounded-2xl p-6 text-center" style={{ backgroundColor: "#EBF6FD" }}>
-            <p className="mb-4 font-bold text-[#0D2137]">Umzugskosten berechnen</p>
-            <p className="mb-5 text-sm text-[#5A7A8A]">
+          <div className="rounded-2xl p-6 text-center bg-soft">
+            <p className="mb-4 font-bold text-ink">Umzugskosten berechnen</p>
+            <p className="mb-5 text-sm text-muted">
               Was kostet Ihr Umzug mit Profis? Unser Rechner zeigt realistische Kosten,
               ohne Datenweitergabe an Umzugsfirmen.
             </p>
             <Link
               href="/rechner/"
-              className="inline-flex items-center justify-center rounded-full px-8 py-3 font-bold text-[#0D2137] transition-transform hover:scale-105"
-              style={{ backgroundColor: "#FFCC00" }}
+              className="inline-flex items-center justify-center rounded-full px-8 py-3 font-bold text-ink transition-colors bg-yellow hover:bg-[#F2C200]"
             >
               Zum Umzugskosten-Rechner
             </Link>

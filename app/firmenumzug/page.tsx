@@ -39,7 +39,7 @@ const FAQS = [
   { question: "Eignet sich der Umzugsrechner für Firmen?", answer: "Nur für sehr kleine Büros und nur als grober Anhalt. Er ist auf Haushalte ausgelegt. Für Firmen ist eine Besichtigung der bessere Weg." },
 ];
 
-const TH = "px-4 py-3 text-left font-bold text-[#0D2137]";
+const TH = "px-4 py-3 text-left font-bold text-ink";
 
 export default function FirmenumzugPage() {
   return (
@@ -47,14 +47,14 @@ export default function FirmenumzugPage() {
       <JsonLd id="ld-firmenumzug" data={webPageAndFaqSchema({ path: PATH, title: TITLE, description: DESC, faqs: FAQS })} />
       <div className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6">
         <Breadcrumbs items={[{ name: "Firmenumzug", path: PATH }]} />
-        <h1 className="text-3xl font-bold text-[#0D2137]">Was kostet ein Firmenumzug?</h1>
-        <p className="mb-6 mt-3 leading-relaxed text-[#5A7A8A]">
-          Rechnen Sie bis 50 km grob mit <strong className="text-[#0D2137]">{formatRange(...PER_DESK)} je Arbeitsplatz</strong> für Tragen und Transport. Auf langen Strecken wird es etwa doppelt so teuer.
+        <h1 className="text-3xl font-bold text-ink">Was kostet ein Firmenumzug?</h1>
+        <p className="mb-6 mt-3 leading-relaxed text-muted">
+          Rechnen Sie bis 50 km grob mit <strong className="text-ink">{formatRange(...PER_DESK)} je Arbeitsplatz</strong> für Tragen und Transport. Auf langen Strecken wird es etwa doppelt so teuer.
         </p>
-        <div className="overflow-x-auto rounded-2xl border border-slate-100 bg-white shadow-sm" tabIndex={0} role="region" aria-label="Kosten nach Bürogröße">
+        <div className="overflow-x-auto rounded-2xl border border-line bg-white" tabIndex={0} role="region" aria-label="Kosten nach Bürogröße">
           <table className="w-full min-w-[28rem] text-sm">
-            <thead><tr style={{ backgroundColor: "#EBF6FD" }}><th scope="col" className={TH}>Bürogröße</th><th scope="col" className={TH}>bis 50 km</th><th scope="col" className={TH}>Fernumzug</th></tr></thead>
-            <tbody className="divide-y divide-slate-100 text-[#0D2137]">
+            <thead><tr className="bg-soft"><th scope="col" className={TH}>Bürogröße</th><th scope="col" className={TH}>bis 50 km</th><th scope="col" className={TH}>Fernumzug</th></tr></thead>
+            <tbody className="divide-y divide-line text-ink">
               {DESKS.map((n) => (
                 <tr key={n}>
                   <th scope="row" className={TH}>{n} Arbeitsplätze</th>
@@ -65,22 +65,22 @@ export default function FirmenumzugPage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-xs leading-relaxed text-[#5A7A8A]">
-          Eigener Überschlag, Stand {SITE_CONTENT_DATE_LABEL}. Ohne IT, Montage, Entsorgung und Zuschläge. Für Firmenumzüge gibt es wenige veröffentlichte Preise, die Spanne ist deshalb breit.
+        <p className="mt-3 text-xs leading-relaxed text-muted">
+          Eigener Überschlag, Stand {SITE_CONTENT_DATE_LABEL}. Ohne IT, Montage, Entsorgung und Zuschläge. Veröffentlichte Richtwerte liegen bei 150 bis 200 € je Arbeitsplatz. Den oberen Wert haben wir aus unseren Umzugspreisen je Kubikmeter abgeleitet.
         </p>
-        <div className="mt-8 space-y-6">
+        <div className="mt-8 space-y-12">
           {DRIVERS.map((d) => (
-            <section key={d.title} className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-              <h2 className="mb-2 text-lg font-bold text-[#0D2137]">{d.title}</h2>
-              <p className="text-sm leading-relaxed text-[#5A7A8A]">{d.text}</p>
+            <section key={d.title} className="border-t border-line pt-8">
+              <h2 className="mb-2 text-lg font-bold text-ink">{d.title}</h2>
+              <p className="text-sm leading-relaxed text-muted">{d.text}</p>
             </section>
           ))}
           <section>
-            <h2 className="mb-4 text-xl font-bold text-[#0D2137]">Häufige Fragen</h2>
+            <h2 className="mb-4 text-xl font-bold text-ink">Häufige Fragen</h2>
             <FaqAccordion items={FAQS} />
           </section>
-          <div className="rounded-2xl p-6 text-center" style={{ backgroundColor: "#EBF6FD" }}>
-            <Link href="/ratgeber/firmenumzug/" className="inline-flex rounded-full bg-[#FFCC00] px-8 py-3 font-bold text-[#0D2137]">Checkliste Firmenumzug</Link>
+          <div className="rounded-2xl p-6 text-center bg-soft">
+            <Link href="/ratgeber/firmenumzug/" className="inline-flex rounded-full bg-yellow px-8 py-3 font-bold text-ink transition-colors hover:bg-[#F2C200]">Checkliste Firmenumzug</Link>
           </div>
         </div>
       </div>

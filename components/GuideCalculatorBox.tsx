@@ -29,18 +29,18 @@ export function GuideCalculatorBox({ path }: { path: string }) {
   return (
     <aside
       aria-label="Umzugskosten schätzen"
-      className="no-print mb-6 flex flex-col gap-4 rounded-2xl bg-[#EBF6FD] p-6 sm:flex-row sm:items-center sm:justify-between"
+      className="no-print mb-6 flex flex-col gap-4 rounded-2xl bg-soft p-6 sm:flex-row sm:items-center sm:justify-between"
     >
       <div>
-        <p className="font-bold text-[#0D2137]">{content.heading}</p>
-        <p className="mt-1 text-sm leading-relaxed text-[#5A7A8A]">
+        <p className="font-bold text-ink">{content.heading}</p>
+        <p className="mt-1 text-sm leading-relaxed text-muted">
           {content.text} Kostenlos und ohne Anmeldung.
         </p>
       </div>
       <Link
         href="/rechner/"
         onClick={() => trackAction("guide_calculator")}
-        className="touch-target inline-flex flex-shrink-0 items-center justify-center rounded-full bg-[#FFCC00] px-6 py-3 text-sm font-bold text-[#0D2137] transition-transform hover:scale-105"
+        className="touch-target inline-flex flex-shrink-0 items-center justify-center rounded-full bg-yellow px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-[#F2C200]"
       >
         Kosten schätzen
       </Link>

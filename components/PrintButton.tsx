@@ -15,7 +15,7 @@ export function PrintButton({ title, category, categoryLabel, sections }: Props)
     trackAction("guide_pdf");
     if (sections && title && category && categoryLabel) {
       const { generateGuidePdf } = await import("@/lib/generateGuidePdf");
-      generateGuidePdf(title, category, categoryLabel, sections);
+      generateGuidePdf(title, categoryLabel, sections);
     } else {
       window.print();
     }
@@ -24,8 +24,7 @@ export function PrintButton({ title, category, categoryLabel, sections }: Props)
   return (
     <button
       onClick={handleClick}
-      className="touch-target inline-flex items-center justify-center rounded-full px-5 py-2 text-sm font-bold text-[#0D2137] transition-transform hover:scale-105"
-      style={{ backgroundColor: "#FFCC00" }}
+      className="touch-target inline-flex items-center justify-center rounded-full px-5 py-2 text-sm font-bold text-ink transition-colors flex-shrink-0 border-2 border-link hover:bg-soft"
     >
       Als PDF speichern
     </button>

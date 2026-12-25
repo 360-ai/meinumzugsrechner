@@ -70,13 +70,18 @@ function truckBasePrice(volumenM3: number): number {
 function accessFactor(form: UmzugFormData): number {
   const z = preismatrix.zuschlage;
   let factor = 1;
+  const stairs: number[] = [];
   for (const b of [form.buildingA, form.buildingB]) {
-    if (b.aufzug === "nein") factor += etageToFloors(b.etage) * z.etage_ohne_aufzug_pro_etage;
-    if (b.treppenhaus === "eng") factor += z.enger_treppenflur;
+    let stair = 0;
+    if (b.aufzug === "nein") stair += etageToFloors(b.etage) * z.etage_ohne_aufzug_pro_etage;
+    if (b.treppenhaus === "eng") stair += z.enger_treppenflur;
+    stairs.push(stair);
     if (b.gebaeudetyp === "altbau") factor += z.altbau;
     factor += parkToZuschlag(z, b.parkentfernung);
   }
-  return factor;
+  // Der Preis enthält einen Möbellift. Er ersetzt das Tragen über die aufwendigere der beiden Treppen.
+  if (form.extras.moebellift) stairs.splice(stairs.indexOf(Math.max(...stairs)), 1);
+  return factor + stairs.reduce((sum, stair) => sum + stair, 0);
 }
 
 function finalizeKorridor(
@@ -109,8 +114,18 @@ function finalizeKorridor(
     form.distance.km * region.km_pauschale * streckenAnteil;
 
   const ex = form.extras;
+  // Zusatzleistungen sind bereits Endpreise. Packen und Montage hängen von der Menge ab, nicht von der Strecke.
   let addFix = 0;
-  if (ex.kueche_demo_montage) addFix += zx.kueche_demontage_montage;
+  let proM3 = 0;
+  if (ex.einpackservice_komplett) proM3 += zx.einpackservice_komplett_pro_m3;
+  if (ex.einpackservice_teilweise) proM3 += zx.einpackservice_teilweise_pro_m3;
+  if (ex.auspackservice) proM3 += zx.auspackservice_pro_m3;
+  if (ex.moebelmontage) proM3 += zx.moebelmontage_pro_m3;
+  if (ex.verpackungsmaterial) proM3 += zx.verpackungsmaterial_pro_m3;
+  addFix += proM3 * volumenM3;
+
+  addFix += form.inventory.sperrgut.klavier * zx.klavier + form.inventory.sperrgut.fluegel * zx.fluegel;
+  if (ex.kueche_demo_montage) addFix += zx.kueche_demontage_montage[form.inventory.kueche.kueche_laufmeter];
   if (ex.elektro_anschluss) addFix += zx.elektrogeraete_anschluss;
   if (ex.halteverbot_service) {
     const zonen = [form.buildingA, form.buildingB].filter((b) => b.halteverbot === "ja").length;
@@ -121,6 +136,7 @@ function finalizeKorridor(
 
   if (ex.zwischenlagerung) {
     addFix +=
+      zx.zwischenlagerung_ein_auslagern +
       ex.zwischenlagerung_tage *
       ex.zwischenlagerung_m3 *
       zx.zwischenlagerung_pro_tag_pro_m3;
@@ -129,22 +145,13 @@ function finalizeKorridor(
     addFix += (ex.entruempelung_m3 * (ENTRUEMPELUNG_PRO_M3[0] + ENTRUEMPELUNG_PRO_M3[1])) / 2;
   }
 
-  let prozentAufschlag = 0;
-  if (ex.einpackservice_komplett) prozentAufschlag += zx.einpackservice_komplett;
-  if (ex.einpackservice_teilweise) prozentAufschlag += zx.einpackservice_teilweise;
-  if (ex.auspackservice) prozentAufschlag += zx.auspackservice;
-  if (ex.moebelmontage) prozentAufschlag += zx.moebelmontage;
-  if (ex.verpackungsmaterial) prozentAufschlag += zx.verpackungsmaterial_lieferung;
-
-  let mittelwert = basis * (1 + prozentAufschlag) + addFix;
-
   if (ex.transportversicherung) {
     // Prämie richtet sich nach dem Wert des Umzugsguts, nicht nach dem Umzugspreis.
-    mittelwert += (volumenM3 * zx.transportversicherung_warenwert_pro_m3 * zx.transportversicherung_promille_warenwert) / 1000;
+    addFix += (volumenM3 * zx.transportversicherung_warenwert_pro_m3 * zx.transportversicherung_promille_warenwert) / 1000;
   }
 
   const puffer = 1 + (preismatrix.puffer_prozent ?? 15) / 100;
-  mittelwert *= puffer;
+  const mittelwert = basis * puffer + addFix;
 
   const ku = preismatrix.korridor_unten ?? 0.9;
   const ko = preismatrix.korridor_oben ?? 1.15;

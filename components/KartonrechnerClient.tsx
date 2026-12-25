@@ -132,18 +132,17 @@ export function KartonrechnerClient() {
   return (
     <div className="space-y-8">
       <div
-        className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-        style={{ borderLeft: "4px solid #0088CC" }}
+        className="border-t border-line pt-8"
       >
-        <h2 className="mb-2 text-lg font-bold text-[#0D2137]">Packzonen statt Bauchgefühl</h2>
-        <p className="mb-5 text-sm text-[#5A7A8A]">
+        <h2 className="mb-2 text-lg font-bold text-ink">Packzonen statt Bauchgefühl</h2>
+        <p className="mb-5 text-sm text-muted">
           Schätzen Sie die Bereiche, die Kartons füllen. So bleibt die Rechnung eigenständig und näher am
           echten Packaufwand als eine reine Zimmer-Pauschale.
         </p>
 
         <div className="space-y-5">
           <div>
-            <p className="mb-2 text-sm font-medium text-[#0D2137]">Haushaltsprofil</p>
+            <p className="mb-2 text-sm font-medium text-ink">Haushaltsprofil</p>
             <div className="grid gap-2 sm:grid-cols-3">
               {HOUSEHOLD_OPTIONS.map((option) => (
                 <button
@@ -152,8 +151,8 @@ export function KartonrechnerClient() {
                   onClick={() => setState((s) => ({ ...s, householdLevel: option.value }))}
                   className={`rounded-xl border p-3 text-left text-sm transition-colors ${
                     state.householdLevel === option.value
-                      ? "border-[#0088CC] bg-[#F4FAFE] text-[#0D2137]"
-                      : "border-slate-200 bg-white text-[#5A7A8A] hover:border-[#0088CC]/50"
+                      ? "border-link bg-soft text-ink"
+                      : "border-line bg-white text-muted hover:border-link/50"
                   }`}
                 >
                   <span className="block font-bold">{option.label}</span>
@@ -164,7 +163,7 @@ export function KartonrechnerClient() {
           </div>
 
           <div>
-            <p className="mb-2 text-sm font-medium text-[#0D2137]">Wie lange wohnen Sie schon dort?</p>
+            <p className="mb-2 text-sm font-medium text-ink">Wie lange wohnen Sie schon dort?</p>
             <div className="grid gap-2 sm:grid-cols-3">
               {WOHNDAUER_OPTIONS.map((option) => (
                 <button
@@ -173,8 +172,8 @@ export function KartonrechnerClient() {
                   onClick={() => setState((s) => ({ ...s, wohndauer: option.value }))}
                   className={`rounded-xl border p-3 text-left text-sm transition-colors ${
                     state.wohndauer === option.value
-                      ? "border-[#0088CC] bg-[#F4FAFE] text-[#0D2137]"
-                      : "border-slate-200 bg-white text-[#5A7A8A] hover:border-[#0088CC]/50"
+                      ? "border-link bg-soft text-ink"
+                      : "border-line bg-white text-muted hover:border-link/50"
                   }`}
                 >
                   <span className="block font-bold">{option.label}</span>
@@ -188,10 +187,10 @@ export function KartonrechnerClient() {
             <div key={key}>
               <div className="mb-2 flex items-end justify-between gap-4">
                 <div>
-                  <p className="text-sm font-medium text-[#0D2137]">{label}</p>
-                  <p className="text-xs text-[#5A7A8A]">{sub}</p>
+                  <p className="text-sm font-medium text-ink">{label}</p>
+                  <p className="text-xs text-muted">{sub}</p>
                 </div>
-                <p className="shrink-0 text-sm font-bold text-[#0D2137]">
+                <p className="shrink-0 text-sm font-bold text-ink">
                   {state[key]} {suffix}
                 </p>
               </div>
@@ -202,21 +201,20 @@ export function KartonrechnerClient() {
                 step={step}
                 value={state[key]}
                 onChange={(e) => updateCounter(key, Number(e.target.value))}
-                className="w-full"
-                style={{ accentColor: "#0088CC" }}
+                className="w-full accent-link"
               />
             </div>
           ))}
 
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="text-sm font-medium text-[#0D2137]">Zerbrechliche Dinge</span>
+              <span className="text-sm font-medium text-ink">Zerbrechliche Dinge</span>
               <select
                 value={state.fragileLevel}
                 onChange={(e) =>
                   setState((s) => ({ ...s, fragileLevel: e.target.value as FragileLevel }))
                 }
-                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm"
               >
                 {FRAGILE_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -227,13 +225,13 @@ export function KartonrechnerClient() {
             </label>
 
             <label className="block">
-              <span className="text-sm font-medium text-[#0D2137]">Keller / Abstellraum</span>
+              <span className="text-sm font-medium text-ink">Keller / Abstellraum</span>
               <select
                 value={state.storageLevel}
                 onChange={(e) =>
                   setState((s) => ({ ...s, storageLevel: e.target.value as StorageLevel }))
                 }
-                className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-lg border border-line px-3 py-2 text-sm"
               >
                 {STORAGE_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -245,16 +243,16 @@ export function KartonrechnerClient() {
           </div>
 
           {activeHousehold && (
-            <p className="rounded-xl bg-[#F4FAFE] p-3 text-xs text-[#5A7A8A]">
+            <p className="rounded-xl bg-soft p-3 text-xs text-muted">
               Profil „{activeHousehold.label}“: {activeHousehold.hint}.
             </p>
           )}
         </div>
       </div>
 
-      <div className="rounded-2xl bg-[#0D2137] p-6 text-white shadow-sm">
+      <div className="rounded-2xl bg-ink p-6 text-white">
         <p className="text-sm font-medium text-white/70">Richtwert mit Reserve</p>
-        <h2 className="mt-2 text-4xl font-black text-[#FFCC00]">ca. {estimate.total} Kartons</h2>
+        <h2 className="mt-2 text-4xl font-black text-yellow">ca. {estimate.total} Kartons</h2>
         <p className="mt-2 text-sm text-white/70">
           {load.label}: {load.hint}. Enthält {estimate.reserve} Reservekartons für Dinge, die beim
           Packen fast immer noch auftauchen.
@@ -269,7 +267,7 @@ export function KartonrechnerClient() {
                   <p className="font-bold text-white">{row.label}</p>
                   <p className="text-xs leading-relaxed text-white/60">{row.hint}</p>
                 </div>
-                <span className="shrink-0 text-2xl font-black text-[#FFCC00]">{count}x</span>
+                <span className="shrink-0 text-2xl font-black text-yellow">{count}x</span>
               </div>
             );
           })}
@@ -277,7 +275,7 @@ export function KartonrechnerClient() {
       </div>
 
       <div>
-        <h2 className="mb-4 text-lg font-bold text-[#0D2137]">So lesen Sie das Ergebnis</h2>
+        <h2 className="mb-4 text-lg font-bold text-ink">So lesen Sie das Ergebnis</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           {[
             {
@@ -297,25 +295,24 @@ export function KartonrechnerClient() {
               text: "Die letzten 10 Prozent entstehen oft in Bad, Flur, Abstellraum und Schubladen, die vorher unsichtbar waren.",
             },
           ].map((item) => (
-            <div key={item.title} className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-              <h3 className="font-bold text-[#0D2137]">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#5A7A8A]">{item.text}</p>
+            <div key={item.title} className="rounded-2xl border border-line bg-white p-5">
+              <h3 className="font-bold text-ink">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-5 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl bg-note p-5 sm:flex-row sm:items-center">
         <div>
-          <p className="font-bold text-[#0D2137]">Material gleich mitdenken?</p>
-          <p className="text-sm text-[#5A7A8A]">
+          <p className="font-bold text-ink">Material gleich mitdenken?</p>
+          <p className="text-sm text-muted">
             Neben Kartons brauchen Sie meist auch Klebeband, Marker, Papier und Schutzdecken.
           </p>
         </div>
         <Link
           href="/materialtipps/"
-          className="inline-flex flex-shrink-0 items-center justify-center rounded-full px-6 py-2.5 font-bold text-[#0D2137] transition-transform hover:scale-105"
-          style={{ backgroundColor: "#FFCC00" }}
+          className="inline-flex flex-shrink-0 items-center justify-center rounded-full px-6 py-2.5 font-bold text-ink transition-colors bg-yellow hover:bg-[#F2C200]"
         >
           Materialtipps ansehen →
         </Link>

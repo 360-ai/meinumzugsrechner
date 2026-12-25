@@ -40,7 +40,7 @@ const sections: GuideSection[] = [
     heading: "Was die Räumung kostet",
     items: [
       { label: "Faustwert", text: "80 bis 160 Euro je Kubikmeter, inklusive Tragen und Entsorgung." },
-      { label: "60 m², normal gefüllt", text: "Rund 12 m³, also etwa 950 bis 1.950 Euro." },
+      { label: "60 m², normal gefüllt", text: "Rund 12 m³, also etwa 950 bis 1.900 Euro." },
       { label: "60 m², sehr voll", text: "Rund 24 m³, also etwa 1.900 bis 3.850 Euro." },
       { label: "Was den Preis erhöht", text: "Etagen ohne Aufzug, lange Laufwege, Keller und Dachboden, Sondermüll, abzubauende Küchen und Bodenbeläge." },
       { label: "Was ihn senkt", text: "Verwertbare Möbel und Sammlerstücke. Lassen Sie die Anrechnung einzeln im Angebot ausweisen." },

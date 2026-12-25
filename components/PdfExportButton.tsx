@@ -9,6 +9,7 @@ import { useState } from "react";
 type Props = {
   form: UmzugFormData;
   result: CalculateResult;
+  className: string;
 };
 
 function pdfFilename(form: UmzugFormData): string {
@@ -20,7 +21,7 @@ function pdfFilename(form: UmzugFormData): string {
   return `meinumzugsrechner-${date}-${city || "umzug"}.pdf`;
 }
 
-export function PdfExportButton({ form, result }: Props) {
+export function PdfExportButton({ form, result, className }: Props) {
   const [failed, setFailed] = useState(false);
 
   const download = async () => {
@@ -55,7 +56,7 @@ export function PdfExportButton({ form, result }: Props) {
       y += 16;
       // Keep the heading with the first lines of its section.
       ensureSpace(85);
-      doc.setDrawColor(0, 136, 204);
+      doc.setDrawColor(0, 118, 179);
       doc.line(margin, y - 16, pageWidth - margin, y - 16);
       addText(title, { size: 13, bold: true, gap: 4 });
     };
@@ -97,7 +98,7 @@ export function PdfExportButton({ form, result }: Props) {
       <button
         type="button"
         onClick={() => void download().catch(() => setFailed(true))}
-        className="touch-target rounded-full bg-[#FFCC00] px-6 py-2.5 text-sm font-bold text-[#0D2137]"
+        className={className}
       >
         Als PDF speichern
       </button>

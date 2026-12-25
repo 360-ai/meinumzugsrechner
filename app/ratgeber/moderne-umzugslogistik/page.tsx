@@ -66,13 +66,12 @@ export default function ModerneUmzugslogistikPage() {
         description: PAGE_DESC,
       }}
     >
-      <div className="space-y-6">
+      <div className="space-y-10">
         <div
-          className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-          style={{ borderLeft: "4px solid #0088CC" }}
+          className="border-t border-line pt-8"
         >
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Weniger Improvisation, mehr Ablaufklarheit</h2>
-          <p className="text-sm leading-relaxed text-[#5A7A8A]">
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Weniger Improvisation, mehr Ablaufklarheit</h2>
+          <p className="leading-relaxed text-muted">
             Viele Umzüge scheitern nicht an fehlender Motivation, sondern an schlecht vorbereiteten
             Übergängen: zu kleines Fahrzeug, blockierte Zufahrt, unklare Helferrollen oder zu knapp
             gesetzte Zeitfenster. Moderne Umzugslogistik bedeutet deshalb vor allem, diese Stellen
@@ -81,7 +80,7 @@ export default function ModerneUmzugslogistikPage() {
         </div>
 
         <div>
-          <h2 className="mb-4 text-lg font-bold text-[#0D2137]">Vier Hebel mit großem Effekt</h2>
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Vier Hebel mit großem Effekt</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {[
               {
@@ -105,60 +104,57 @@ export default function ModerneUmzugslogistikPage() {
                 text: "Schlüssel, Hausverwaltung, Helferankunft und Ladezeiten sollten zusammenpassen, damit kein Leerlauf entsteht.",
               },
             ].map((item) => (
-              <div key={item.n} className="rounded-xl border border-slate-100 bg-white p-4 shadow-sm">
+              <div key={item.n} className="rounded-xl border border-line bg-white p-4">
                 <div className="mb-2 flex items-center gap-2">
                   <div
-                    className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold text-white"
-                    style={{ backgroundColor: "#0088CC" }}
+                    className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold text-white bg-link"
                   >
                     {item.n}
                   </div>
-                  <h3 className="text-sm font-bold text-[#0D2137]">{item.title}</h3>
+                  <h3 className="text-sm font-bold text-ink">{item.title}</h3>
                 </div>
-                <p className="text-sm text-[#5A7A8A]">{item.text}</p>
+                <p className="leading-relaxed text-muted">{item.text}</p>
               </div>
             ))}
           </div>
         </div>
 
         <div
-          className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-          style={{ borderLeft: "4px solid #0088CC" }}
+          className="border-t border-line pt-8"
         >
-          <h2 className="mb-4 text-lg font-bold text-[#0D2137]">Standortvorbereitung in der Praxis</h2>
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Standortvorbereitung in der Praxis</h2>
           <ul className="space-y-3">
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-link" />
               <span>Prüfen Sie früh, wo realistisch geladen und entladen werden kann.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-link" />
               <span>Klären Sie Hausregeln, Aufzugszeiten und sensible Flächen vorher ab.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-link" />
               <span>Halten Sie Laufwege frei und planen Sie Engstellen nicht nur auf dem Papier.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-link" />
               <span>Setzen Sie Übergaben und Einzugsfenster mit etwas Puffer statt auf die Minute.</span>
             </li>
           </ul>
         </div>
 
         <div
-          className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-          style={{ borderLeft: "4px solid #0088CC" }}
+          className="border-t border-line pt-8"
         >
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Fazit</h2>
-          <p className="text-sm leading-relaxed text-[#5A7A8A]">
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Fazit</h2>
+          <p className="leading-relaxed text-muted">
             Gute Umzugslogistik heißt nicht, alles maximal groß oder maximal professionell zu
             machen. Entscheidend ist, Engpässe rechtzeitig zu erkennen und Aufwand realistisch zu
             verteilen. Genau dabei helfen Rechner, Checklisten und eine saubere Vorbereitung.
           </p>
         </div>
 
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-800">
+        <div className="rounded-2xl bg-note p-5 text-sm text-ink">
           Noch unsicher beim Aufwand?{" "}
           <a href="/rechner/" className="font-medium underline">
             Berechnen Sie jetzt Ihren Preisrahmen

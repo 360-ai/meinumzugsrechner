@@ -74,72 +74,72 @@ export default function ProfiGuideVerpackenPage() {
         description: "Die richtige Packtechnik für Glas, Möbel und Dokumente, damit nichts zu Bruch geht.",
       }}
     >
-      <div className="space-y-6">
+      <div className="space-y-10">
 
         {/* Section 1 */}
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Die Kunst des richtigen Packens</h2>
-          <p className="mb-4 text-sm text-[#5A7A8A] leading-relaxed">
+        <div className="border-t border-line pt-8">
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Die Kunst des richtigen Packens</h2>
+          <p className="mb-4 leading-relaxed text-muted">
             Professionelles Verpacken spart Zeit, schützt Ihr Eigentum und macht das
             Auspacken am neuen Standort deutlich angenehmer. Diese Grundregeln haben
             sich bewährt:
           </p>
           <ul className="space-y-3">
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-              <span><strong className="text-[#0D2137]">Bedarfsanalyse:</strong> Kalkulieren Sie pro Quadratmeter Wohnfläche mindestens einen Standard-Karton ein.</span>
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+              <span><strong className="text-ink">Bedarfsanalyse:</strong> Kalkulieren Sie pro Quadratmeter Wohnfläche mindestens einen Standard-Karton ein.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-              <span><strong className="text-[#0D2137]">Qualitätsmaterial:</strong> Nutzen Sie zertifizierte, stapelbare Boxen. Kleinteile sollten in Unterboxen (z. B. wiederverwendbare Behälter) vororganisiert werden.</span>
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+              <span><strong className="text-ink">Qualitätsmaterial:</strong> Nutzen Sie zertifizierte, stapelbare Boxen. Kleinteile sollten in Unterboxen (z. B. wiederverwendbare Behälter) vororganisiert werden.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-              <span><strong className="text-[#0D2137]">Schutz &amp; Polsterung:</strong> Verwenden Sie nachhaltiges Einschlagpapier oder Textilien für Glas und Porzellan. Vermeiden Sie Zeitungspapier, um Verschmutzungen durch Druckerschwärze zu verhindern.</span>
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+              <span><strong className="text-ink">Schutz &amp; Polsterung:</strong> Verwenden Sie nachhaltiges Einschlagpapier oder Textilien für Glas und Porzellan. Vermeiden Sie Zeitungspapier, um Verschmutzungen durch Druckerschwärze zu verhindern.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-              <span><strong className="text-[#0D2137]">Gewichtskontrolle:</strong> Ein Karton sollte die Grenze von 15 bis 20 kg nicht überschreiten. Testen Sie das Gewicht durch kurzes Anheben.</span>
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+              <span><strong className="text-ink">Gewichtskontrolle:</strong> Ein Karton sollte die Grenze von 15 bis 20 kg nicht überschreiten. Testen Sie das Gewicht durch kurzes Anheben.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-              <span><strong className="text-[#0D2137]">Schichtprinzip:</strong> Schwere Lasten nach unten, leichte Gegenstände nach oben in die Box.</span>
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+              <span><strong className="text-ink">Schichtprinzip:</strong> Schwere Lasten nach unten, leichte Gegenstände nach oben in die Box.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-              <span><strong className="text-[#0D2137]">Inhaltstrennung:</strong> Sortieren Sie Unnötiges konsequent aus (Spenden statt Entsorgen). Kennzeichnen Sie Boxen klar nach Inhalt und Zielraum.</span>
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+              <span><strong className="text-ink">Inhaltstrennung:</strong> Sortieren Sie Unnötiges konsequent aus (Spenden statt Entsorgen). Kennzeichnen Sie Boxen klar nach Inhalt und Zielraum.</span>
             </li>
           </ul>
         </div>
         <div>
-          <h2 className="mb-4 text-lg font-bold text-[#0D2137]">Spezial-Handling für besondere Gegenstände</h2>
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Spezial-Handling für besondere Gegenstände</h2>
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-slate-100 bg-white p-4 shadow-sm">
-              <h3 className="mb-2 font-bold text-[#0088CC] text-sm">Glaswaren</h3>
-              <p className="text-sm text-[#5A7A8A]">
+            <div className="rounded-xl border border-line bg-white p-4">
+              <h3 className="mb-2 font-bold text-link text-sm">Glaswaren</h3>
+              <p className="leading-relaxed text-muted">
                 Polstern Sie Gläser und Porzellan einzeln mit Einschlagpapier oder
                 Küchentüchern. Glaswaren müssen grundsätzlich stehend transportiert
                 werden, niemals liegend.
               </p>
             </div>
-            <div className="rounded-xl border border-slate-100 bg-white p-4 shadow-sm">
-              <h3 className="mb-2 font-bold text-[#0088CC] text-sm">Flüssigkeiten</h3>
-              <p className="text-sm text-[#5A7A8A]">
+            <div className="rounded-xl border border-line bg-white p-4">
+              <h3 className="mb-2 font-bold text-link text-sm">Flüssigkeiten</h3>
+              <p className="leading-relaxed text-muted">
                 Prüfen Sie jeden Verschluss sorgfältig und sichern Sie ihn mit Klebeband
                 oder Frischhaltefolie. Gefahrgut (Reinigungsmittel, Farben) erfordert
                 zusätzliche Schutzhüllen oder sollte separat transportiert werden.
               </p>
             </div>
-            <div className="rounded-xl border border-slate-100 bg-white p-4 shadow-sm">
-              <h3 className="mb-2 font-bold text-[#0088CC] text-sm">Empfindliche Möbeloberflächen</h3>
-              <p className="text-sm text-[#5A7A8A]">
+            <div className="rounded-xl border border-line bg-white p-4">
+              <h3 className="mb-2 font-bold text-link text-sm">Empfindliche Möbeloberflächen</h3>
+              <p className="leading-relaxed text-muted">
                 Schützen Sie lackierte oder furnierte Möbel mit Schutzfolie oder
                 Umzugsdecken. Besonders anfällig sind Tischplatten und Türfronten.
               </p>
             </div>
-            <div className="rounded-xl border border-slate-100 bg-white p-4 shadow-sm">
-              <h3 className="mb-2 font-bold text-[#0088CC] text-sm">Wertsachen &amp; Dokumente</h3>
-              <p className="text-sm text-[#5A7A8A]">
+            <div className="rounded-xl border border-line bg-white p-4">
+              <h3 className="mb-2 font-bold text-link text-sm">Wertsachen &amp; Dokumente</h3>
+              <p className="leading-relaxed text-muted">
                 Wichtige Dokumente und Schmuck verbleiben in Ihrer persönlichen Obhut,
                 niemals im LKW. Nutzen Sie eine separate Tasche oder einen verschlossenen
                 Rucksack.
@@ -149,48 +149,48 @@ export default function ProfiGuideVerpackenPage() {
         </div>
 
         {/* Section 3 */}
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Am Umzugstag</h2>
+        <div className="border-t border-line pt-8">
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Am Umzugstag</h2>
           <ul className="space-y-2">
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-link" />
               <span>
-                <strong className="text-[#0D2137]">Reserve-Kartons bereithalten:</strong>{" "}
+                <strong className="text-ink">Reserve-Kartons bereithalten:</strong>{" "}
                 Es tauchen immer Last-Minute-Gegenstände auf: Gardinen, Reinigungsutensilien,
                 vergessene Küchenutensilien. 3 bis 5 leere Kartons plus Packpapier griffbereit lassen.
               </span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-link" />
               <span>
-                <strong className="text-[#0D2137]">Kühlschrank vorbereiten:</strong>{" "}
+                <strong className="text-ink">Kühlschrank vorbereiten:</strong>{" "}
                 Mindestens 24 Stunden vor dem Umzug abtauen. Restwasser auffangen, Innenraum
                 auswischen. Tür beim Transport leicht geöffnet lassen (Gummiband), damit keine
                 Gerüche entstehen.
               </span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-link" />
               <span>
-                <strong className="text-[#0D2137]">Empfindliche Geräte sichern:</strong>{" "}
+                <strong className="text-ink">Empfindliche Geräte sichern:</strong>{" "}
                 Waschmaschine mit Transportsicherung fixieren (oft im Lieferumfang enthalten).
                 TV und Monitore mit Decken und Gurten polstern, nicht flach legen. Drucker:
                 Tintenkartuschen entfernen.
               </span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-link" />
               <span>
-                <strong className="text-[#0D2137]">Reihenfolge beim Beladen:</strong>{" "}
+                <strong className="text-ink">Reihenfolge beim Beladen:</strong>{" "}
                 Schwere, stabile Gegenstände zuerst (Waschmaschine, Sofa, Schränke). Sie
                 bilden die Basis. Dann Kartons stapeln, fragile Gegenstände zuletzt. Den
                 Zielraum auf jeden Karton schreiben erleichtert das Ausladen enorm.
               </span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-link" />
               <span>
-                <strong className="text-[#0D2137]">Letzter Rundgang:</strong>{" "}
+                <strong className="text-ink">Letzter Rundgang:</strong>{" "}
                 Bevor der LKW abfährt: alle Räume, Keller, Dachboden und Briefkasten
                 kontrollieren. Zähler ablesen und dokumentieren. Schlüssel bereitlegen.
               </span>
@@ -199,27 +199,27 @@ export default function ProfiGuideVerpackenPage() {
         </div>
 
         {/* Section 4 */}
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Beschriftungs-System</h2>
-          <p className="mb-4 text-sm text-[#5A7A8A] leading-relaxed">
+        <div className="border-t border-line pt-8">
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Beschriftungs-System</h2>
+          <p className="mb-4 leading-relaxed text-muted">
             Bewährt hat sich folgende Beschriftung auf jeder Box, gut sichtbar auf
             mindestens zwei Seiten:
           </p>
           <ul className="space-y-3">
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
               <span>Zielraum (z. B. &bdquo;Küche&ldquo;, &bdquo;Schlafzimmer Kind&ldquo;)</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
               <span>Kurzinhalt (z. B. &bdquo;Bücher / Deko&ldquo;)</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
               <span>Handhabungshinweis bei Bedarf (z. B. &bdquo;OBEN&ldquo; / &bdquo;ZERBRECHLICH&ldquo;)</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
               <span>Priorität beim Auspacken (z. B. &bdquo;Tag 1&ldquo;, &bdquo;später&ldquo;)</span>
             </li>
           </ul>

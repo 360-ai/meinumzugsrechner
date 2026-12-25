@@ -1,3 +1,4 @@
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { GuideLayout } from "@/components/GuideLayout";
 import { JsonLd } from "@/components/JsonLd";
 import type { GuideSection } from "@/lib/generateGuidePdf";
@@ -91,19 +92,19 @@ export default function SperrgutRatgeberPage() {
           description: PAGE_DESC,
         }}
       >
-        <div className="space-y-6">
+        <div className="space-y-10">
 
           {/* Intro */}
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Sperrgut ist kein Randthema. Es entscheidet über Schäden und Sicherheit</h2>
-            <p className="text-sm text-[#5A7A8A] leading-relaxed">
+          <div className="border-t border-line pt-8">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Sperrgut ist kein Randthema. Es entscheidet über Schäden und Sicherheit</h2>
+            <p className="leading-relaxed text-muted">
               Kühlschrank falsch transportiert: Kompressor kaputt. Waschmaschine ohne Transportsicherung: Lagerschaden. Klavier ohne Profis: Instrument beschädigt, Helfer verletzt. Sperrgut verzeiht Fehler weniger als ein Karton mit Büchern. Wer weiß, was zu tun ist, kann die meisten Haushaltsgeräte selbst transportieren und erkennt, wann er besser Fachleute beauftragt.
             </p>
           </div>
 
           {/* Was gilt als Sperrgut */}
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
-            <h2 className="mb-3 text-sm font-bold text-amber-800">Was zählt als Sperrgut?</h2>
+          <div className="rounded-2xl bg-note p-5">
+            <h2 className="mb-3 text-sm font-bold text-ink">Was zählt als Sperrgut?</h2>
             <div className="grid gap-2 sm:grid-cols-2 text-sm">
               {[
                 "Kühlschrank, Gefrierschrank",
@@ -117,8 +118,8 @@ export default function SperrgutRatgeberPage() {
                 "Übergroße L-Sofas",
                 "Große Aquarien",
               ].map((item) => (
-                <div key={item} className="flex items-center gap-2 text-[#5A7A8A]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-500 flex-shrink-0" />
+                <div key={item} className="flex items-center gap-2 text-muted">
+                  <span className="h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
                   {item}
                 </div>
               ))}
@@ -126,8 +127,8 @@ export default function SperrgutRatgeberPage() {
           </div>
 
           {/* Kühlschrank */}
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Kühlschrank & Gefriergeräte</h2>
+          <div className="border-t border-line pt-8">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Kühlschrank & Gefriergeräte</h2>
             <ul className="space-y-3">
               {[
                 { label: "24 Stunden vorher ausschalten", text: "Vollständig abtauen, Schmelzwasser entfernen. Nasse Wände im Laderaum sind rutschig und schimmelig." },
@@ -135,17 +136,17 @@ export default function SperrgutRatgeberPage() {
                 { label: "12 Stunden Wartezeit nach Transport", text: "Wenn das Gerät kurz geneigt war: mindestens 12 Stunden aufrecht stehen lassen, bevor es eingeschaltet wird." },
                 { label: "Tür und Kabel sichern", text: "Tür mit Klebeband oder Spanngurt schließen, Kabel festkleben, damit nichts beim Transport aufschwingt oder scheuert." },
               ].map((item) => (
-                <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-                  <span><strong className="text-[#0D2137]">{item.label}:</strong> {item.text}</span>
+                <li key={item.label} className="flex items-start gap-3 leading-relaxed text-muted">
+                  <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+                  <span><strong className="text-ink">{item.label}:</strong> {item.text}</span>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Waschmaschine */}
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Waschmaschine</h2>
+          <div className="border-t border-line pt-8">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Waschmaschine</h2>
             <ul className="space-y-3">
               {[
                 { label: "Transportsicherung einbauen", text: "Transportbolzen in die Öffnungen an der Rückseite schrauben. Fixieren die Trommel. Wer sie nicht mehr hat: beim Hersteller oder im Fachhandel nachbestellen." },
@@ -153,9 +154,9 @@ export default function SperrgutRatgeberPage() {
                 { label: "Stehend transportieren", text: "Nie auf der Seite oder dem Rücken. Schützt die Lager und verhindert, dass Wasser in Bauteile läuft." },
                 { label: "Schläuche und Kabel befestigen", text: "Zu- und Ablaufschlauch trocken wischen und am Gerät fixieren, nicht frei baumeln lassen." },
               ].map((item) => (
-                <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-                  <span><strong className="text-[#0D2137]">{item.label}:</strong> {item.text}</span>
+                <li key={item.label} className="flex items-start gap-3 leading-relaxed text-muted">
+                  <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+                  <span><strong className="text-ink">{item.label}:</strong> {item.text}</span>
                 </li>
               ))}
             </ul>
@@ -163,32 +164,32 @@ export default function SperrgutRatgeberPage() {
 
           {/* Klavier + Wasserbett */}
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #FF7700" }}>
-              <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Klavier & Flügel</h2>
+            <div className="border-t border-line pt-8">
+              <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Klavier & Flügel</h2>
               <ul className="space-y-3">
                 {[
                   { label: "Immer Profis", text: "150 bis 500 kg, empfindlich gegen Erschütterungen. Das Risiko für Instrument und Helfer ist zu hoch für Laien." },
                   { label: "Spezialausrüstung nötig", text: "Flügeltransportrollen, Schutzdecken, Tragegurte. Flügel wird auf eine Seite gestellt und teilzerlegt." },
                   { label: "Nach Umzug neu stimmen", text: "Temperaturschwankungen und Erschütterungen beeinflussen die Stimmung. Nach dem Transport vom Fachmann stimmen lassen." },
                 ].map((item) => (
-                  <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: "#FF7700", marginTop: "6px" }} />
-                    <span><strong className="text-[#0D2137]">{item.label}:</strong> {item.text}</span>
+                  <li key={item.label} className="flex items-start gap-3 leading-relaxed text-muted">
+                    <span className="mt-2.5 h-1.5 w-1.5 rounded-full flex-shrink-0 bg-link" />
+                    <span><strong className="text-ink">{item.label}:</strong> {item.text}</span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #FF7700" }}>
-              <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Wasserbett</h2>
+            <div className="border-t border-line pt-8">
+              <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Wasserbett</h2>
               <ul className="space-y-3">
                 {[
                   { label: "Vollständig entleeren", text: "Pumpe mit Adapter und Ablaufschlauch, dauert 20 bis 60 Minuten. Kein Rest Wasser darf im Vinyl bleiben." },
                   { label: "Vinyl schützen", text: "Aufgerollt und in einer Decke eingewickelt transportieren. Knicke und scharfe Kanten hinterlassen Risse." },
                   { label: "Rahmen getrennt", text: "Den Holz- oder MDF-Rahmen demontieren und separat transportieren." },
                 ].map((item) => (
-                  <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: "#FF7700", marginTop: "6px" }} />
-                    <span><strong className="text-[#0D2137]">{item.label}:</strong> {item.text}</span>
+                  <li key={item.label} className="flex items-start gap-3 leading-relaxed text-muted">
+                    <span className="mt-2.5 h-1.5 w-1.5 rounded-full flex-shrink-0 bg-link" />
+                    <span><strong className="text-ink">{item.label}:</strong> {item.text}</span>
                   </li>
                 ))}
               </ul>
@@ -197,24 +198,12 @@ export default function SperrgutRatgeberPage() {
 
           {/* FAQ */}
           <section>
-            <h2 className="mb-4 text-xl font-bold text-[#0D2137]">Häufige Fragen</h2>
-            <div className="space-y-3">
-              {SPERRGUT_FAQS.map((faq) => (
-                <details key={faq.question} className="group rounded-2xl border border-slate-100 bg-white shadow-sm">
-                  <summary className="flex cursor-pointer items-center justify-between px-5 py-4 text-sm font-semibold text-[#0D2137] list-none">
-                    {faq.question}
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-4 w-4 flex-shrink-0 text-[#0088CC] transition-transform group-open:rotate-180">
-                      <path d="M6 9l6 6 6-6" />
-                    </svg>
-                  </summary>
-                  <p className="px-5 pb-4 text-sm leading-relaxed text-[#5A7A8A]">{faq.answer}</p>
-                </details>
-              ))}
-            </div>
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Häufige Fragen</h2>
+            <FaqAccordion items={SPERRGUT_FAQS} />
           </section>
 
           {/* CTA */}
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-800">
+          <div className="rounded-2xl bg-note p-5 text-sm text-ink">
             <strong>Umzug mit viel Sperrgut?</strong> Unser{" "}
             <a href="/rechner/" className="font-medium underline">kostenloser Rechner</a> berücksichtigt Sonderleistungen und gibt einen realistischen Preiskorridor für Ihren Umzug.
           </div>

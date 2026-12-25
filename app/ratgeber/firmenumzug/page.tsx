@@ -1,3 +1,4 @@
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { GuideLayout } from "@/components/GuideLayout";
 import { JsonLd } from "@/components/JsonLd";
 import type { GuideSection } from "@/lib/generateGuidePdf";
@@ -92,19 +93,19 @@ export default function FirmenumzugRatgeberPage() {
           description: PAGE_DESC,
         }}
       >
-        <div className="space-y-6">
+        <div className="space-y-10">
 
           {/* Intro */}
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Ein Firmenumzug ist kein Privatumzug. Er braucht mehr Vorlauf</h2>
-            <p className="text-sm text-[#5A7A8A] leading-relaxed">
+          <div className="border-t border-line pt-8">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Ein Firmenumzug ist kein Privatumzug. Er braucht mehr Vorlauf</h2>
+            <p className="leading-relaxed text-muted">
               Beim Privatumzug hängt der Erfolg vor allem von Planung und Muskelkraft ab. Beim Firmenumzug kommen Mietrecht, IT-Infrastruktur, Mitarbeiterkommunikation und Hunderte von Adressänderungen dazu. Wer zu spät anfängt, arbeitet am ersten Tag im neuen Büro ohne Internet oder zahlt noch Monate Miete für Räume, die längst leer stehen. Dieser Ratgeber zeigt, was in welcher Reihenfolge zu tun ist.
             </p>
           </div>
 
           {/* Zeitplan */}
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
-            <h2 className="mb-3 text-sm font-bold text-amber-800">Zeitplan: Was wann zu tun ist</h2>
+          <div className="rounded-2xl bg-note p-5">
+            <h2 className="mb-3 text-sm font-bold text-ink">Zeitplan: Was wann zu tun ist</h2>
             <div className="space-y-2 text-sm">
               {[
                 { zeitpunkt: "12 Monate vorher", aufgabe: "Entscheidung treffen, Projektverantwortlichen benennen, neue Räume suchen" },
@@ -114,17 +115,17 @@ export default function FirmenumzugRatgeberPage() {
                 { zeitpunkt: "1 Woche vorher", aufgabe: "Datensicherung, Geräte beschriften, Zugangsdaten für neue Räume sichern" },
                 { zeitpunkt: "Umzugstag", aufgabe: "IT-Team vor Ort, Funktionstest aller Systeme, erste Arbeitsfähigkeit herstellen" },
               ].map((row) => (
-                <div key={row.zeitpunkt} className="flex gap-3 rounded-xl bg-white px-4 py-3">
-                  <span className="w-36 flex-shrink-0 font-medium text-[#0088CC]">{row.zeitpunkt}</span>
-                  <span className="min-w-0 break-words text-[#5A7A8A]" lang="de" style={{ hyphens: "auto" }}>{row.aufgabe}</span>
+                <div key={row.zeitpunkt} className="flex flex-col gap-1 rounded-xl bg-white sm:flex-row sm:gap-3 px-4 py-3">
+                  <span className="w-36 flex-shrink-0 font-medium text-link">{row.zeitpunkt}</span>
+                  <span className="min-w-0 break-words text-muted" lang="de" style={{ hyphens: "auto" }}>{row.aufgabe}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Mietvertrag */}
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Mietvertrag & Gewerbeanmeldung</h2>
+          <div className="border-t border-line pt-8">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Mietvertrag & Gewerbeanmeldung</h2>
             <ul className="space-y-3">
               {[
                 { label: "Kündigungsfrist im Vertrag prüfen", text: "Gewerbemietverträge haben keine gesetzliche Einheitsfrist. Üblich sind sechs Monate zum Quartal. Den exakten Stichtag im Kalender vormerken." },
@@ -132,17 +133,17 @@ export default function FirmenumzugRatgeberPage() {
                 { label: "Gewerbe ummelden", text: "Am alten Standort abmelden, am neuen anmelden. Zuständig ist das Gewerbeamt der jeweiligen Gemeinde." },
                 { label: "Handelsregister und Finanzamt", text: "Neue Adresse in den Registern aktualisieren. Bei Finanzamtswechsel prüfen, ob sich etwas an der USt-IdNr. ändert." },
               ].map((item) => (
-                <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-                  <span><strong className="text-[#0D2137]">{item.label}:</strong> {item.text}</span>
+                <li key={item.label} className="flex items-start gap-3 leading-relaxed text-muted">
+                  <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+                  <span><strong className="text-ink">{item.label}:</strong> {item.text}</span>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* IT */}
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #FF7700" }}>
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">IT und Infrastruktur: der kritischste Punkt</h2>
+          <div className="border-t border-line pt-8">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">IT und Infrastruktur: der kritischste Punkt</h2>
             <ul className="space-y-3">
               {[
                 { label: "Internetanschluss 8 bis 12 Wochen vorher bestellen", text: "Vorlaufzeiten für Geschäftsanschlüsse sind lang. Wer zu spät bestellt, arbeitet am ersten Tag ohne Netz." },
@@ -150,17 +151,17 @@ export default function FirmenumzugRatgeberPage() {
                 { label: "Server und Workstations professionell umziehen", text: "Antivibrations-Verpackung, dokumentiertes Verkabeln, Funktionstest vor und nach dem Umzug." },
                 { label: "Telefonnummern portieren", text: "Bestehende Nummern können mitgenommen werden. Portierung frühzeitig beauftragen, das dauert mehrere Wochen." },
               ].map((item) => (
-                <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: "#FF7700", marginTop: "6px" }} />
-                  <span><strong className="text-[#0D2137]">{item.label}:</strong> {item.text}</span>
+                <li key={item.label} className="flex items-start gap-3 leading-relaxed text-muted">
+                  <span className="mt-2.5 h-1.5 w-1.5 rounded-full flex-shrink-0 bg-link" />
+                  <span><strong className="text-ink">{item.label}:</strong> {item.text}</span>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Adressen */}
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Adressen aktualisieren: Die komplette Liste</h2>
+          <div className="border-t border-line pt-8">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Adressen aktualisieren: Die komplette Liste</h2>
             <div className="grid gap-2 sm:grid-cols-2">
               {[
                 "Impressum & Website",
@@ -176,8 +177,8 @@ export default function FirmenumzugRatgeberPage() {
                 "Stromanbieter und Versicherungen",
                 "Deutsche Post (Nachsendeauftrag)",
               ].map((item) => (
-                <div key={item} className="flex items-center gap-2 text-sm text-[#5A7A8A]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
+                <div key={item} className="flex items-center gap-2 text-sm text-muted">
+                  <span className="h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
                   {item}
                 </div>
               ))}
@@ -186,24 +187,12 @@ export default function FirmenumzugRatgeberPage() {
 
           {/* FAQ */}
           <section>
-            <h2 className="mb-4 text-xl font-bold text-[#0D2137]">Häufige Fragen</h2>
-            <div className="space-y-3">
-              {FIRMENUMZUG_FAQS.map((faq) => (
-                <details key={faq.question} className="group rounded-2xl border border-slate-100 bg-white shadow-sm">
-                  <summary className="flex cursor-pointer items-center justify-between px-5 py-4 text-sm font-semibold text-[#0D2137] list-none">
-                    {faq.question}
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-4 w-4 flex-shrink-0 text-[#0088CC] transition-transform group-open:rotate-180">
-                      <path d="M6 9l6 6 6-6" />
-                    </svg>
-                  </summary>
-                  <p className="px-5 pb-4 text-sm leading-relaxed text-[#5A7A8A]">{faq.answer}</p>
-                </details>
-              ))}
-            </div>
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Häufige Fragen</h2>
+            <FaqAccordion items={FIRMENUMZUG_FAQS} />
           </section>
 
           {/* CTA */}
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-800">
+          <div className="rounded-2xl bg-note p-5 text-sm text-ink">
             <strong>Was kostet ein Firmenumzug?</strong> Unser{" "}
             <a href="/rechner/" className="font-medium underline">kostenloser Rechner</a> gibt einen ersten Anhaltspunkt, auch für gewerbliche Umzüge.
           </div>

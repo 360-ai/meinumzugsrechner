@@ -22,7 +22,7 @@ const PHASES: Phase[] = [
   {
     title: "8 Wochen vorher",
     subtitle: "Planung & Kündigung",
-    color: "#0088CC",
+    color: "#0076B3",
     badge: "8 Wo.",
     items: [
       { id: "p1-datum", label: "Umzugsdatum festlegen", text: "Termin mit allen Beteiligten abstimmen, Urlaub beantragen, Helfer vorwarnen, Umzugsfirma-Verfügbarkeit prüfen." },
@@ -37,7 +37,7 @@ const PHASES: Phase[] = [
   {
     title: "6 Wochen vorher",
     subtitle: "Buchen & Beantragen",
-    color: "#FF7700",
+    color: "#0076B3",
     badge: "6 Wo.",
     items: [
       { id: "p2-firma", label: "Umzugsfirma oder LKW buchen", text: "Frühzeitig buchen, besonders für Freitag/Samstag-Termine und Monatsenden. Da ist die Nachfrage am höchsten." },
@@ -52,7 +52,7 @@ const PHASES: Phase[] = [
   {
     title: "4 Wochen vorher",
     subtitle: "Adressänderungen & Ummeldungen",
-    color: "#0088CC",
+    color: "#0076B3",
     badge: "4 Wo.",
     items: [
       { id: "p3-arbeitgeber", label: "Arbeitgeber / Personalabteilung", text: "Neue Adresse für Lohnunterlagen und Korrespondenz mitteilen. Betrifft auch betriebliche Altersvorsorge und Reisekostenabrechnungen." },
@@ -70,7 +70,7 @@ const PHASES: Phase[] = [
   {
     title: "2 Wochen vorher",
     subtitle: "Packen & Vorbereiten",
-    color: "#FF7700",
+    color: "#0076B3",
     badge: "2 Wo.",
     items: [
       { id: "p4-packen", label: "Mit dem Packen beginnen", text: "Selten benutzte Gegenstände zuerst: Bücher, Saisonkleidung, Deko, Keller. Kartons sofort beschriften: Zimmer + grober Inhalt + Priorität (1 = sofort öffnen)." },
@@ -85,7 +85,7 @@ const PHASES: Phase[] = [
   {
     title: "1 Woche vorher",
     subtitle: "Endspurt",
-    color: "#0088CC",
+    color: "#0076B3",
     badge: "1 Wo.",
     items: [
       { id: "p5-kuehlschrank", label: "Kühlschrank & Tiefkühler leeren", text: "Kühl- und Gefriergeräte abtauen. Vorräte aufbrauchen oder an Nachbarn verschenken. Geräte 24h vorher ausschalten." },
@@ -113,7 +113,7 @@ const PHASES: Phase[] = [
   {
     title: "Nach dem Umzug",
     subtitle: "Ummeldung & Einleben",
-    color: "#0088CC",
+    color: "#0076B3",
     badge: "Danach",
     items: [
       { id: "p7-einwohnermeldeamt", label: "Beim Einwohnermeldeamt ummelden (Pflicht)", text: "Gesetzliche Pflicht innerhalb von 14 Tagen nach Einzug. Personalausweis und Wohnungsgeberbestätigung mitbringen." },
@@ -158,15 +158,15 @@ export function UmzugschecklisteClient() {
     <div className="space-y-8">
 
       {/* Fortschrittsbalken */}
-      <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+      <div className="rounded-2xl border border-line bg-white p-5">
         <div className="mb-2 flex items-center justify-between text-sm">
-          <span className="font-semibold text-[#0D2137]">{doneItems} von {totalItems} Aufgaben erledigt</span>
-          <span className="font-bold text-[#0088CC]">{progress} %</span>
+          <span className="font-semibold text-ink">{doneItems} von {totalItems} Aufgaben erledigt</span>
+          <span className="font-bold text-link">{progress} %</span>
         </div>
-        <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+        <div className="h-2.5 w-full overflow-hidden rounded-full bg-soft">
           <div
             className="h-full rounded-full transition-all duration-500"
-            style={{ width: `${progress}%`, backgroundColor: progress === 100 ? "#22c55e" : "#0088CC" }}
+            style={{ width: `${progress}%`, backgroundColor: progress === 100 ? "#22c55e" : "#0076B3" }}
           />
         </div>
         {progress === 100 && (
@@ -178,8 +178,8 @@ export function UmzugschecklisteClient() {
       {PHASES.map((phase) => {
         const phaseDone = phase.items.filter((i) => checked[i.id]).length;
         return (
-          <div key={phase.title} className="rounded-2xl border border-slate-100 bg-white shadow-sm overflow-hidden">
-            <div className="flex items-center gap-3 px-6 py-4" style={{ borderLeft: `4px solid ${phase.color}` }}>
+          <div key={phase.title} className="rounded-2xl border border-line bg-white overflow-hidden">
+            <div className="flex items-center gap-3 px-4 py-4">
               <div
                 className="flex h-10 w-14 flex-shrink-0 items-center justify-center rounded-lg text-xs font-black text-white"
                 style={{ backgroundColor: phase.color }}
@@ -187,15 +187,15 @@ export function UmzugschecklisteClient() {
                 {phase.badge}
               </div>
               <div className="flex-1">
-                <p className="font-bold text-[#0D2137]">{phase.title}</p>
-                <p className="text-xs text-[#5A7A8A]">{phase.subtitle}</p>
+                <p className="font-bold text-ink">{phase.title}</p>
+                <p className="text-xs text-muted">{phase.subtitle}</p>
               </div>
-              <span className="text-xs font-semibold text-[#5A7A8A]">
+              <span className="text-xs font-semibold text-muted">
                 {phaseDone}/{phase.items.length}
               </span>
             </div>
 
-            <ul className="divide-y divide-slate-50 px-4 pb-2">
+            <ul className="divide-y divide-line px-4 pb-2">
               {phase.items.map((item) => (
                 <li key={item.id} className="flex items-start gap-3 py-3">
                   <button
@@ -215,8 +215,8 @@ export function UmzugschecklisteClient() {
                     )}
                   </button>
                   <div className={checked[item.id] ? "opacity-50" : ""}>
-                    <p className="text-sm font-semibold text-[#0D2137]">{item.label}</p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-[#5A7A8A]">{item.text}</p>
+                    <p className="text-sm font-semibold text-ink">{item.label}</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-muted">{item.text}</p>
                   </div>
                 </li>
               ))}
@@ -230,7 +230,7 @@ export function UmzugschecklisteClient() {
         <button
           type="button"
           onClick={reset}
-          className="text-xs text-slate-400 hover:text-slate-600 underline"
+          className="text-xs text-muted hover:text-muted underline"
         >
           Fortschritt zurücksetzen
         </button>

@@ -23,7 +23,7 @@ const PHASES: Phase[] = [
     num: 1,
     title: "Phase 1: Die Initialisierung",
     subtitle: "Sobald der Entschluss feststeht",
-    color: "#0088CC",
+    color: "#0076B3",
     items: [
       { id: "p1-terminierung", label: "Terminierung", text: "Umzugsdatum fixieren und frühzeitig Sonderurlaub beim Arbeitgeber beantragen." },
       { id: "p1-vertrag", label: "Vertragsmanagement", text: "Aktuellen Mietvertrag fristgerecht kündigen und Modalitäten zur Kautionsrückzahlung sowie Schönheitsreparaturen klären." },
@@ -35,7 +35,7 @@ const PHASES: Phase[] = [
     num: 2,
     title: "Phase 2: Die heiße Phase",
     subtitle: "3 Wochen vor dem Stichtag",
-    color: "#FF7700",
+    color: "#0076B3",
     items: [
       { id: "p2-ummeldung", label: "Digitale & analoge Ummeldung", text: "Banken, Versicherungen und Rundfunkbeitragsservice informieren." },
       { id: "p2-infrastruktur", label: "Infrastruktur", text: "Internet, Strom, Wasser und Fernwärme ummelden oder abmelden." },
@@ -47,7 +47,7 @@ const PHASES: Phase[] = [
     num: 3,
     title: "Phase 3: Der Endspurt",
     subtitle: "1 Woche vorher",
-    color: "#0088CC",
+    color: "#0076B3",
     items: [
       { id: "p3-pack", label: "Pack-Strategie", text: "Systematisches Verpacken starten (Richtwert: 1 Box pro m² Wohnfläche)." },
       { id: "p3-ressourcen", label: "Ressourcen-Management", text: "Vorräte aus Kühl- und Gefrierschränken verbrauchen." },
@@ -59,7 +59,7 @@ const PHASES: Phase[] = [
     num: 4,
     title: "Phase 4: Die finale Vorbereitung",
     subtitle: "1 bis 2 Tage vorher",
-    color: "#FF7700",
+    color: "#0076B3",
     items: [
       { id: "p4-namensschilder", label: "Präsenz zeigen", text: "Neue Namensschilder an Briefkasten und Klingel montieren." },
       { id: "p4-survival", label: "Das \u201eSurvival-Kit\u201c", text: "Tasche für den persönlichen Sofortbedarf packen: Dokumente, Ladekabel, Medikamente, Basis-Hygiene, wichtige Schlüssel." },
@@ -117,10 +117,9 @@ export function UmzugsCountdownClient() {
 
       {/* Intro card */}
       <div
-        className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-        style={{ borderLeft: "4px solid #0088CC" }}
+        className="border-t border-line pt-8"
       >
-        <p className="text-sm text-[#5A7A8A] leading-relaxed">
+        <p className="text-sm text-muted leading-relaxed">
           Strategische Umzugsplanung in 5 Phasen, von der ersten Entscheidung bis zum letzten Schlüssel.
           Haken Sie erledigte Punkte ab. Ihr Fortschritt wird gespeichert.
         </p>
@@ -128,22 +127,22 @@ export function UmzugsCountdownClient() {
 
       {/* Progress Bar */}
       {mounted && (
-        <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl border border-line bg-white p-5">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-bold text-[#0D2137]">Ihr Fortschritt</span>
+            <span className="text-sm font-bold text-ink">Ihr Fortschritt</span>
             <span
               className="text-sm font-bold"
-              style={{ color: pct === 100 ? "#22c55e" : "#0088CC" }}
+              style={{ color: pct === 100 ? "#22c55e" : "#0076B3" }}
             >
               {doneCount} / {TOTAL} Aufgaben erledigt
             </span>
           </div>
-          <div className="h-3 w-full rounded-full bg-slate-100 overflow-hidden">
+          <div className="h-3 w-full rounded-full bg-soft overflow-hidden">
             <div
               className="h-full rounded-full transition-all duration-500"
               style={{
                 width: `${pct}%`,
-                backgroundColor: pct === 100 ? "#22c55e" : "#0088CC",
+                backgroundColor: pct === 100 ? "#22c55e" : "#0076B3",
               }}
             />
           </div>
@@ -159,7 +158,7 @@ export function UmzugsCountdownClient() {
       {PHASES.map((phase) => (
         <div
           key={phase.num}
-          className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
+          className="rounded-2xl border border-line bg-white p-6"
         >
           <div className="mb-3 flex items-center gap-3">
             <div
@@ -169,9 +168,9 @@ export function UmzugsCountdownClient() {
               {phase.num}
             </div>
             <div>
-              <h2 className="font-bold text-[#0D2137]">{phase.title}</h2>
+              <h2 className="font-bold text-ink">{phase.title}</h2>
               {phase.subtitle && (
-                <p className="text-xs text-[#5A7A8A]">{phase.subtitle}</p>
+                <p className="text-xs text-muted">{phase.subtitle}</p>
               )}
             </div>
           </div>
@@ -183,17 +182,16 @@ export function UmzugsCountdownClient() {
                   <label className="flex items-start gap-3 cursor-pointer group">
                     <input
                       type="checkbox"
-                      className="mt-0.5 flex-shrink-0"
-                      style={{ accentColor: "#FF7700" }}
+                      className="mt-0.5 flex-shrink-0 accent-link"
                       checked={done}
                       onChange={() => toggle(item.id)}
                     />
                     <span
                       className={`text-sm transition-colors ${
-                        done ? "line-through text-slate-400" : "text-[#5A7A8A]"
+                        done ? "line-through text-muted" : "text-muted"
                       }`}
                     >
-                      <strong className={done ? "text-slate-400" : "text-[#0D2137]"}>
+                      <strong className={done ? "text-muted" : "text-ink"}>
                         {item.label}:
                       </strong>{" "}
                       {item.text}

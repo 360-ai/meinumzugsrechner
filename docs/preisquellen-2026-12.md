@@ -12,11 +12,16 @@ Die meisten Quellen nennen die Steuerbasis nicht. Wir verstehen die Spannen als 
 | umzug-berlin.de/blog/was-kostet-ein-umzugsunternehmen | 550-1.100, 850-1.600, 1.200-2.100, 1.700-2.800, 2.500-4.000+ | 100-300 km +500-900, 300-500 km +800-1.400, 500+ ab +1.500 | |
 | toom.de/umzugskosten-vergleich | | | Halteverbot im Schnitt 68 (Berlin) bis 171 (Leipzig, München) |
 | immobilienscout24.de, test.de | | | Lagercontainer 30 m³ 120-150 je Monat, Self-Storage ca. 9-76 je m² |
+| containerdienst-regional.de, ecoservice24.com, clearago.de, container.obi.de | | | Sperrmüllcontainer inkl. Entsorgung: 3 m³ ab 279-369, 5 m³ ab 369 bis 580, 7 m³ ab 510 bis 760, 10 m³ ab 665 bis 1.030 |
+| sparschwein-umzug.de, stimpfle-freiburg.de, umzug-kostenrechner.de (MobilTrans), hager-umzuege.de | | | Lager beim Spediteur je m³ und Monat: 3-8 / 9,90 / 6-18 / 8 plus einmalig 120 |
+| deutschland-rechner.de, umzugsrabatt.de, umzug-berlin.de | | | Einpacken 15-25 je m³ bzw. 200-600 pauschal, Möbelmontage 50-400 |
+| aroundhome.de, sanier.de | | | Küche: Abbau 100-200, Aufbau 150-300 je lfd. Meter |
+| meister-job.de, hausjournal.net, umzug-berlin.de | | | Klavier 120-180 plus 25-100 je Etage, Stutzflügel 280-450, Flügel in Berlin 250-550 |
 | buero-kaizen.de/bueroumzug | | | Büro: 150-200 je Mitarbeiter bis 100 km, 6-8 m³ je Mitarbeiter, fern etwa doppelt |
 
 ## Eigene Annahmen ohne belastbare Quelle
 
-- Entrümpelung 80 bis 160 je m³ und Containerpreise im Entrümpelungsrechner
+- Entrümpelung 80 bis 160 je m³ (gegengeprüft über Preise je Wohnung, etwa 800 bis 2.000 für 60 m²)
 - Regionalfaktoren je Bundesland
 - Obergrenze 450 je Arbeitsplatz im Firmenumzug, abgeleitet aus unserem Preis je m³
 
