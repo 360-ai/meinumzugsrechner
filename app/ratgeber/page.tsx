@@ -288,7 +288,7 @@ const guides = [
         <polyline points="10 9 9 9 8 9"/>
       </svg>
     ),
-    title: "Ummelden nach dem Umzug: Fristen & Checkliste",
+    title: "Ummelden nach dem Umzug: Unterlagen, Frist, Ablauf",
     description:
       "Wann muss man sich ummelden, was ist mitzubringen und welche Behörden informiert man selbst? Alles auf einen Blick.",
   },

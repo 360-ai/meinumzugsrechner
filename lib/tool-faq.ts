@@ -94,6 +94,10 @@ export const SELBST_VS_PROFI_FAQS: { question: string; answer: string }[] = [
 
 export const UMMELDEN_FAQS: { question: string; answer: string }[] = [
   {
+    "question": "Was brauche ich zum Ummelden?",
+    "answer": "Personalausweis oder Reisepass und die Wohnungsgeberbestätigung. Je nach Fall verlangt die Meldebehörde weitere Unterlagen, zum Beispiel Urkunden bei Familien. Der Mietvertrag ersetzt die Wohnungsgeberbestätigung nicht."
+  },
+  {
     "question": "Welche Frist gilt nach dem Einzug?",
     "answer": "Regulär müssen Sie sich innerhalb von zwei Wochen nach dem Einzug anmelden. § 17 Absatz 1 BMG gilt bundesweit; eine allgemeine Sieben-Tage-Frist nach Bundesland gibt es dort nicht."
   },

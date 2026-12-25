@@ -7,21 +7,38 @@ import { pageCanonical } from "@/lib/site";
 import { webPageAndFaqSchema } from "@/lib/schema";
 import { UMMELDEN_FAQS } from "@/lib/tool-faq";
 import type { GuideSection } from "@/lib/generateGuidePdf";
-const TITLE="Ummelden nach dem Umzug: Frist und nächste Schritte";
-const DESC="Wohnsitz nach dem Umzug anmelden: Zwei-Wochen-Frist, Wohnungsgeberbestätigung, Online-Anmeldung und Änderungen der Fahrzeugadresse.";
+const TITLE="Ummelden nach dem Umzug: Unterlagen, Frist, Ablauf";
+const DESC="Was brauchen Sie zum Ummelden? Ausweis und Wohnungsgeberbestätigung, dazu zwei Wochen Frist. Mit Ablauf, Online-Anmeldung und Fahrzeugadresse.";
 const PATH="/ratgeber/ummelden/";
 export const metadata:Metadata={title:TITLE+'',description:DESC,...pageCanonical(PATH),openGraph:{title:TITLE,description:DESC,url:PATH,type:'article'}};
 const sections:GuideSection[]=[
+  {
+    "heading": "Was Sie zum Ummelden brauchen",
+    "items": [
+      {
+        "label": "Ausweis",
+        "text": "Personalausweis oder Reisepass von allen Personen, die umgemeldet werden (§ 23 BMG)."
+      },
+      {
+        "label": "Wohnungsgeberbestätigung",
+        "text": "Sie kommt vom Vermieter oder von der Person, die Ihnen die Wohnung überlässt. Der Mietvertrag ersetzt sie nicht. Ziehen Sie in Ihr eigenes Haus oder Ihre eigene Wohnung, fragen Sie die Behörde nach dem Formular für Eigentümer."
+      },
+      {
+        "label": "Meldeschein",
+        "text": "Viele Behörden füllen ihn mit Ihnen vor Ort aus, andere bieten ihn vorab als Formular an."
+      },
+      {
+        "label": "Je nach Fall",
+        "text": "Bei Familien oder Zuzug aus dem Ausland können Urkunden nötig sein, etwa Geburts- oder Heiratsurkunde. Die genaue Liste nennt Ihre Meldebehörde."
+      }
+    ]
+  },
   {
     "heading": "Wohnsitz fristgerecht anmelden",
     "items": [
       {
         "label": "Reguläre Frist",
         "text": "Nach § 17 Absatz 1 Bundesmeldegesetz melden Sie sich innerhalb von zwei Wochen nach dem Einzug bei der Meldebehörde an. Diese Regel gilt bundesweit. Besondere Fälle wie weitere Wohnungen oder ein Zuzug aus dem Ausland mit der Behörde klären."
-      },
-      {
-        "label": "Unterlagen vorbereiten",
-        "text": "Halten Sie Ihre Ausweisdokumente und die Wohnungsgeberbestätigung bereit. Prüfen Sie die aktuelle Unterlagenliste Ihrer Meldebehörde, insbesondere bei Familien oder besonderen Wohnsituationen."
       },
       {
         "label": "Bestätigung fehlt",
@@ -106,7 +123,7 @@ export default function Page(){return <>
 <h2 className="mb-3 text-lg font-bold text-[#0D2137]">{section.heading}</h2>
 <ul className="space-y-3 text-sm leading-relaxed text-[#5A7A8A]">{section.items.map(item=><li key={item.label}><strong className="text-[#0D2137]">{item.label}: </strong>{item.text}</li>)}</ul>
 </section>)}
-<section className="rounded-2xl bg-[#EBF6FD] p-6 text-sm text-[#5A7A8A]"><h2 className="mb-3 font-bold text-[#0D2137]">Quellen und Prüfstand</h2><p>Inhaltlich geprüft am 16.10.2026. Änderungen des Verfahrens oder der Rechtslage sind möglich.</p><ul className="mt-3 space-y-2"><li><a href="https://www.gesetze-im-internet.de/bmg/__17.html" className="text-[#0088CC] hover:underline">§ 17 BMG: Meldefrist</a></li><li><a href="https://www.gesetze-im-internet.de/bmg/__19.html" className="text-[#0088CC] hover:underline">§ 19 BMG: Wohnungsgeberbestätigung</a></li><li><a href="https://wohnsitzanmeldung.gov.de/" className="text-[#0088CC] hover:underline">Offizielle elektronische Wohnsitzanmeldung</a></li><li><a href="https://www.gesetze-im-internet.de/fzv_2023/__15.html" className="text-[#0088CC] hover:underline">§ 15 FZV: Fahrzeugdaten ändern</a></li></ul></section>
+<section className="rounded-2xl bg-[#EBF6FD] p-6 text-sm text-[#5A7A8A]"><h2 className="mb-3 font-bold text-[#0D2137]">Quellen und Prüfstand</h2><p>Inhaltlich geprüft am 25.12.2026. Änderungen des Verfahrens oder der Rechtslage sind möglich.</p><ul className="mt-3 space-y-2"><li><a href="https://www.gesetze-im-internet.de/bmg/__17.html" className="text-[#0088CC] hover:underline">§ 17 BMG: Meldefrist</a></li><li><a href="https://www.gesetze-im-internet.de/bmg/__19.html" className="text-[#0088CC] hover:underline">§ 19 BMG: Wohnungsgeberbestätigung</a></li><li><a href="https://www.gesetze-im-internet.de/bmg/__23.html" className="text-[#0088CC] hover:underline">§ 23 BMG: Unterlagen und Meldeschein</a></li><li><a href="https://wohnsitzanmeldung.gov.de/" className="text-[#0088CC] hover:underline">Offizielle elektronische Wohnsitzanmeldung</a></li><li><a href="https://www.gesetze-im-internet.de/fzv_2023/__15.html" className="text-[#0088CC] hover:underline">§ 15 FZV: Fahrzeugdaten ändern</a></li></ul></section>
 <section className="rounded-2xl border border-slate-100 bg-white p-6"><h2 className="mb-4 text-lg font-bold text-[#0D2137]">Häufige Fragen</h2><FaqAccordion items={UMMELDEN_FAQS} /></section>
 <div className="rounded-2xl bg-[#EBF6FD] p-6 text-center"><p className="mb-4 font-bold text-[#0D2137]">Den eigenen Umzug vorbereiten</p><Link href="/rechner/" className="inline-flex rounded-full bg-[#FFCC00] px-8 py-3 font-bold text-[#0D2137]">Zum Umzugskosten-Rechner</Link></div>
 </GuideLayout></>}

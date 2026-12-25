@@ -13,10 +13,10 @@ export const SITE_CONTENT_DATE = "2026-12-24";
 
 export const SITE_CONTENT_DATE_LABEL = "Dezember 2026";
 
-export const DEFAULT_TITLE = `Umzugskostenrechner ${CONTENT_YEAR}: kostenlos, ohne Anmeldung`;
+export const DEFAULT_TITLE = "Umzugskosten berechnen ohne Anfrage und Anmeldung";
 
 export const DEFAULT_DESCRIPTION =
-  "Umzugskosten in einer Minute schätzen: Wohnfläche, Zimmer und Entfernung eingeben, Preisrahmen sofort sehen. Kostenlos, ohne Anmeldung, ohne Weitergabe an Firmen.";
+  "Kostenloser Umzugskostenrechner: Wohnfläche, Zimmer und Entfernung eingeben, Preisrahmen sofort sehen. Ohne Anfrage bei Firmen, ohne Telefonnummer und E-Mail.";
 
 export function getSiteUrl(): URL {
   const raw = (process.env.NEXT_PUBLIC_APP_URL ?? `https://${SITE_HOST}`).trim();

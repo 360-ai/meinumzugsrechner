@@ -24,6 +24,11 @@ export const HOME_PAGE_FAQS: { question: string; answer: string }[] = [
       "Er liefert einen Richtwert, keinen Festpreis. Die Preisbänder haben wir mit veröffentlichten Preisspannen abgeglichen, nicht mit einer eigenen Auswertung von Angeboten. Etage, Laufweg, Saison und Zusatzleistungen können ein Angebot nach oben oder unten verschieben.",
   },
   {
+    question: "Kann ich Umzugskosten berechnen, ohne eine Anfrage zu stellen?",
+    answer:
+      "Ja. Sie geben Wohnfläche, Zimmer, Entfernung, Haushalt und Bundesland ein und sehen den Preisrahmen direkt auf der Seite. Dafür wird keine Anfrage an Umzugsfirmen verschickt, und Sie müssen keine Kontaktdaten angeben.",
+  },
+  {
     question: "Werden meine Angaben an Umzugsfirmen weitergegeben?",
     answer:
       "Nein. Die Berechnung läuft in Ihrem Browser, und wir fragen weder Telefonnummer noch E-Mail-Adresse ab. Ob Sie eine Firma anfragen, entscheiden Sie selbst.",

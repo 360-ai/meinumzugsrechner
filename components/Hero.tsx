@@ -21,7 +21,7 @@ export function Hero() {
             <span className="block" style={{ color: "#FFCC00" }}>Ohne Spam.</span>
           </h1>
           <p className="mt-4 text-base leading-relaxed text-white/90 md:text-lg">
-            Fünf Angaben, und Sie sehen, womit Sie bei einer Umzugsfirma rechnen können.
+            Fünf Angaben, und Sie sehen, womit Sie bei einer Umzugsfirma rechnen können. Ganz ohne Anfrage und kostenlos.
           </p>
           <ul className="mt-5 hidden space-y-2 text-sm text-white/90 md:block">
             {PROMISES.map((item) => (
