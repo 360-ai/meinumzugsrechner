@@ -9,6 +9,7 @@ import { useState } from "react";
 type Props = {
   form: UmzugFormData;
   result: CalculateResult;
+  className: string;
 };
 
 function pdfFilename(form: UmzugFormData): string {
@@ -20,7 +21,7 @@ function pdfFilename(form: UmzugFormData): string {
   return `meinumzugsrechner-${date}-${city || "umzug"}.pdf`;
 }
 
-export function PdfExportButton({ form, result }: Props) {
+export function PdfExportButton({ form, result, className }: Props) {
   const [failed, setFailed] = useState(false);
 
   const download = async () => {
@@ -97,7 +98,7 @@ export function PdfExportButton({ form, result }: Props) {
       <button
         type="button"
         onClick={() => void download().catch(() => setFailed(true))}
-        className="touch-target rounded-full bg-[#FFCC00] px-6 py-2.5 text-sm font-bold text-[#0D2137]"
+        className={className}
       >
         Als PDF speichern
       </button>

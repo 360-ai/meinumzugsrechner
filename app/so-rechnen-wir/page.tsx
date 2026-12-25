@@ -21,9 +21,9 @@ export const metadata: Metadata = {
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-      <h2 className="mb-3 text-lg font-bold text-[#0D2137]">{title}</h2>
-      <div className="space-y-3 text-sm leading-relaxed text-[#5A7A8A]">{children}</div>
+    <section className="border-t border-line pt-8">
+      <h2 className="mb-3 text-lg font-bold text-ink">{title}</h2>
+      <div className="space-y-3 text-sm leading-relaxed text-muted">{children}</div>
     </section>
   );
 }
@@ -35,21 +35,21 @@ export default function SoRechnenWirPage() {
       <JsonLd id="ld-so-rechnen-wir" data={webPageAndFaqSchema({ path: "/so-rechnen-wir/", title: TITLE, description: DESC, faqs: METHODOLOGY_FAQS })} />
       <div className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6">
         <Breadcrumbs items={[{ name: "So rechnen wir", path: "/so-rechnen-wir/" }]} />
-        <h1 className="text-3xl font-bold text-[#0D2137]">So rechnen wir</h1>
-        <p className="mb-8 mt-3 leading-relaxed text-[#5A7A8A]">
+        <h1 className="text-3xl font-bold text-ink">So rechnen wir</h1>
+        <p className="mb-8 mt-3 leading-relaxed text-muted">
           Der Rechner zeigt, womit Sie bei einer Umzugsfirma ungefähr rechnen können. Hier steht, wie der Betrag entsteht und wo er ungenau wird. Stand: {SITE_CONTENT_DATE_LABEL}.
         </p>
-        <div className="space-y-6">
+        <div className="space-y-12">
           <Block title="Woher die Preise kommen">
             <p>Grundlage sind eigene Preisbänder für fünf Wohnungsgrößen. Wir haben sie mit veröffentlichten Preisspannen aus mehreren deutschen Umzugsratgebern und von Umzugsfirmen abgeglichen. Wo die Quellen auseinanderliegen, haben wir die Mitte gewählt.</p>
             <p>Das ist keine eigene Marktstudie. Wir haben keine Sammlung echter Angebote ausgewertet. Die Beträge verstehen wir als Endpreise für Privatkunden, auch wenn nicht jede Quelle die Mehrwertsteuer ausweist.</p>
           </Block>
           <Block title="Schnellschätzung">
-            <p><strong className="text-[#0D2137]">Größe:</strong> Aus Wohnfläche und Zimmerzahl zählt der größere Wert. Stützpunkte sind 30, 55, 75, 100 und 130 m². Dazwischen rechnen wir gleichmäßig.</p>
-            <p><strong className="text-[#0D2137]">Entfernung:</strong> Bis 50 km bleibt der Preis gleich. Danach steigt er bis 200 und bis 400 km. Ab 400 km steigt er je Kilometer nur noch halb so stark.</p>
-            <p><strong className="text-[#0D2137]">Haushalt:</strong> Bei einer Person ziehen wir 8 Prozent ab. Ab drei Personen kommen 10 Prozent dazu, ab fünf Personen 20 Prozent.</p>
-            <p><strong className="text-[#0D2137]">Bundesland:</strong> Pauschale Faktoren von 6 Prozent Abschlag bis 8 Prozent Aufschlag. Sie sind Annahmen und gelten für das ganze Land, nicht für einzelne Städte.</p>
-            <p><strong className="text-[#0D2137]">Beispiel:</strong> 75 m², 3 Zimmer, 2 Personen, Hessen: {priceFor(three, 50).range} bei 50 km und {priceFor(three, 200).range} bei 200 km.</p>
+            <p><strong className="text-ink">Größe:</strong> Aus Wohnfläche und Zimmerzahl zählt der größere Wert. Stützpunkte sind 30, 55, 75, 100 und 130 m². Dazwischen rechnen wir gleichmäßig.</p>
+            <p><strong className="text-ink">Entfernung:</strong> Bis 50 km bleibt der Preis gleich. Danach steigt er bis 200 und bis 400 km. Ab 400 km steigt er je Kilometer nur noch halb so stark.</p>
+            <p><strong className="text-ink">Haushalt:</strong> Bei einer Person ziehen wir 8 Prozent ab. Ab drei Personen kommen 10 Prozent dazu, ab fünf Personen 20 Prozent.</p>
+            <p><strong className="text-ink">Bundesland:</strong> Pauschale Faktoren von 6 Prozent Abschlag bis 8 Prozent Aufschlag. Sie sind Annahmen und gelten für das ganze Land, nicht für einzelne Städte.</p>
+            <p><strong className="text-ink">Beispiel:</strong> 75 m², 3 Zimmer, 2 Personen, Hessen: {priceFor(three, 50).range} bei 50 km und {priceFor(three, 200).range} bei 200 km.</p>
           </Block>
           <Block title="Berechnung mit Möbelliste">
             <p>Jedes Möbelstück und jeder Karton hat einen Wert für Volumen und Arbeitszeit. Daraus ergeben sich Fahrzeug, Teamgröße und Stunden. Etagen ohne Aufzug, enge Treppen, Altbau und lange Laufwege verlängern die Arbeitszeit.</p>
@@ -66,11 +66,11 @@ export default function SoRechnenWirPage() {
             <p>In diesen Fällen hilft eine Besichtigung vor Ort oder per Video. Alle Beträge sind auf 50 Euro gerundet.</p>
           </Block>
           <section>
-            <h2 className="mb-4 text-xl font-bold text-[#0D2137]">Fragen zur Methode</h2>
+            <h2 className="mb-4 text-xl font-bold text-ink">Fragen zur Methode</h2>
             <FaqAccordion items={METHODOLOGY_FAQS} />
           </section>
-          <div className="rounded-2xl p-6 text-center" style={{ backgroundColor: "#EBF6FD" }}>
-            <Link href="/rechner/" className="inline-flex rounded-full bg-[#FFCC00] px-8 py-3 font-bold text-[#0D2137]">Zum Umzugskosten-Rechner</Link>
+          <div className="rounded-2xl p-6 text-center bg-soft">
+            <Link href="/rechner/" className="inline-flex rounded-full bg-yellow px-8 py-3 font-bold text-ink transition-colors hover:bg-[#F2C200]">Zum Umzugskosten-Rechner</Link>
           </div>
         </div>
       </div>

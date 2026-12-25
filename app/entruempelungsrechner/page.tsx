@@ -51,24 +51,15 @@ export default function EntruempelungsRechnerPage() {
         <div className="mb-8">
           <Link
             href="/"
-            className="mb-3 inline-flex items-center gap-1 text-sm font-medium text-[#0088CC] hover:underline"
+            className="mb-3 inline-flex items-center gap-1 text-sm font-medium text-link hover:underline"
           >
             ← Startseite
           </Link>
-          <div
-            className="rounded-2xl p-6 text-center"
-            style={{ backgroundColor: "#0D2137" }}
-          >
-            <p
-              className="mb-1 text-xs font-bold uppercase tracking-wider"
-              style={{ color: "#FFCC00" }}
-            >
-              Interaktives Tool
-            </p>
-            <h1 className="text-2xl font-bold text-white sm:text-3xl">
+          <div>
+            <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
               Entrümpelungs-Rechner
             </h1>
-            <p className="mx-auto mt-2 max-w-lg text-sm text-white/70">
+            <p className="mt-3 leading-relaxed text-muted">
               Schätzen Sie die Kosten einer Entrümpelung, ob Container mieten
               oder Firma beauftragen. Unverbindlich und ohne Anmeldung.
             </p>
@@ -79,13 +70,12 @@ export default function EntruempelungsRechnerPage() {
         <TrackedTool tool="clearance"><EntruempelungsRechner /></TrackedTool>
 
         {/* Tipps + FAQ + CTA */}
-        <div className="mt-8 space-y-6">
+        <div className="mt-8 space-y-12">
           <div
-            className="rounded-2xl border p-4 text-sm"
-            style={{ borderColor: "#FF770040", backgroundColor: "#FFF3E8" }}
+            className="rounded-2xl p-4 text-sm bg-note"
           >
-            <strong className="text-[#0D2137]">Spartipp:</strong>{" "}
-            <span className="text-[#5A7A8A]">
+            <strong className="text-ink">Spartipp:</strong>{" "}
+            <span className="text-muted">
               Sortieren Sie vor der Entrümpelung selbst aus: Brauchbares
               verschenken (z.&nbsp;B. nebenan.de, Kleinanzeigen) oder
               zum Wertstoffhof bringen. So reduzieren Sie das Volumen und
@@ -95,13 +85,12 @@ export default function EntruempelungsRechnerPage() {
 
           {/* Anbieter-Empfehlung */}
           <div
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-            style={{ borderLeft: "4px solid #0088CC" }}
+            className="border-t border-line pt-8"
           >
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">
+            <h2 className="mb-3 text-lg font-bold text-ink">
               Anbieter für Haushaltsauflösungen
             </h2>
-            <p className="text-sm text-[#5A7A8A] leading-relaxed">
+            <p className="text-sm text-muted leading-relaxed">
               Anzeige, Raum Baden-Württemberg:{" "}
               <a
                 href="https://www.fritsch-haushaltsaufloesung.de/"
@@ -109,7 +98,7 @@ export default function EntruempelungsRechnerPage() {
                 data-umami-event-partner="fritsch"
                 target="_blank"
                 rel="noopener noreferrer sponsored"
-                className="font-medium text-[#0088CC] hover:underline"
+                className="font-medium text-link hover:underline"
               >
                 Haushaltsauflösung Peter Fritsch
               </a>
@@ -118,8 +107,8 @@ export default function EntruempelungsRechnerPage() {
           </div>
 
           {/* FAQ */}
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-            <h2 className="mb-4 text-lg font-bold text-[#0D2137]">
+          <div className="border-t border-line pt-8">
+            <h2 className="mb-4 text-lg font-bold text-ink">
               Häufige Fragen
             </h2>
             <FaqAccordion items={ENTRUEMPELUNG_RECHNER_FAQS} />
@@ -127,16 +116,14 @@ export default function EntruempelungsRechnerPage() {
 
           {/* CTA */}
           <div
-            className="rounded-2xl p-6 text-center"
-            style={{ backgroundColor: "#EBF6FD" }}
+            className="rounded-2xl p-6 text-center bg-soft"
           >
-            <p className="mb-4 font-bold text-[#0D2137]">
+            <p className="mb-4 font-bold text-ink">
               Entrümpelung erledigt? Jetzt den Umzug planen!
             </p>
             <Link
               href="/rechner/"
-              className="inline-flex items-center justify-center rounded-full px-8 py-3 font-bold text-[#0D2137] transition-transform hover:scale-105"
-              style={{ backgroundColor: "#FFCC00" }}
+              className="inline-flex items-center justify-center rounded-full px-8 py-3 font-bold text-ink transition-colors bg-yellow hover:bg-[#F2C200]"
             >
               Zum Umzugskosten-Rechner →
             </Link>

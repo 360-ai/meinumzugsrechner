@@ -30,14 +30,14 @@ export default function VergleichPage() {
       <JsonLd id="ld-vergleich" data={webPageOnlySchema({ path: "/vergleich/", title: PAGE_TITLE, description: PAGE_DESC })} />
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-[#0D2137] sm:text-4xl">
+        <h1 className="text-3xl font-bold text-ink sm:text-4xl">
           Selbst umziehen oder Profis beauftragen?
         </h1>
-        <p className="mt-3 leading-relaxed text-[#5A7A8A]">
+        <p className="mt-3 leading-relaxed text-muted">
           Vergleichen Sie Ihre geplanten Selbstumzugskosten mit einem konkreten Firmenangebot. Berücksichtigen Sie denselben Leistungsumfang und alle Fahrt- und Miettage.
         </p>
       </div>
-      <Suspense fallback={<p className="py-12 text-center text-[#5A7A8A]">Lädt…</p>}>
+      <Suspense fallback={<p className="py-12 text-center text-muted">Lädt…</p>}>
         <TrackedTool tool="compare"><VergleichClient /></TrackedTool>
       </Suspense>
     </div>

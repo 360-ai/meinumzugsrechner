@@ -76,53 +76,53 @@ export default function StandortVorbereitungPage() {
         description: "Standort-Vorbereitung und Team-Verpflegung am Umzugstag: alle operativen Schritte.",
       }}
     >
-      <div className="space-y-6">
+      <div className="space-y-10">
 
         {/* Section 1: Letzte operative Schritte */}
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-          <h2 className="mb-1 font-bold text-[#0D2137]">Letzte operative Schritte</h2>
-          <p className="mb-4 text-xs text-[#5A7A8A]">
+        <div className="rounded-2xl border border-line bg-white p-6">
+          <h2 className="mb-1 font-bold text-ink">Letzte operative Schritte</h2>
+          <p className="mb-4 text-xs text-muted">
             Die Vorbereitung beider Standorte ist ein oft unterschätzter Faktor.
             Freie Zufahrt und koordinierte Abläufe sparen Zeit und damit Kosten.
           </p>
           <ul className="space-y-3">
             <li>
               <label className="flex items-start gap-3 cursor-pointer">
-                <input type="checkbox" className="mt-0.5 flex-shrink-0" style={{ accentColor: "#FF7700" }} />
-                <span className="text-sm text-[#5A7A8A]"><strong className="text-[#0D2137]">Bereitstellung:</strong> Werkzeug, Erste-Hilfe-Sets und wichtige Dokumente separiert bereitstellen, damit diese nicht versehentlich verladen werden.</span>
+                <input type="checkbox" className="mt-0.5 flex-shrink-0 accent-link" />
+                <span className="text-sm text-muted"><strong className="text-ink">Bereitstellung:</strong> Werkzeug, Erste-Hilfe-Sets und wichtige Dokumente separiert bereitstellen, damit diese nicht versehentlich verladen werden.</span>
               </label>
             </li>
             <li>
               <label className="flex items-start gap-3 cursor-pointer">
-                <input type="checkbox" className="mt-0.5 flex-shrink-0" style={{ accentColor: "#FF7700" }} />
-                <span className="text-sm text-[#5A7A8A]"><strong className="text-[#0D2137]">Transportsicherung:</strong> Trommeln von Waschmaschinen arretieren und IT-Komponenten (Smart Home Zentralen etc.) sichern.</span>
+                <input type="checkbox" className="mt-0.5 flex-shrink-0 accent-link" />
+                <span className="text-sm text-muted"><strong className="text-ink">Transportsicherung:</strong> Trommeln von Waschmaschinen arretieren und IT-Komponenten (Smart Home Zentralen etc.) sichern.</span>
               </label>
             </li>
             <li>
               <label className="flex items-start gap-3 cursor-pointer">
-                <input type="checkbox" className="mt-0.5 flex-shrink-0" style={{ accentColor: "#FF7700" }} />
-                <span className="text-sm text-[#5A7A8A]"><strong className="text-[#0D2137]">Zugangsmanagement:</strong> Freie Anfahrtswege und Parkflächen direkt am Eingang sicherstellen. Nachbarschaft rechtzeitig über kurzzeitige Beeinträchtigungen informieren.</span>
+                <input type="checkbox" className="mt-0.5 flex-shrink-0 accent-link" />
+                <span className="text-sm text-muted"><strong className="text-ink">Zugangsmanagement:</strong> Freie Anfahrtswege und Parkflächen direkt am Eingang sicherstellen. Nachbarschaft rechtzeitig über kurzzeitige Beeinträchtigungen informieren.</span>
               </label>
             </li>
             <li>
               <label className="flex items-start gap-3 cursor-pointer">
-                <input type="checkbox" className="mt-0.5 flex-shrink-0" style={{ accentColor: "#FF7700" }} />
-                <span className="text-sm text-[#5A7A8A]"><strong className="text-[#0D2137]">Halteverbotszone:</strong> Beim zuständigen Ordnungsamt beantragen (mindestens 2 Wochen vorher). Mit Dienstleister meist 80 bis 200 € je Adresse.</span>
+                <input type="checkbox" className="mt-0.5 flex-shrink-0 accent-link" />
+                <span className="text-sm text-muted"><strong className="text-ink">Halteverbotszone:</strong> Beim zuständigen Ordnungsamt beantragen (mindestens 2 Wochen vorher). Mit Dienstleister meist 80 bis 200 € je Adresse.</span>
               </label>
             </li>
             <li>
               <label className="flex items-start gap-3 cursor-pointer">
-                <input type="checkbox" className="mt-0.5 flex-shrink-0" style={{ accentColor: "#FF7700" }} />
-                <span className="text-sm text-[#5A7A8A]"><strong className="text-[#0D2137]">Aufzug:</strong> Nutzungszeiten mit der Hausverwaltung abstimmen und ggf. reservieren.</span>
+                <input type="checkbox" className="mt-0.5 flex-shrink-0 accent-link" />
+                <span className="text-sm text-muted"><strong className="text-ink">Aufzug:</strong> Nutzungszeiten mit der Hausverwaltung abstimmen und ggf. reservieren.</span>
               </label>
             </li>
           </ul>
         </div>
 
         {/* Section 2: Hospitality */}
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-          <h2 className="mb-1 font-bold text-[#0D2137]">Verpflegung für Helfer</h2>
-          <p className="mb-4 text-xs text-[#5A7A8A]">
+        <div className="rounded-2xl border border-line bg-white p-6">
+          <h2 className="mb-1 font-bold text-ink">Verpflegung für Helfer</h2>
+          <p className="mb-4 text-xs text-muted">
             Ein motiviertes Team arbeitet effizienter. Sorgen Sie für angemessene
             Verpflegung. Das zahlt sich aus.
           </p>
@@ -130,51 +130,51 @@ export default function StandortVorbereitungPage() {
           <div className="space-y-5">
             {/* Sub-group: Getränke */}
             <div>
-              <h3 className="mb-2 text-sm font-semibold text-[#0D2137]">Getränke</h3>
+              <h3 className="mb-2 text-sm font-semibold text-ink">Getränke</h3>
               <ul className="space-y-3">
                 <li>
                   <label className="flex items-start gap-3 cursor-pointer">
-                    <input type="checkbox" className="mt-0.5 flex-shrink-0" style={{ accentColor: "#FF7700" }} />
-                    <span className="text-sm text-[#5A7A8A]">Ausreichend Wasser (mind. 0,5 l/h pro Person bei körperlicher Arbeit)</span>
+                    <input type="checkbox" className="mt-0.5 flex-shrink-0 accent-link" />
+                    <span className="text-sm text-muted">Ausreichend Wasser (mind. 0,5 l/h pro Person bei körperlicher Arbeit)</span>
                   </label>
                 </li>
                 <li>
                   <label className="flex items-start gap-3 cursor-pointer">
-                    <input type="checkbox" className="mt-0.5 flex-shrink-0" style={{ accentColor: "#FF7700" }} />
-                    <span className="text-sm text-[#5A7A8A]">Säfte, Kaffee und Tee bereitstellen</span>
+                    <input type="checkbox" className="mt-0.5 flex-shrink-0 accent-link" />
+                    <span className="text-sm text-muted">Säfte, Kaffee und Tee bereitstellen</span>
                   </label>
                 </li>
                 <li>
                   <label className="flex items-start gap-3 cursor-pointer">
-                    <input type="checkbox" className="mt-0.5 flex-shrink-0" style={{ accentColor: "#FF7700" }} />
-                    <span className="text-sm text-[#5A7A8A]">Alkohol erst nach Abschluss aller Arbeiten als &bdquo;Feierabendbier&ldquo;</span>
+                    <input type="checkbox" className="mt-0.5 flex-shrink-0 accent-link" />
+                    <span className="text-sm text-muted">Alkohol erst nach Abschluss aller Arbeiten als &bdquo;Feierabendbier&ldquo;</span>
                   </label>
                 </li>
               </ul>
             </div>
 
-            <div className="border-t border-slate-100" />
+            <div className="border-t border-line" />
 
             {/* Sub-group: Verpflegung */}
             <div>
-              <h3 className="mb-2 text-sm font-semibold text-[#0D2137]">Verpflegung</h3>
+              <h3 className="mb-2 text-sm font-semibold text-ink">Verpflegung</h3>
               <ul className="space-y-3">
                 <li>
                   <label className="flex items-start gap-3 cursor-pointer">
-                    <input type="checkbox" className="mt-0.5 flex-shrink-0" style={{ accentColor: "#FF7700" }} />
-                    <span className="text-sm text-[#5A7A8A]">Unkomplizierte Speisen: Suppen, frische Salate oder belegte Vollkornbrötchen</span>
+                    <input type="checkbox" className="mt-0.5 flex-shrink-0 accent-link" />
+                    <span className="text-sm text-muted">Unkomplizierte Speisen: Suppen, frische Salate oder belegte Vollkornbrötchen</span>
                   </label>
                 </li>
                 <li>
                   <label className="flex items-start gap-3 cursor-pointer">
-                    <input type="checkbox" className="mt-0.5 flex-shrink-0" style={{ accentColor: "#FF7700" }} />
-                    <span className="text-sm text-[#5A7A8A]">Mehrweggeschirr oder kompostierbare Alternativen nutzen</span>
+                    <input type="checkbox" className="mt-0.5 flex-shrink-0 accent-link" />
+                    <span className="text-sm text-muted">Mehrweggeschirr oder kompostierbare Alternativen nutzen</span>
                   </label>
                 </li>
                 <li>
                   <label className="flex items-start gap-3 cursor-pointer">
-                    <input type="checkbox" className="mt-0.5 flex-shrink-0" style={{ accentColor: "#FF7700" }} />
-                    <span className="text-sm text-[#5A7A8A]">
+                    <input type="checkbox" className="mt-0.5 flex-shrink-0 accent-link" />
+                    <span className="text-sm text-muted">
                       Falls Küche bereits abgebaut: lokale Anbieter koordinieren
                       (Pizza, Catering)
                     </span>
@@ -186,9 +186,9 @@ export default function StandortVorbereitungPage() {
         </div>
 
         {/* Section 3: Zeitplan */}
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-          <h2 className="mb-1 font-bold text-[#0D2137]">Zeitplan für den Umzugstag</h2>
-          <p className="mb-4 text-xs text-[#5A7A8A]">
+        <div className="rounded-2xl border border-line bg-white p-6">
+          <h2 className="mb-1 font-bold text-ink">Zeitplan für den Umzugstag</h2>
+          <p className="mb-4 text-xs text-muted">
             Ein grober Zeitplan hilft allen Beteiligten, Erwartungen zu managen und
             Pausen einzuplanen:
           </p>
@@ -202,8 +202,8 @@ export default function StandortVorbereitungPage() {
               { time: "~18:00 Uhr", text: "Abschluss, Übergabe alter Wohnung, gemeinsames Abendessen" },
             ].map((item) => (
               <div key={item.time} className="flex items-start gap-3">
-                <span className="flex-shrink-0 rounded-full px-2 py-0.5 text-xs font-bold text-white" style={{ backgroundColor: "#FF7700" }}>{item.time}</span>
-                <span className="text-sm text-[#5A7A8A]">{item.text}</span>
+                <span className="flex-shrink-0 rounded-full px-2 py-0.5 text-xs font-bold text-white bg-link">{item.time}</span>
+                <span className="text-sm text-muted">{item.text}</span>
               </div>
             ))}
           </div>

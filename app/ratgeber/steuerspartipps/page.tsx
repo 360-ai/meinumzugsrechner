@@ -63,13 +63,12 @@ export default function SteuerspartippsPage() {
         description: PAGE_DESC,
       }}
     >
-      <div className="space-y-6">
+      <div className="space-y-10">
         <div
-          className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-          style={{ borderLeft: "4px solid #0088CC" }}
+          className="border-t border-line pt-8"
         >
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Worum es bei Umzugskosten steuerlich geht</h2>
-          <p className="text-sm leading-relaxed text-[#5A7A8A]">
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Worum es bei Umzugskosten steuerlich geht</h2>
+          <p className="leading-relaxed text-muted">
             Rund um den Umzug tauchen steuerlich meist zwei Fragen auf: Erstens, ob bei einem
             privaten Umzug die Rechnung eines Dienstleisters nach §35a EStG begünstigt sein kann.
             Zweitens, ob ein beruflich veranlasster Umzug als Werbungskosten anzusetzen ist. Diese
@@ -78,34 +77,33 @@ export default function SteuerspartippsPage() {
         </div>
 
         <div
-          className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-          style={{ borderLeft: "4px solid #0088CC" }}
+          className="border-t border-line pt-8"
         >
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Private Umzüge: der typische Anknüpfungspunkt</h2>
-          <p className="mb-4 text-sm leading-relaxed text-[#5A7A8A]">
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Private Umzüge: der typische Anknüpfungspunkt</h2>
+          <p className="mb-4 leading-relaxed text-muted">
             Bei privaten Umzügen geht es oft nicht um Werbungskosten, sondern um eine mögliche
             Steuerermäßigung für haushaltsnahe Dienstleistungen. Praktisch relevant ist dabei vor
             allem der Arbeitslohn eines beauftragten Unternehmens.
           </p>
           <ul className="space-y-3">
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-link" />
               <span>
-                <strong className="text-[#0D2137]">§35a EStG:</strong> 20 Prozent der begünstigten
+                <strong className="text-ink">§35a EStG:</strong> 20 Prozent der begünstigten
                 Aufwendungen, höchstens 4.000 Euro pro Jahr.
               </span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-link" />
               <span>
-                <strong className="text-[#0D2137]">Nachweis:</strong> Rechnung und Zahlung aufs
+                <strong className="text-ink">Nachweis:</strong> Rechnung und Zahlung aufs
                 Konto des Leistungserbringers sind der sichere Standard.
               </span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0088CC]" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-link" />
               <span>
-                <strong className="text-[#0D2137]">Wichtig für die Praxis:</strong> Nicht jede
+                <strong className="text-ink">Wichtig für die Praxis:</strong> Nicht jede
                 Rechnungsposition ist automatisch gleich begünstigt; relevant sind typischerweise
                 die Arbeitskosten.
               </span>
@@ -114,42 +112,41 @@ export default function SteuerspartippsPage() {
         </div>
 
         <div
-          className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-          style={{ borderLeft: "4px solid #0088CC" }}
+          className="border-t border-line pt-8"
         >
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Beruflich veranlasster Umzug</h2>
-          <p className="mb-4 text-sm leading-relaxed text-[#5A7A8A]">
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Beruflich veranlasster Umzug</h2>
+          <p className="mb-4 leading-relaxed text-muted">
             Wenn der Wohnungswechsel beruflich veranlasst ist, sprechen die amtlichen
             Lohnsteuer-Hinweise von Werbungskosten. Für die Höhe wird dort typischerweise auf die
             umzugskostenrechtlichen Beträge nach BUKG und AUV verwiesen.
           </p>
           <div className="space-y-3">
             <div className="flex items-start gap-3">
-              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: "#FF7700" }}>
+              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white bg-link">
                 1
               </div>
-              <span className="text-sm text-[#5A7A8A]">
-                <strong className="text-[#0D2137]">Amtliche Richtung:</strong> Beruflich veranlasste
+              <span className="leading-relaxed text-muted">
+                <strong className="text-ink">Amtliche Richtung:</strong> Beruflich veranlasste
                 Umzugskosten können Werbungskosten sein.
               </span>
             </div>
             <div className="flex items-start gap-3">
-              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: "#FF7700" }}>
+              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white bg-link">
                 2
               </div>
-              <span className="text-sm text-[#5A7A8A]">
-                <strong className="text-[#0D2137]">Pauschbeträge aus dem amtlichen Material:</strong>{" "}
+              <span className="leading-relaxed text-muted">
+                <strong className="text-ink">Pauschbeträge aus dem amtlichen Material:</strong>{" "}
                 964 Euro für den Berechtigten, 643 Euro je weitere Person und 193 Euro in den dort
                 beschriebenen Sonderfällen; die genannten Werte gelten laut BMF-Unterlage für Umzüge
                 ab dem 1. März 2024.
               </span>
             </div>
             <div className="flex items-start gap-3">
-              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: "#FF7700" }}>
+              <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white bg-link">
                 3
               </div>
-              <span className="text-sm text-[#5A7A8A]">
-                <strong className="text-[#0D2137]">Einzelfall bleibt wichtig:</strong> Welche Kosten
+              <span className="leading-relaxed text-muted">
+                <strong className="text-ink">Einzelfall bleibt wichtig:</strong> Welche Kosten
                 zusätzlich ansetzbar sind, hängt von Anlass und Nachweisen ab.
               </span>
             </div>
@@ -157,31 +154,30 @@ export default function SteuerspartippsPage() {
         </div>
 
         <div
-          className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-          style={{ borderLeft: "4px solid #0088CC" }}
+          className="border-t border-line pt-8"
         >
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Praktische Vorbereitung für die Steuer</h2>
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Praktische Vorbereitung für die Steuer</h2>
           <ul className="space-y-3">
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#FFCC00]" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-link" />
               <span>Rechnungen vollständig aufbewahren und Zahlungen nachvollziehbar dokumentieren.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#FFCC00]" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-link" />
               <span>Bei Firmenrechnungen den Arbeitsanteil möglichst getrennt ausweisen lassen.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#FFCC00]" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-link" />
               <span>Bei beruflichen Gründen den Anlass mit passenden Unterlagen greifbar halten.</span>
             </li>
-            <li className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-              <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#FFCC00]" />
+            <li className="flex items-start gap-3 leading-relaxed text-muted">
+              <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-link" />
               <span>Bei Unsicherheit lieber einmal fachlich prüfen lassen als zu viel anzunehmen.</span>
             </li>
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-800">
+        <div className="rounded-2xl bg-note p-5 text-sm text-ink">
           <p className="mb-3">Quelle zu Arbeitskosten, Höchstgrenze und Zahlungsweg: <a href="https://www.gesetze-im-internet.de/estg/__35a.html" className="underline">§ 35a EStG</a>, geprüft am 15.10.2026.</p><strong>Hinweis:</strong> Diese Seite bietet nur eine allgemeine Orientierung. Für Ihren
           konkreten Fall können steuerliche Details anders zu bewerten sein. Maßgeblich sind die
           jeweils aktuellen amtlichen Regelungen und Ihre individuelle Situation.

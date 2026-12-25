@@ -1,3 +1,4 @@
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { GuideLayout } from "@/components/GuideLayout";
 import { JsonLd } from "@/components/JsonLd";
 import type { GuideSection } from "@/lib/generateGuidePdf";
@@ -102,19 +103,19 @@ export default function HaustiereRatgeberPage() {
         description: PAGE_DESC,
       }}
     >
-      <div className="space-y-6">
+      <div className="space-y-10">
 
         {/* Intro */}
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Warum Haustiere beim Umzug besondere Aufmerksamkeit brauchen</h2>
-          <p className="text-sm text-[#5A7A8A] leading-relaxed">
+        <div className="border-t border-line pt-8">
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Warum Haustiere beim Umzug besondere Aufmerksamkeit brauchen</h2>
+          <p className="leading-relaxed text-muted">
             Für Menschen ist ein Umzug eine bewusste Entscheidung. Für Haustiere ist er schlicht ein unerwarteter Einbruch in ihr vertrautes Revier. Katzen sind territorial und reagieren auf Veränderungen oft körperlich. Hunde orientieren sich an ihren Bezugspersonen, aber auch sie brauchen Zeit. Wer das versteht und den Umzug für sein Tier mitdenkt, spart sich unruhige erste Wochen und dem Tier echten Stress.
           </p>
         </div>
 
         {/* Section 1: Vorbereitung */}
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">2 bis 4 Wochen vorher: Die Grundlage legen</h2>
+        <div className="border-t border-line pt-8">
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">2 bis 4 Wochen vorher: Die Grundlage legen</h2>
           <ul className="space-y-3">
             {[
               { label: "Transportbox vertraut machen", text: "Box offen in der Wohnung aufstellen, Lieblingsdecke hineinlegen. Das Tier soll sie als normalen Gegenstand kennenlernen, nicht erst am Umzugstag." },
@@ -122,17 +123,17 @@ export default function HaustiereRatgeberPage() {
               { label: "Tierarzt aufsuchen", text: "Impfpass prüfen, Microchip kontrollieren lassen, Adresse aktualisieren. Bei angstanfälligen Tieren lohnt sich das Gespräch über Beruhigungsmittel für den Umzugstag." },
               { label: "Neue Umgebung vorbereiten", text: "Falls möglich, Tier vorab in die neue Wohnung mitnehmen. Vertrauter Geruch und erste Erkundung reduzieren den Schock am eigentlichen Umzugstag." },
             ].map((item) => (
-              <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-                <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-                <span><strong className="text-[#0D2137]">{item.label}:</strong> {item.text}</span>
+              <li key={item.label} className="flex items-start gap-3 leading-relaxed text-muted">
+                <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+                <span><strong className="text-ink">{item.label}:</strong> {item.text}</span>
               </li>
             ))}
           </ul>
         </div>
 
         {/* Section 2: Umzugstag */}
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Am Umzugstag</h2>
+        <div className="border-t border-line pt-8">
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Am Umzugstag</h2>
           <ul className="space-y-3">
             {[
               { label: "Eigenen Raum einrichten", text: "Einen Raum frühzeitig abschließen, der vom Trubel abgeschirmt ist. Dort hinein: Wasser, Futter, Transportbox, Lieblingsdecke und Spielzeug." },
@@ -140,9 +141,9 @@ export default function HaustiereRatgeberPage() {
               { label: "Temperatur im Fahrzeug prüfen", text: "Niemals Tiere in einem heißen, geschlossenen Auto lassen. Frischluftzufuhr sicherstellen, auch im Winter keine Heizungsluft direkt auf die Box blasen." },
               { label: "Alternative: Tierpension oder Freunde", text: "Wer einen besonders stressempfindlichen Vierbeiner hat, kann ihn für den Umzugstag in vertrauter Umgebung unterbringen. Das ist keine Lösung zweiter Wahl, sondern oft die beste." },
             ].map((item) => (
-              <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-                <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-                <span><strong className="text-[#0D2137]">{item.label}:</strong> {item.text}</span>
+              <li key={item.label} className="flex items-start gap-3 leading-relaxed text-muted">
+                <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+                <span><strong className="text-ink">{item.label}:</strong> {item.text}</span>
               </li>
             ))}
           </ul>
@@ -150,8 +151,8 @@ export default function HaustiereRatgeberPage() {
 
         {/* Section 3: Katzen / Hunde nebeneinander */}
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Katzen: mehr Zeit einplanen</h2>
+          <div className="border-t border-line pt-8">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Katzen: mehr Zeit einplanen</h2>
             <ul className="space-y-3">
               {[
                 { label: "Zunächst ein Zimmer", text: "Kleine Bereiche geben Sicherheit. Erst nach 1 bis 2 Tagen schrittweise erweitern." },
@@ -159,16 +160,16 @@ export default function HaustiereRatgeberPage() {
                 { label: "Bekannte Möbel zuerst", text: "Kratzbäume und Schlafplätze an ähnlichen Positionen aufstellen wie vorher." },
                 { label: "Stress-Signale beobachten", text: "Verstecken, Futterverweigerung oder übermäßiges Miauen legen sich meist nach wenigen Tagen." },
               ].map((item) => (
-                <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-                  <span><strong className="text-[#0D2137]">{item.label}:</strong> {item.text}</span>
+                <li key={item.label} className="flex items-start gap-3 leading-relaxed text-muted">
+                  <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+                  <span><strong className="text-ink">{item.label}:</strong> {item.text}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Hunde: Bewegung hilft</h2>
+          <div className="border-t border-line pt-8">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Hunde: Bewegung hilft</h2>
             <ul className="space-y-3">
               {[
                 { label: "Spaziergänge von Anfang an", text: "Bereits am ersten Tag mehrfach Gassi gehen. Hunde erschließen neue Reviere über Geruch und Bewegung." },
@@ -176,9 +177,9 @@ export default function HaustiereRatgeberPage() {
                 { label: "Schlafplatz als erstes aufbauen", text: "Das eigene Körbchen ist der Anker und sollte als erstes Möbelstück stehen." },
                 { label: "Anhänglichkeit ist normal", text: "Unruhe und mehr Körpernähe in den ersten Wochen sind typisch. Hält es über zwei Wochen an: Tierarzt." },
               ].map((item) => (
-                <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-                  <span><strong className="text-[#0D2137]">{item.label}:</strong> {item.text}</span>
+                <li key={item.label} className="flex items-start gap-3 leading-relaxed text-muted">
+                  <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+                  <span><strong className="text-ink">{item.label}:</strong> {item.text}</span>
                 </li>
               ))}
             </ul>
@@ -186,8 +187,8 @@ export default function HaustiereRatgeberPage() {
         </div>
 
         {/* Section 4: Kleintiere & Aquarien */}
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Kleintiere, Vögel & Aquarien</h2>
+        <div className="border-t border-line pt-8">
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Kleintiere, Vögel & Aquarien</h2>
           <ul className="space-y-3">
             {[
               { label: "Im eigenen Behälter transportieren", text: "Hamster, Kaninchen, Vögel und Reptilien bleiben in ihrer gewohnten Unterkunft. Abdecken schützt vor Reizüberflutung." },
@@ -195,17 +196,17 @@ export default function HaustiereRatgeberPage() {
               { label: "Temperaturschwankungen vermeiden", text: "Styroporboxen oder Fischtransportbeutel mit Sauerstoff nutzen. Mehr als 2 bis 3 Grad Abweichung sind für viele Fischarten kritisch." },
               { label: "Filterbiologie erhalten", text: "Das Filterwasser nicht komplett austauschen. Die eingesessenen Bakterienkulturen sind entscheidend für das biologische Gleichgewicht." },
             ].map((item) => (
-              <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-                <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-                <span><strong className="text-[#0D2137]">{item.label}:</strong> {item.text}</span>
+              <li key={item.label} className="flex items-start gap-3 leading-relaxed text-muted">
+                <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+                <span><strong className="text-ink">{item.label}:</strong> {item.text}</span>
               </li>
             ))}
           </ul>
         </div>
 
         {/* Section 5: Nach dem Umzug */}
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-          <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Nach dem Umzug: Geduld ist der Schlüssel</h2>
+        <div className="border-t border-line pt-8">
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Nach dem Umzug: Geduld ist der Schlüssel</h2>
           <ul className="space-y-3">
             {[
               { label: "Routinen sofort wiederaufnehmen", text: "Gleiche Fütterungszeiten, gleiche Spielzeiten. Vorhersehbare Abläufe sind für Tiere beruhigender als jede neue Einrichtung." },
@@ -213,17 +214,17 @@ export default function HaustiereRatgeberPage() {
               { label: "Altbekannte Gegenstände nicht sofort waschen", text: "Decken und Körbchen riechen nach Zuhause. Vertraute Gerüche helfen mehr als eine schnell aufgeräumte Wohnung." },
               { label: "Neuen Tierarzt frühzeitig suchen", text: "Neue Adresse beim Tierarzt melden und einen Arzt in der Nähe recherchieren, am besten bevor man ihn dringend braucht." },
             ].map((item) => (
-              <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-                <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#0088CC] flex-shrink-0" />
-                <span><strong className="text-[#0D2137]">{item.label}:</strong> {item.text}</span>
+              <li key={item.label} className="flex items-start gap-3 leading-relaxed text-muted">
+                <span className="mt-2.5 h-1.5 w-1.5 rounded-full bg-link flex-shrink-0" />
+                <span><strong className="text-ink">{item.label}:</strong> {item.text}</span>
               </li>
             ))}
           </ul>
         </div>
 
         {/* Schnellübersicht */}
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-          <h2 className="mb-4 text-lg font-bold text-[#0D2137]">Schnellübersicht: Die 5 wichtigsten Punkte</h2>
+        <div className="border-t border-line pt-8">
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Schnellübersicht: Die 5 wichtigsten Punkte</h2>
           <div className="space-y-3">
             {[
               "Transportbox 2 bis 4 Wochen vorher im Alltag einsetzen",
@@ -233,8 +234,8 @@ export default function HaustiereRatgeberPage() {
               "Verhaltensänderungen über 2 Wochen hinaus: Tierarzt aufsuchen",
             ].map((text, i) => (
               <div key={i} className="flex gap-3 items-start">
-                <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ backgroundColor: "#FF7700" }}>{i + 1}</div>
-                <span className="text-sm text-[#5A7A8A]">{text}</span>
+                <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white bg-link">{i + 1}</div>
+                <span className="leading-relaxed text-muted">{text}</span>
               </div>
             ))}
           </div>
@@ -242,24 +243,12 @@ export default function HaustiereRatgeberPage() {
 
         {/* FAQ */}
         <section>
-          <h2 className="mb-4 text-xl font-bold text-[#0D2137]">Häufige Fragen</h2>
-          <div className="space-y-3">
-            {HAUSTIERE_FAQS.map((faq) => (
-              <details key={faq.question} className="group rounded-2xl border border-slate-100 bg-white shadow-sm">
-                <summary className="flex cursor-pointer items-center justify-between px-5 py-4 text-sm font-semibold text-[#0D2137] list-none">
-                  {faq.question}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-4 w-4 flex-shrink-0 text-[#0088CC] transition-transform group-open:rotate-180">
-                    <path d="M6 9l6 6 6-6" />
-                  </svg>
-                </summary>
-                <p className="px-5 pb-4 text-sm leading-relaxed text-[#5A7A8A]">{faq.answer}</p>
-              </details>
-            ))}
-          </div>
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Häufige Fragen</h2>
+          <FaqAccordion items={HAUSTIERE_FAQS} />
         </section>
 
         {/* CTA */}
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-800">
+        <div className="rounded-2xl bg-note p-5 text-sm text-ink">
           <strong>Umzug mit Haustier planen?</strong> Nutzen Sie unseren{" "}
           <a href="/rechner/" className="underline font-medium">kostenlosen Kostenrechner</a>, um einen realistischen Preisrahmen für Ihren Umzug zu ermitteln, damit Sie wissen, womit Sie rechnen müssen, bevor Sie Angebote einholen.
         </div>

@@ -8,12 +8,24 @@
   --accent-yellow: #FFCC00;
   --bg-soft: #EBF6FD;
   --text: #0D2137;
-  --text-muted: #5A7A8A;
+  --text-muted: #4A6572;
 }
 
 body {
   color: var(--text);
   background: #fff;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Preise untereinander ausrichten. */
+table,
+dl {
+  font-variant-numeric: tabular-nums;
 }
 
 @layer utilities {

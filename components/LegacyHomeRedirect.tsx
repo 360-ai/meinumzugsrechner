@@ -13,7 +13,7 @@ export function LegacyHomeRedirect() {
   return (
     <div className="mx-auto max-w-md px-4 py-16 text-center">
       <p className="text-muted">Weiterleitung zur Startseite…</p>
-      <Link href="/" className="mt-4 inline-block font-medium text-primary underline hover:no-underline">
+      <Link href="/" className="mt-4 inline-block font-medium text-ink underline hover:no-underline">
         Zur Startseite
       </Link>
     </div>

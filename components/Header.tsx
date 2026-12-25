@@ -82,7 +82,7 @@ function DesktopNavLink({ entry }: { entry: NavEntry }) {
   return (
     <Link
       href={entry.href}
-      className="hidden lg:inline-flex font-medium text-[var(--text-muted)] hover:text-primary transition-colors px-2 py-1.5"
+      className="hidden lg:inline-flex font-medium text-[var(--text-muted)] hover:text-ink transition-colors px-2 py-1.5"
     >
       {entry.label}
     </Link>
@@ -99,7 +99,7 @@ function DesktopNavDropdown({ entry }: { entry: NavEntry }) {
     <div className="relative group hidden lg:block">
       <Link
         href={entry.href}
-        className="font-medium text-[var(--text-muted)] hover:text-primary transition-colors px-2 py-1.5 inline-flex items-center gap-0.5"
+        className="font-medium text-[var(--text-muted)] hover:text-ink transition-colors px-2 py-1.5 inline-flex items-center gap-0.5"
       >
         {entry.label}
         <svg
@@ -121,17 +121,17 @@ function DesktopNavDropdown({ entry }: { entry: NavEntry }) {
         onClick={() => (document.activeElement as HTMLElement | null)?.blur()}
       >
         {hasGroups ? (
-          <div className="flex rounded-xl border border-slate-100 bg-white shadow-lg max-h-[min(70vh,600px)] overflow-y-auto">
+          <div className="flex rounded-xl border border-line bg-white shadow-lg max-h-[min(70vh,600px)] overflow-y-auto">
             {entry.groups!.map((group) => (
               <div key={group.label} className="min-w-[220px] py-2">
-                <p className="px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#5A7A8A]">
+                <p className="px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-muted">
                   {group.label}
                 </p>
                 {group.items.map((item) => (
                   <Link
                     key={item.href + item.label}
                     href={item.href}
-                    className="block px-4 py-2 text-sm text-[#0D2137] hover:bg-[#EBF6FD] hover:text-[#0088CC]"
+                    className="block px-4 py-2 text-sm text-ink hover:bg-soft hover:text-link"
                   >
                     {item.label}
                   </Link>
@@ -140,12 +140,12 @@ function DesktopNavDropdown({ entry }: { entry: NavEntry }) {
             ))}
           </div>
         ) : (
-          <div className="rounded-xl border border-slate-100 bg-white py-2 shadow-lg min-w-[220px] max-h-[min(70vh,600px)] overflow-y-auto">
+          <div className="rounded-xl border border-line bg-white py-2 shadow-lg min-w-[220px] max-h-[min(70vh,600px)] overflow-y-auto">
             {entry.items.map((item) => (
               <Link
                 key={item.href + item.label}
                 href={item.href}
-                className="block px-4 py-2 text-sm text-[#0D2137] hover:bg-[#EBF6FD] hover:text-[#0088CC]"
+                className="block px-4 py-2 text-sm text-ink hover:bg-soft hover:text-link"
               >
                 {item.label}
               </Link>
@@ -161,7 +161,7 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="relative sticky top-0 z-50 border-b-2 border-primary bg-white/95 backdrop-blur-sm">
+    <header className="relative sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
         <Link href="/" className="flex items-center gap-2 min-w-0">
           <Image
@@ -171,10 +171,10 @@ export function Header() {
             height={44}
             className="flex-shrink-0 object-contain"
           />
-          <span className="text-base sm:text-lg font-bold leading-none">
-            <span style={{ color: "#0088CC" }}>mein</span>
-            <span style={{ color: "#FF7700" }}>umzugsrechner</span>
-            <span style={{ color: "#0088CC" }}>.de</span>
+          <span className="font-logo text-base sm:text-lg font-bold leading-none">
+            <span style={{ color: "#0076B3" }}>mein</span>
+            <span style={{ color: "#0076B3" }}>umzugsrechner</span>
+            <span style={{ color: "#0076B3" }}>.de</span>
           </span>
         </Link>
 
@@ -184,17 +184,17 @@ export function Header() {
           ))}
           <Link
             href="/rechner/"
-            className="hidden lg:inline-flex touch-target items-center justify-center whitespace-nowrap rounded-full bg-accent px-5 py-2 text-sm font-bold text-white hover:opacity-90 transition-opacity ml-2"
+            className="hidden lg:inline-flex touch-target items-center justify-center whitespace-nowrap rounded-full bg-yellow px-5 py-2 text-sm font-bold text-ink hover:bg-[#F2C200] transition-colors ml-2"
           >
             Jetzt berechnen
           </Link>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden ml-1 p-2 rounded-md hover:bg-slate-100 transition-colors"
+            className="lg:hidden ml-1 p-2 rounded-md hover:bg-soft transition-colors"
             aria-label={mobileOpen ? "Menü schließen" : "Menü öffnen"}
             aria-expanded={mobileOpen}
           >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-5 h-5 text-[#0D2137]">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-5 h-5 text-ink">
               {mobileOpen ? (
                 <>
                   <line x1="18" y1="6" x2="6" y2="18" />
@@ -213,32 +213,32 @@ export function Header() {
       </div>
 
       {mobileOpen && (
-        <div className="absolute top-full left-0 w-full border-t border-slate-200 bg-white shadow-lg lg:hidden z-50 max-h-[min(80vh,calc(100dvh-4rem))] overflow-y-auto">
+        <div className="absolute top-full left-0 w-full border-t border-line bg-white shadow-lg lg:hidden z-50 max-h-[min(80vh,calc(100dvh-4rem))] overflow-y-auto">
           <nav className="flex flex-col px-4 py-2" aria-label="Mobilmenü">
             {NAV_STRUCTURE.map((entry) => {
               const hasGroups = entry.groups && entry.groups.length > 0;
               return (
-                <div key={entry.label} className="border-b border-slate-100 py-3 last:border-0">
+                <div key={entry.label} className="border-b border-line py-3 last:border-0">
                   <Link
                     href={entry.href}
                     onClick={() => setMobileOpen(false)}
-                    className="text-sm font-semibold text-[#0D2137] hover:text-[#0088CC]"
+                    className="text-sm font-semibold text-ink hover:text-link"
                   >
                     {entry.label}: Übersicht
                   </Link>
                   {hasGroups ? (
                     entry.groups!.map((group) => (
                       <div key={group.label} className="mt-2">
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#5A7A8A] pl-2 mb-1">
+                        <p className="text-xs font-bold uppercase tracking-wider text-muted pl-2 mb-1">
                           {group.label}
                         </p>
-                        <ul className="space-y-1.5 pl-2 border-l-2 border-[#EBF6FD]">
+                        <ul className="space-y-1.5 pl-2 border-l-2 border-soft">
                           {group.items.map((item) => (
                             <li key={item.href + item.label}>
                               <Link
                                 href={item.href}
                                 onClick={() => setMobileOpen(false)}
-                                className="block text-sm text-[#5A7A8A] hover:text-[#0088CC]"
+                                className="block text-sm text-muted hover:text-link"
                               >
                                 {item.label}
                               </Link>
@@ -248,13 +248,13 @@ export function Header() {
                       </div>
                     ))
                   ) : (
-                    <ul className="mt-2 space-y-1.5 pl-2 border-l-2 border-[#EBF6FD]">
+                    <ul className="mt-2 space-y-1.5 pl-2 border-l-2 border-soft">
                       {entry.items.map((item) => (
                         <li key={item.href + item.label}>
                           <Link
                             href={item.href}
                             onClick={() => setMobileOpen(false)}
-                            className="block text-sm text-[#5A7A8A] hover:text-[#0088CC]"
+                            className="block text-sm text-muted hover:text-link"
                           >
                             {item.label}
                           </Link>
@@ -268,8 +268,7 @@ export function Header() {
             <Link
               href="/rechner/"
               onClick={() => setMobileOpen(false)}
-              className="py-3 text-sm font-bold transition-colors"
-              style={{ color: "#0088CC" }}
+              className="py-3 text-sm font-bold transition-colors text-link"
             >
               Jetzt berechnen →
             </Link>

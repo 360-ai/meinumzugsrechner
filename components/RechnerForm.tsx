@@ -233,12 +233,12 @@ export function RechnerForm() {
 
       {step === 1 && (
         <section className="space-y-4">
-          <div className="rounded-xl border border-[#0088CC]/20 bg-[#F4FAFE] p-4">
-            <p className="text-xs font-black uppercase tracking-wide text-[#0088CC]">
+          <div className="rounded-xl border border-link/20 bg-soft p-4">
+            <p className="text-xs font-black uppercase tracking-wide text-link">
               Schritt 1 von 6 · Auszug
             </p>
-            <h2 className="mt-1 text-2xl font-black text-[#0D2137]">Auszugsadresse</h2>
-            <p className="mt-1 text-sm text-[#5A7A8A]">
+            <h2 className="mt-1 text-2xl font-black text-ink">Auszugsadresse</h2>
+            <p className="mt-1 text-sm text-muted">
               Wie kommt das Umzugsteam an Ihre alte Wohnung? Straße und Hausnummer brauchen wir nicht.
             </p>
           </div>
@@ -282,16 +282,16 @@ export function RechnerForm() {
 
       {step === 2 && (
         <section className="space-y-4">
-          <div className="rounded-xl border border-[#FF7700]/25 bg-[#FFF8F3] p-4">
-            <p className="text-xs font-black uppercase tracking-wide text-[#FF7700]">
+          <div className="rounded-xl border border-link/25 bg-soft p-4">
+            <p className="text-xs font-black uppercase tracking-wide text-link">
               Schritt 2 von 6 · Einzug
             </p>
-            <h2 className="mt-1 text-2xl font-black text-[#0D2137]">Einzugsadresse</h2>
-            <p className="mt-1 text-sm text-[#5A7A8A]">
+            <h2 className="mt-1 text-2xl font-black text-ink">Einzugsadresse</h2>
+            <p className="mt-1 text-sm text-muted">
               Dieselben Fragen für Ihre neue Wohnung.
             </p>
           </div>
-          <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
+          <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-line bg-soft p-4">
             <input
               type="checkbox"
               checked={form.buildingB.gleicheStadt}
@@ -342,7 +342,7 @@ export function RechnerForm() {
 
       {step === 3 && (
         <section className="space-y-4">
-          <h2 className="text-xl font-semibold text-primary">Distanz & Termin</h2>
+          <h2 className="text-xl font-semibold text-ink">Distanz & Termin</h2>
           <label htmlFor="move-distance" className="block text-sm font-medium">Entfernung (km)</label>
           <input
             id="move-distance"
@@ -376,7 +376,7 @@ export function RechnerForm() {
 
       {step === 4 && (
         <section className="space-y-6">
-          <h2 className="text-xl font-semibold text-primary">Möbel & Inventar</h2>
+          <h2 className="text-xl font-semibold text-ink">Möbel & Inventar</h2>
           <CounterGroup
             title="Schlafzimmer"
             icon={<BedIcon />}
@@ -430,9 +430,9 @@ export function RechnerForm() {
               }))
             }
           />
-          <div className="space-y-3 rounded-xl border border-slate-200 p-4">
-            <h3 className="flex items-center gap-2 font-semibold text-primary">
-              <span style={{ color: "#0088CC" }}><KitchenIcon /></span>
+          <div className="space-y-3 rounded-xl border border-line p-4">
+            <h3 className="flex items-center gap-2 font-semibold text-ink">
+              <span style={{ color: "#0076B3" }}><KitchenIcon /></span>
               Küche
             </h3>
             <RadioRow
@@ -588,9 +588,9 @@ export function RechnerForm() {
               }))
             }
           />
-          <div className="space-y-3 rounded-xl border border-slate-200 p-4">
-            <h3 className="flex items-center gap-2 font-semibold text-primary">
-              <span style={{ color: "#0088CC" }}><WarehouseIcon /></span>
+          <div className="space-y-3 rounded-xl border border-line p-4">
+            <h3 className="flex items-center gap-2 font-semibold text-ink">
+              <span style={{ color: "#0076B3" }}><WarehouseIcon /></span>
               Keller / Garage
             </h3>
             <CounterGroup
@@ -634,9 +634,9 @@ export function RechnerForm() {
               <option value="viel">Viel</option>
             </select>
           </div>
-          <div className="space-y-3 rounded-xl border border-slate-200 p-4">
-            <h3 className="flex items-center gap-2 font-semibold text-primary">
-              <span style={{ color: "#0088CC" }}><AlertIcon /></span>
+          <div className="space-y-3 rounded-xl border border-line p-4">
+            <h3 className="flex items-center gap-2 font-semibold text-ink">
+              <span style={{ color: "#0076B3" }}><AlertIcon /></span>
               Sperrgut &amp; Besonderes
             </h3>
             <MoebelZaehler
@@ -725,9 +725,9 @@ export function RechnerForm() {
               />
             )}
           </div>
-          <p className="rounded-xl bg-[#EBF6FD] p-4 text-sm leading-relaxed text-[#5A7A8A]">
-            <strong className="text-[#0D2137]">Kartons nicht vergessen.</strong> Eine 3-Zimmer-Wohnung braucht oft 50 bis 75 Stück. Den eigenen Bedarf ermittelt der{" "}
-            <Link href="/kartonrechner/" target="_blank" className="font-medium text-[#0088CC] underline">Kartonrechner</Link>.
+          <p className="rounded-xl bg-soft p-4 text-sm leading-relaxed text-muted">
+            <strong className="text-ink">Kartons nicht vergessen.</strong> Eine 3-Zimmer-Wohnung braucht oft 50 bis 75 Stück. Den eigenen Bedarf ermittelt der{" "}
+            <Link href="/kartonrechner/" target="_blank" className="font-medium text-link underline">Kartonrechner</Link>.
           </p>
           <CounterGroup
             title="Umzugskartons"
@@ -754,8 +754,8 @@ export function RechnerForm() {
 
       {step === 5 && (
         <section className="space-y-4">
-          <h2 className="flex items-center gap-2 text-xl font-semibold text-primary">
-            <span style={{ color: "#0088CC" }}><ListIcon /></span>
+          <h2 className="flex items-center gap-2 text-xl font-semibold text-ink">
+            <span style={{ color: "#0076B3" }}><ListIcon /></span>
             Zusatzleistungen
           </h2>
           <CheckboxList form={form} setForm={setForm} />
@@ -764,7 +764,7 @@ export function RechnerForm() {
 
       {step === 6 && (
         <section className="space-y-4">
-          <h2 className="text-xl font-semibold text-primary">Berechnung starten</h2>
+          <h2 className="text-xl font-semibold text-ink">Berechnung starten</h2>
           <p className="text-sm text-muted">
             Fast fertig. Das Ergebnis ist ein unverbindlicher Richtwert. Ihre Angaben bleiben in Ihrem
             Browser.
@@ -787,8 +787,8 @@ export function RechnerForm() {
             }
           />
           <p className="text-sm leading-relaxed text-muted">
-            Es gelten unsere <Link href="/agb/" className="text-[#0088CC] underline">Nutzungsbedingungen</Link> und die{" "}
-            <Link href="/datenschutz/" className="text-[#0088CC] underline">Datenschutzhinweise</Link>.
+            Es gelten unsere <Link href="/agb/" className="text-link underline">Nutzungsbedingungen</Link> und die{" "}
+            <Link href="/datenschutz/" className="text-link underline">Datenschutzhinweise</Link>.
           </p>
         </section>
       )}
@@ -799,7 +799,7 @@ export function RechnerForm() {
           <button
             type="button"
             onClick={back}
-            className="touch-target rounded-full border border-slate-300 px-6 py-3 font-medium hover:bg-slate-50"
+            className="touch-target rounded-full border border-slate-300 px-6 py-3 font-medium hover:bg-soft"
           >
             Zurück
           </button>
@@ -808,7 +808,7 @@ export function RechnerForm() {
           <button
             type="button"
             onClick={next}
-            className="touch-target rounded-full bg-[#FFCC00] px-8 py-3 font-bold text-[#0D2137] hover:opacity-95"
+            className="touch-target rounded-full bg-yellow px-8 py-3 font-bold text-ink transition-colors hover:bg-[#F2C200]"
           >
             Weiter
           </button>
@@ -817,7 +817,7 @@ export function RechnerForm() {
           <button
             type="button"
             onClick={goErgebnis}
-            className="touch-target rounded-full bg-[#FFCC00] px-8 py-3 font-bold text-[#0D2137] hover:opacity-95"
+            className="touch-target rounded-full bg-yellow px-8 py-3 font-bold text-ink transition-colors hover:bg-[#F2C200]"
           >
             Preisrahmen anzeigen
           </button>
@@ -937,8 +937,8 @@ function RadioRow({
         {options.map((o) => (
           <label
             key={o.v}
-            className={`cursor-pointer rounded-lg border px-4 py-3 text-sm focus-within:ring-2 focus-within:ring-[#0088CC] ${
-              value === o.v ? "border-[#0088CC] bg-[#EBF6FD] font-bold text-[#0D2137]" : "border-slate-200"
+            className={`cursor-pointer rounded-lg border px-4 py-3 text-sm focus-within:ring-2 focus-within:ring-link ${
+              value === o.v ? "border-link bg-soft font-bold text-ink" : "border-line"
             }`}
           >
             <input
@@ -970,10 +970,10 @@ function CounterGroup({
   labelMap?: Record<string, string>;
 }) {
   return (
-    <div className={title ? "space-y-3 rounded-xl border border-slate-200 p-4" : "space-y-2"}>
+    <div className={title ? "space-y-3 rounded-xl border border-line p-4" : "space-y-2"}>
       {title ? (
-        <h3 className="flex items-center gap-2 font-semibold text-primary">
-          {icon && <span style={{ color: "#0088CC" }}>{icon}</span>}
+        <h3 className="flex items-center gap-2 font-semibold text-ink">
+          {icon && <span style={{ color: "#0076B3" }}>{icon}</span>}
           {title}
         </h3>
       ) : null}
@@ -1027,7 +1027,7 @@ function CheckboxList({
       {items.map(({ key, label }) => (
         <label
           key={key}
-          className="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 p-3 hover:bg-slate-50"
+          className="flex cursor-pointer items-start gap-3 rounded-lg border border-line p-3 hover:bg-soft"
         >
           <input
             type="checkbox"

@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 /* ---------- Checkmark helper ---------- */
-function Check({ color = "#0088CC", bg = "#EBF6FD" }: { color?: string; bg?: string }) {
+function Check({ color = "#0076B3", bg = "#EBF6FD" }: { color?: string; bg?: string }) {
   return (
     <span
       className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full"
@@ -67,10 +67,10 @@ function CheckList({
   return (
     <ul className="space-y-3">
       {items.map((item) => (
-        <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
+        <li key={item.label} className="flex items-start gap-3 leading-relaxed text-muted">
           <Check color={color} bg={bg} />
           <span>
-            <strong className="text-[#0D2137]">{item.label}:</strong> {item.text}
+            <strong className="text-ink">{item.label}:</strong> {item.text}
           </span>
         </li>
       ))}
@@ -195,15 +195,14 @@ export default function UebergabeprotokollPage() {
           description: PAGE_DESC,
         }}
       >
-        <div className="space-y-6">
+        <div className="space-y-10">
           <div
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-            style={{ borderLeft: "4px solid #0088CC" }}
+            className="border-t border-line pt-8"
           >
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">
               Warum ein Übergabeprotokoll wichtig ist
             </h2>
-            <p className="text-sm leading-relaxed text-[#5A7A8A]">
+            <p className="leading-relaxed text-muted">
               Ein Übergabeprotokoll dokumentiert den Zustand einer Wohnung zum
               Zeitpunkt der Übergabe. Es schützt beide Seiten, Mieter und
               Vermieter, vor ungerechtfertigten Forderungen nach dem Auszug. Ein
@@ -212,13 +211,12 @@ export default function UebergabeprotokollPage() {
               anerkannt.
             </p>
             <div
-              className="mt-4 rounded-xl border p-4"
-              style={{ borderColor: "#0088CC40", backgroundColor: "#EBF6FD" }}
+              className="mt-4 rounded-xl p-4 bg-soft"
             >
-              <p className="text-sm font-semibold text-[#0D2137]">
+              <p className="text-sm font-semibold text-ink">
                 Tipp: Auch beim Einzug ein Protokoll erstellen
               </p>
-              <p className="mt-1 text-sm text-[#5A7A8A]">
+              <p className="mt-1 text-sm text-muted">
                 Nur wer den Zustand bei Einzug dokumentiert hat, kann bei Auszug
                 beweisen, welche Mängel bereits vorhanden waren. Das
                 Einzugsprotokoll ist genauso wichtig wie das Auszugsprotokoll.
@@ -226,10 +224,9 @@ export default function UebergabeprotokollPage() {
             </div>
           </div>
           <div
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-            style={{ borderLeft: "4px solid #0088CC" }}
+            className="border-t border-line pt-8"
           >
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">
               Allgemeine Angaben
             </h2>
             <CheckList
@@ -243,28 +240,26 @@ export default function UebergabeprotokollPage() {
             />
           </div>
           <div
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-            style={{ borderLeft: "4px solid #0088CC" }}
+            className="border-t border-line pt-8"
           >
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">
               Raumweise Zustandsbeschreibung
             </h2>
-            <p className="mb-4 text-sm leading-relaxed text-[#5A7A8A]">
+            <p className="mb-4 text-sm leading-relaxed text-muted">
               Gehen Sie jeden Raum einzeln durch und dokumentieren Sie den Zustand
               anhand der folgenden Punkte:
             </p>
 
             <CheckList items={ROOM_CHECKS} />
 
-            <h3 className="mb-3 mt-6 text-sm font-bold text-[#0D2137]">
+            <h3 className="mb-3 mt-6 text-sm font-bold text-ink">
               Zu prüfende Räume
             </h3>
             <div className="flex flex-wrap gap-2">
               {ROOMS.map((room) => (
                 <span
                   key={room}
-                  className="rounded-full px-3 py-1 text-xs font-medium text-[#0D2137]"
-                  style={{ backgroundColor: "#EBF6FD" }}
+                  className="rounded-full px-3 py-1 text-xs font-medium text-ink bg-soft"
                 >
                   {room}
                 </span>
@@ -272,11 +267,10 @@ export default function UebergabeprotokollPage() {
             </div>
           </div>
           <div
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-            style={{ borderLeft: "4px solid #0088CC" }}
+            className="border-t border-line pt-8"
           >
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Zählerstände</h2>
-            <p className="mb-4 text-sm leading-relaxed text-[#5A7A8A]">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Zählerstände</h2>
+            <p className="mb-4 text-sm leading-relaxed text-muted">
               Notieren Sie alle Zählerstände am Tag der Übergabe. Vergleichen Sie
               die Nummern auf dem Zähler mit den Angaben im Mietvertrag.
             </p>
@@ -284,21 +278,21 @@ export default function UebergabeprotokollPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr style={{ backgroundColor: "#EBF6FD" }}>
-                    <th className="rounded-tl-lg px-4 py-2 font-bold text-[#0D2137]">Zähler</th>
-                    <th className="px-4 py-2 font-bold text-[#0D2137]">Zählernummer</th>
-                    <th className="rounded-tr-lg px-4 py-2 font-bold text-[#0D2137]">Stand</th>
+                  <tr className="bg-soft">
+                    <th className="rounded-tl-lg px-4 py-2 font-bold text-ink">Zähler</th>
+                    <th className="px-4 py-2 font-bold text-ink">Zählernummer</th>
+                    <th className="rounded-tr-lg px-4 py-2 font-bold text-ink">Stand</th>
                   </tr>
                 </thead>
                 <tbody>
                   {ZAEHLER_ROWS.map((row) => (
                     <tr
                       key={row.name}
-                      className="border-b border-slate-100 transition-colors hover:bg-[#FAFCFE]"
+                      className="border-b border-line transition-colors hover:bg-white"
                     >
-                      <td className="px-4 py-2 font-medium text-[#0D2137]">{row.name}</td>
-                      <td className="px-4 py-2 text-[#5A7A8A]">_______________</td>
-                      <td className="px-4 py-2 text-[#5A7A8A]">
+                      <td className="px-4 py-2 font-medium text-ink">{row.name}</td>
+                      <td className="px-4 py-2 text-muted">_______________</td>
+                      <td className="px-4 py-2 text-muted">
                         ___________{row.unit ? ` ${row.unit}` : ""}
                       </td>
                     </tr>
@@ -308,13 +302,12 @@ export default function UebergabeprotokollPage() {
             </div>
 
             <div
-              className="mt-4 rounded-xl border p-4"
-              style={{ borderColor: "#0088CC40", backgroundColor: "#EBF6FD" }}
+              className="mt-4 rounded-xl p-4 bg-soft"
             >
-              <p className="text-sm font-semibold text-[#0D2137]">
+              <p className="text-sm font-semibold text-ink">
                 Tipp: Zählerstände fotografieren!
               </p>
-              <p className="mt-1 text-sm text-[#5A7A8A]">
+              <p className="mt-1 text-sm text-muted">
                 Machen Sie von jedem Zählerstand ein Foto mit sichtbarer
                 Zählernummer. So haben Sie bei späteren Unstimmigkeiten mit dem
                 Versorger oder Vermieter einen sicheren Nachweis.
@@ -322,10 +315,9 @@ export default function UebergabeprotokollPage() {
             </div>
           </div>
           <div
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-            style={{ borderLeft: "4px solid #0088CC" }}
+            className="border-t border-line pt-8"
           >
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Schlüsselübergabe</h2>
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Schlüsselübergabe</h2>
             <CheckList
               items={[
                 { label: "Wohnungsschlüssel", text: "Anzahl der übergebenen Wohnungsschlüssel notieren." },
@@ -338,10 +330,9 @@ export default function UebergabeprotokollPage() {
             />
           </div>
           <div
-            className="rounded-2xl border p-6"
-            style={{ borderColor: "#FF770040", backgroundColor: "#FFF3E8" }}
+            className="rounded-2xl p-6 bg-note"
           >
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">
               Mängel und Schäden
             </h2>
             <ul className="space-y-3">
@@ -351,15 +342,14 @@ export default function UebergabeprotokollPage() {
                 { label: "Bestehend vs. neu", text: "Kennzeichnen Sie klar, ob ein Mangel bereits bei Einzug vorhanden war oder neu entstanden ist." },
                 { label: "Bei Streit", text: "Protokoll nicht unterschreiben, wenn Sie mit der Darstellung nicht einverstanden sind. Im Zweifel den Mieterschutzbund kontaktieren." },
               ].map((item) => (
-                <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
+                <li key={item.label} className="flex items-start gap-3 leading-relaxed text-muted">
                   <span
-                    className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full"
-                    style={{ backgroundColor: "#FFE0B3" }}
+                    className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-soft"
                   >
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
-                      stroke="#FF7700"
+                      stroke="#0076B3"
                       strokeWidth="2.5"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -369,17 +359,16 @@ export default function UebergabeprotokollPage() {
                     </svg>
                   </span>
                   <span>
-                    <strong className="text-[#0D2137]">{item.label}:</strong> {item.text}
+                    <strong className="text-ink">{item.label}:</strong> {item.text}
                   </span>
                 </li>
               ))}
             </ul>
           </div>
           <div
-            className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-            style={{ borderLeft: "4px solid #0088CC" }}
+            className="border-t border-line pt-8"
           >
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Unterschriften</h2>
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Unterschriften</h2>
             <CheckList
               items={[
                 { label: "Beide Parteien unterschreiben", text: "Mieter und Vermieter (bzw. Hausverwaltung) unterschreiben jeweils das Protokoll." },
@@ -387,35 +376,33 @@ export default function UebergabeprotokollPage() {
               ]}
             />
             <div
-              className="mt-4 rounded-xl border p-4"
-              style={{ borderColor: "#0088CC40", backgroundColor: "#EBF6FD" }}
+              className="mt-4 rounded-xl p-4 bg-soft"
             >
-              <p className="text-sm font-semibold text-[#0D2137]">
+              <p className="text-sm font-semibold text-ink">
                 Tipp: Protokoll in doppelter Ausführung mitbringen
               </p>
-              <p className="mt-1 text-sm text-[#5A7A8A]">
+              <p className="mt-1 text-sm text-muted">
                 Drucken Sie das Protokoll zweimal aus und lassen Sie beide
                 Exemplare von allen Beteiligten unterschreiben. So hat jede Partei
                 sofort ein rechtsgültiges Original.
               </p>
             </div>
           </div>
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
-            <h2 className="mb-4 text-lg font-bold text-[#0D2137]">
+          <div className="border-t border-line pt-8">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">
               Häufige Fragen zum Übergabeprotokoll
             </h2>
             <FaqAccordion items={UEBERGABEPROTOKOLL_FAQS} />
           </div>
-          <div className="rounded-2xl p-6 text-center" style={{ backgroundColor: "#EBF6FD" }}>
-            <p className="mb-4 font-bold text-[#0D2137]">Umzugskosten berechnen</p>
-            <p className="mb-5 text-sm text-[#5A7A8A]">
+          <div className="rounded-2xl p-6 text-center bg-soft">
+            <p className="mb-4 font-bold text-ink">Umzugskosten berechnen</p>
+            <p className="mb-5 text-sm text-muted">
               Was kostet Ihr Umzug mit Profis? Unser Rechner zeigt realistische
               Kosten, ohne Datenweitergabe an Umzugsfirmen.
             </p>
             <Link
               href="/rechner/"
-              className="inline-flex items-center justify-center rounded-full px-8 py-3 font-bold text-[#0D2137] transition-transform hover:scale-105"
-              style={{ backgroundColor: "#FFCC00" }}
+              className="inline-flex items-center justify-center rounded-full px-8 py-3 font-bold text-ink transition-colors bg-yellow hover:bg-[#F2C200]"
             >
               Zum Umzugskosten-Rechner
             </Link>

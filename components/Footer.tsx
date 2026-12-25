@@ -2,11 +2,11 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="bg-primary py-10 text-sm text-white/80">
-      <div className="mx-auto flex max-w-5xl flex-col gap-8 px-4 sm:px-6">
+    <footer className="bg-ink py-12 text-sm text-white/80">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 sm:px-6">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-base font-bold">
+            <p className="font-logo text-base font-bold">
               <span className="text-white">mein</span>
               <span style={{ color: "#FFCC00" }}>umzugsrechner</span>
               <span className="text-white">.de</span>

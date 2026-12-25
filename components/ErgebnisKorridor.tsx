@@ -17,25 +17,25 @@ export function ErgebnisKorridor({ result, summary }: Props) {
   ];
 
   return (
-    <section className="rounded-2xl p-6 text-center sm:p-8" style={{ backgroundColor: "#0D2137" }} aria-labelledby="ergebnis-h">
-      <h1 id="ergebnis-h" className="text-base font-bold text-white">Ihr Preisrahmen mit Umzugsfirma</h1>
-      <p className="mt-3 text-3xl font-bold text-[#FFCC00] sm:text-5xl">
+    <section className="rounded-2xl bg-ink p-6 sm:p-10" aria-labelledby="ergebnis-h">
+      <h1 id="ergebnis-h" className="text-lg font-semibold text-white">Ihr Preisrahmen mit Umzugsfirma</h1>
+      <p className="mt-2 text-[2rem] font-extrabold leading-tight tracking-[-0.03em] text-yellow sm:text-6xl">
         {euro.format(result.korridorUnten)} bis {euro.format(result.korridorOben)}
       </p>
-      <p className="mt-3 text-sm text-white/80">{summary}</p>
+      <p className="mt-2 text-white/80">{summary}</p>
 
-      <dl className="mt-6 grid grid-cols-2 gap-3 text-left sm:grid-cols-4">
+      <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/20 pt-6 sm:grid-cols-4">
         {facts.map((f) => (
-          <div key={f.label} className="rounded-xl bg-white/10 p-3">
-            <dt className="text-xs text-white/70">{f.label}</dt>
-            <dd className="mt-1 text-sm font-bold text-white">{f.value}</dd>
+          <div key={f.label}>
+            <dt className="text-sm text-white/70">{f.label}</dt>
+            <dd className="mt-0.5 text-lg font-bold text-white">{f.value}</dd>
           </div>
         ))}
       </dl>
 
-      {result.modelNotice && <p className="mt-5 text-left text-xs leading-relaxed text-white/80">{result.modelNotice}</p>}
+      {result.modelNotice && <p className="mt-6 max-w-[80ch] text-sm leading-relaxed text-white/80">{result.modelNotice}</p>}
 
-      <details className="mt-3 text-left text-xs text-white/80">
+      <details className="mt-3 text-sm text-white/80">
         <summary className="cursor-pointer font-bold text-white">Rechengrößen anzeigen</summary>
         <ul className="mt-2 list-inside list-disc space-y-1">
           <li>Arbeitszeit aller Helfer zusammen: rund {num(meta.gesamtMinuten / 60)} Stunden</li>

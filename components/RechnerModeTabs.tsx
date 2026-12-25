@@ -17,7 +17,7 @@ export function RechnerModeTabs() {
 
   return (
     <div className="space-y-5">
-      <div role="group" aria-label="Rechenmodus" className="grid grid-cols-2 gap-2 rounded-2xl bg-[#EBF6FD] p-2">
+      <div role="group" aria-label="Rechenmodus" className="grid grid-cols-2 gap-2 rounded-2xl bg-soft p-2">
         {MODES.map((m) => {
           const active = mode === m.id;
           return (
@@ -28,8 +28,8 @@ export function RechnerModeTabs() {
               onClick={() => router.push(`${pathname}?mode=${m.id}`, { scroll: false })}
               className={`rounded-xl px-3 py-3 text-left transition-colors ${active ? "bg-white shadow-sm" : "hover:bg-white/60"}`}
             >
-              <span className={`block text-base font-bold ${active ? "text-[#0088CC]" : "text-[#0D2137]"}`}>{m.title}</span>
-              <span className="block text-xs text-[#5A7A8A]">{m.text}</span>
+              <span className={`block text-base font-bold ${active ? "text-link" : "text-ink"}`}>{m.title}</span>
+              <span className="block text-xs text-muted">{m.text}</span>
             </button>
           );
         })}

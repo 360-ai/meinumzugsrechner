@@ -39,29 +39,29 @@ export default function LkwRechnerPage() {
       <JsonLd id="ld-lkw-rechner" data={ld} />
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-[#0D2137] sm:text-4xl">LKW-Rechner für Umzüge</h1>
-          <p className="mt-3 leading-relaxed text-[#5A7A8A]">
+          <h1 className="text-3xl font-bold text-ink sm:text-4xl">LKW-Rechner für Umzüge</h1>
+          <p className="mt-3 leading-relaxed text-muted">
             Mit dem LKW-Rechner schätzen Sie ab, ob ein Sprinter, ein 3,5-Tonner oder ein größerer
             LKW zu Ihrem Umzugsvolumen passt. Zusätzlich sehen Sie sofort, ob eher eine Fahrt
             reicht oder ob mehrere Touren realistischer sind.
           </p>
         </div>
-        <Suspense fallback={<p className="py-12 text-center text-[#5A7A8A]">Lädt…</p>}>
+        <Suspense fallback={<p className="py-12 text-center text-muted">Lädt…</p>}>
           <TrackedTool tool="truck"><LkwRechnerClient /></TrackedTool>
         </Suspense>
 
         <section className="mt-10 space-y-4">
-          <h2 className="text-xl font-bold text-[#0D2137]">So nutzen Sie den Richtwert sinnvoll</h2>
-          <p className="text-sm leading-relaxed text-[#5A7A8A]">
+          <h2 className="text-xl font-bold text-ink">So nutzen Sie den Richtwert sinnvoll</h2>
+          <p className="text-sm leading-relaxed text-muted">
             Für private Umzüge ist nicht nur das Ladevolumen wichtig, sondern auch Strecke,
             Parkmöglichkeiten, Tragewege und die verfügbare Helferzahl. Ein kleineres Fahrzeug mit
             zwei Fahrten kann bei kurzen Distanzen ausreichen, während bei längeren Strecken meist
             jede zusätzliche Fahrt Zeit und Geld kostet.
           </p>
-          <p className="text-sm leading-relaxed text-[#5A7A8A]">
+          <p className="text-sm leading-relaxed text-muted">
             Wenn Sie den Aufwand nicht nur fahrzeugseitig, sondern auch preislich einordnen wollen,
             können Sie den Richtwert direkt mit unserem{" "}
-            <a href="/rechner/" className="text-[#0088CC] hover:underline">
+            <a href="/rechner/" className="text-link hover:underline">
               Umzugskosten-Rechner
             </a>{" "}
             kombinieren.
@@ -69,8 +69,8 @@ export default function LkwRechnerPage() {
         </section>
 
         <section className="mt-10 space-y-4">
-          <h2 className="text-xl font-bold text-[#0D2137]">Wichtige Stolperfallen bei der Fahrzeugwahl</h2>
-          <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#5A7A8A]">
+          <h2 className="text-xl font-bold text-ink">Wichtige Stolperfallen bei der Fahrzeugwahl</h2>
+          <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
             <li>Zu knapp kalkuliertes Volumen führt fast immer zu Zusatzfahrten.</li>
             <li>Schwere Möbel brauchen nicht nur Platz, sondern gute Beladbarkeit und Helfer.</li>
             <li>Führerschein, Zufahrt und Parkraum begrenzen oft die realistische Fahrzeuggröße.</li>
@@ -79,7 +79,7 @@ export default function LkwRechnerPage() {
         </section>
 
         <section className="mt-14" id="faq-lkw-rechner" aria-labelledby="faq-lkw-rechner-h">
-          <h2 id="faq-lkw-rechner-h" className="mb-6 text-xl font-bold text-[#0D2137]">
+          <h2 id="faq-lkw-rechner-h" className="mb-6 text-xl font-bold text-ink">
             Häufige Fragen zur Fahrzeuggröße
           </h2>
           <FaqAccordion items={LKW_RECHNER_FAQS} />

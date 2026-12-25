@@ -11,17 +11,14 @@ export const metadata: Metadata = {
 
 function Section({ num, title, children }: { num: string; title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-slate-100 bg-[#FAFCFE] p-6 shadow-sm">
-      <div className="mb-3 flex items-center gap-3">
-        <span
-          className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
-          style={{ backgroundColor: "#0088CC" }}
-        >
+    <section className="border-t border-line pt-6">
+      <div className="mb-2 flex items-baseline gap-3">
+        <span className="text-lg font-bold text-link">
           {num}
         </span>
-        <h2 className="text-base font-bold text-[#0D2137]">{title}</h2>
+        <h2 className="text-lg font-bold text-ink">{title}</h2>
       </div>
-      <div className="space-y-3 text-sm leading-relaxed text-slate-600">{children}</div>
+      <div className="space-y-3 leading-relaxed text-muted">{children}</div>
     </section>
   );
 }
@@ -29,23 +26,23 @@ function Section({ num, title, children }: { num: string; title: string; childre
 export default function DatenschutzPage() {
   return (
     <div className="mx-auto max-w-2xl px-4 pb-16 pt-10 sm:px-6">
-      <h1 className="mb-1 text-3xl font-bold text-[#0D2137]">Datenschutzerklärung</h1>
-      <p className="mb-8 text-sm text-slate-400">
+      <h1 className="mb-1 text-3xl font-bold text-ink">Datenschutzerklärung</h1>
+      <p className="mb-8 text-sm text-muted">
         Stand: Dezember 2026 · meinumzugsrechner.de
       </p>
 
-      <div className="space-y-4">
+      <div className="space-y-8">
         <Section num="1" title="Verantwortlicher">
           <p>
             Verantwortlich im Sinne der DSGVO ist:
             <br />
-            <strong className="text-[#0D2137]">Denis Schmidt</strong> (geschäftlich <strong>360ai</strong>)
+            <strong className="text-ink">Denis Schmidt</strong> (geschäftlich <strong>360ai</strong>)
             <br />
             Wangershäuser Str. 7, 35066 Frankenberg (Eder), Deutschland
           </p>
           <p>
             Kontakt:{" "}
-            <a href="mailto:info@meinumzugsrechner.de" className="font-medium text-[#0088CC] hover:underline">
+            <a href="mailto:info@meinumzugsrechner.de" className="font-medium text-link hover:underline">
               info@meinumzugsrechner.de
             </a>
           </p>
@@ -67,14 +64,14 @@ export default function DatenschutzPage() {
             Standardvertragsklauseln abgesichert.{" "}
             <a
               href="https://www.cloudflare.com/de-de/privacypolicy/"
-              className="font-medium text-[#0088CC] hover:underline"
+              className="font-medium text-link hover:underline"
               target="_blank"
               rel="noopener noreferrer"
             >
               Cloudflare Datenschutz
             </a>
           </p>
-          <p className="text-slate-400">
+          <p className="text-muted">
             Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse)
           </p>
         </Section>
@@ -82,7 +79,7 @@ export default function DatenschutzPage() {
         <Section num="3" title="Nutzung des Umzugsrechners">
           <p>
             Umzugsspezifische Eingaben (Möbellisten, Adressen, freie Texte) werden{" "}
-            <strong className="text-[#0D2137]">nicht dauerhaft auf unseren Servern gespeichert</strong> und nicht
+            <strong className="text-ink">nicht dauerhaft auf unseren Servern gespeichert</strong> und nicht
             an Umzugsfirmen zum Zweck der Kontaktaufnahme weitergegeben. Die Berechnung erfolgt vollständig im
             Browser (clientseitig). Es werden keine Umzugsdaten an unsere Server übermittelt.
           </p>
@@ -102,7 +99,7 @@ export default function DatenschutzPage() {
             Amazons eigene Datenschutzerklärung geregelt:{" "}
             <a
               href="https://www.amazon.de/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ"
-              className="font-medium text-[#0088CC] hover:underline"
+              className="font-medium text-link hover:underline"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -114,7 +111,7 @@ export default function DatenschutzPage() {
             Die Affiliate-Links sind auf den jeweiligen Seiten als &bdquo;Anzeige&ldquo; gekennzeichnet.
             Es findet keine Verbindung zu Ihren Umzugsdaten aus dem Rechner statt.
           </p>
-          <p className="text-slate-400">
+          <p className="text-muted">
             Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Monetarisierung
             des kostenlosen Angebots). Cookies durch Amazon nach § 25 TDDDG: Setzen erfolgt erst durch
             aktiven Klick des Nutzers auf den Link (nutzerinitiert).
@@ -134,7 +131,7 @@ export default function DatenschutzPage() {
             Zur Zwischenspeicherung des Formulars kann der Local Storage Ihres Browsers genutzt werden. Diese
             Daten verlassen Ihr Gerät nicht über diese Funktion hinweg.
           </p>
-          <p className="text-slate-400">Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse)</p>
+          <p className="text-muted">Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse)</p>
         </Section>
 
         <Section num="7" title="Datensparsame Webanalyse mit Umami">
@@ -167,7 +164,7 @@ export default function DatenschutzPage() {
             die statistische Auswertung erforderlich sind. Sie können der Verarbeitung aus Gründen, die sich
             aus Ihrer besonderen Situation ergeben, jederzeit widersprechen.
           </p>
-          <p className="text-slate-400">
+          <p className="text-muted">
             Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der anonymen
             Reichweitenmessung und der Verbesserung des Angebots)
           </p>
@@ -189,7 +186,7 @@ export default function DatenschutzPage() {
           </p>
           <p>
             Kontakt für Datenschutzanfragen:{" "}
-            <a href="mailto:info@meinumzugsrechner.de" className="font-medium text-[#0088CC] hover:underline">
+            <a href="mailto:info@meinumzugsrechner.de" className="font-medium text-link hover:underline">
               info@meinumzugsrechner.de
             </a>
           </p>
@@ -200,13 +197,13 @@ export default function DatenschutzPage() {
             Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren. Zuständig für Hessen ist:
           </p>
           <p>
-            <strong className="text-[#0D2137]">Der Hessische Beauftragte für Datenschutz und Informationsfreiheit</strong>
+            <strong className="text-ink">Der Hessische Beauftragte für Datenschutz und Informationsfreiheit</strong>
             <br />
             Wilhelmstraße 7, 65185 Wiesbaden · Telefon: +49 611 1408-0
             <br />
             <a
               href="https://www.datenschutz.hessen.de/"
-              className="font-medium text-[#0088CC] hover:underline"
+              className="font-medium text-link hover:underline"
               target="_blank"
               rel="noopener noreferrer"
             >

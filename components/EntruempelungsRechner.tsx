@@ -70,12 +70,12 @@ export function EntruempelungsRechner() {
   return (
     <div className="space-y-6">
       {/* Inputs */}
-      <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm space-y-5">
-        <h2 className="text-lg font-bold text-[#0D2137]">Ihre Angaben</h2>
+      <div className="rounded-2xl border border-line bg-white p-6 space-y-5">
+        <h2 className="text-lg font-bold text-ink">Ihre Angaben</h2>
 
         {/* Wohnfläche */}
         <div>
-          <label className="block text-sm font-medium text-[#0D2137] mb-1">
+          <label className="block text-sm font-medium text-ink mb-1">
             Wohnfläche
           </label>
           <div className="flex items-center gap-3">
@@ -87,9 +87,9 @@ export function EntruempelungsRechner() {
               step={5}
               value={flaeche}
               onChange={(e) => setFlaeche(Number(e.target.value))}
-              className="flex-1 accent-[#0088CC]"
+              className="flex-1 accent-link"
             />
-            <span className="w-20 text-right text-sm font-bold text-[#0D2137]">
+            <span className="w-20 text-right text-sm font-bold text-ink">
               {flaeche} m²
             </span>
           </div>
@@ -97,7 +97,7 @@ export function EntruempelungsRechner() {
 
         {/* Etage */}
         <div>
-          <label className="block text-sm font-medium text-[#0D2137] mb-1">
+          <label className="block text-sm font-medium text-ink mb-1">
             Etage
           </label>
           <div className="flex items-center gap-3">
@@ -109,9 +109,9 @@ export function EntruempelungsRechner() {
               step={1}
               value={etage}
               onChange={(e) => setEtage(Number(e.target.value))}
-              className="flex-1 accent-[#0088CC]"
+              className="flex-1 accent-link"
             />
-            <span className="w-20 text-right text-sm font-bold text-[#0D2137]">
+            <span className="w-20 text-right text-sm font-bold text-ink">
               {etage === 0 ? "EG" : `${etage}. OG`}
             </span>
           </div>
@@ -126,7 +126,7 @@ export function EntruempelungsRechner() {
             aria-label="Aufzug vorhanden"
             onClick={() => setAufzug(!aufzug)}
             className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-              aufzug ? "bg-[#0088CC]" : "bg-slate-300"
+              aufzug ? "bg-link" : "bg-slate-300"
             }`}
           >
             <span
@@ -135,12 +135,12 @@ export function EntruempelungsRechner() {
               }`}
             />
           </button>
-          <span className="text-sm text-[#0D2137]">Aufzug vorhanden</span>
+          <span className="text-sm text-ink">Aufzug vorhanden</span>
         </div>
 
         {/* Füllgrad */}
         <div>
-          <label className="block text-sm font-medium text-[#0D2137] mb-2">
+          <label className="block text-sm font-medium text-ink mb-2">
             Füllgrad der Wohnung
           </label>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -152,8 +152,8 @@ export function EntruempelungsRechner() {
                 onClick={() => setFuellgrad(key)}
                 className={`rounded-xl border px-3 py-2 text-sm font-medium transition-colors ${
                   fuellgrad === key
-                    ? "border-[#0088CC] bg-[#EBF6FD] text-[#0088CC]"
-                    : "border-slate-200 text-[#5A7A8A] hover:border-slate-300"
+                    ? "border-link bg-soft text-link"
+                    : "border-line text-muted hover:border-slate-300"
                 }`}
               >
                 {FUELLGRAD_LABELS[key]}
@@ -166,8 +166,7 @@ export function EntruempelungsRechner() {
         <button
           type="button"
           onClick={() => setShowResult(true)}
-          className="w-full rounded-full py-3 font-bold text-[#0D2137] transition-transform hover:scale-[1.02]"
-          style={{ backgroundColor: "#FFCC00" }}
+          className="w-full rounded-full py-3 font-bold text-ink transition-transform hover:scale-[1.02] bg-yellow"
         >
           Kosten berechnen
         </button>
@@ -175,20 +174,19 @@ export function EntruempelungsRechner() {
 
       {/* Result */}
       {showResult && (
-        <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm space-y-5">
-          <h2 className="text-lg font-bold text-[#0D2137]">
+        <div className="rounded-2xl border border-line bg-white p-6 space-y-5">
+          <h2 className="text-lg font-bold text-ink">
             Geschätzte Kosten
           </h2>
 
           {/* Volume */}
           <div
-            className="rounded-xl p-4 text-center"
-            style={{ backgroundColor: "#EBF6FD" }}
+            className="rounded-xl p-4 text-center bg-soft"
           >
-            <p className="text-xs font-bold uppercase tracking-wider text-[#0088CC] mb-1">
+            <p className="text-xs font-bold uppercase tracking-wider text-link mb-1">
               Geschätztes Volumen
             </p>
-            <p className="text-2xl font-bold text-[#0D2137]">
+            <p className="text-2xl font-bold text-ink">
               ca. {cbm.toLocaleString("de-DE", { maximumFractionDigits: 1 })} m³
             </p>
           </div>
@@ -196,15 +194,14 @@ export function EntruempelungsRechner() {
           {/* Container */}
           <div
             className="rounded-xl border p-4"
-            style={{ borderLeft: "4px solid #0088CC" }}
           >
-            <h3 className="font-bold text-[#0D2137] mb-2">
+            <h3 className="font-bold text-ink mb-2">
               Option A: Container mieten
             </h3>
-            <p className="text-sm text-[#5A7A8A] mb-3">
+            <p className="text-sm text-muted mb-3">
               Container mit {containers.join(" + ")} m³, Sie befüllen selbst
             </p>
-            <p className="text-xl font-bold text-[#0088CC]">
+            <p className="text-xl font-bold text-link">
               {formatRange(containerMin, containerMax)}
             </p>
           </div>
@@ -212,12 +209,11 @@ export function EntruempelungsRechner() {
           {/* Firma */}
           <div
             className="rounded-xl border p-4"
-            style={{ borderLeft: "4px solid #FF7700" }}
           >
-            <h3 className="font-bold text-[#0D2137] mb-2">
+            <h3 className="font-bold text-ink mb-2">
               Option B: Entrümpelungsfirma
             </h3>
-            <p className="text-sm text-[#5A7A8A] mb-3">
+            <p className="text-sm text-muted mb-3">
               Komplett-Service inkl. Abtransport
               {etage > 0 && !aufzug && (
                 <span className="block mt-1 text-xs">
@@ -225,18 +221,17 @@ export function EntruempelungsRechner() {
                 </span>
               )}
             </p>
-            <p className="text-xl font-bold" style={{ color: "#FF7700" }}>
+            <p className="text-xl font-bold text-link">
               {formatRange(firmaMin, firmaMax)}
             </p>
           </div>
 
           {/* Disclaimer */}
           <div
-            className="rounded-xl border p-3 text-xs"
-            style={{ borderColor: "#FF770040", backgroundColor: "#FFF3E8" }}
+            className="rounded-xl p-3 text-xs bg-note"
           >
-            <strong className="text-[#0D2137]">Hinweis:</strong>{" "}
-            <span className="text-[#5A7A8A]">
+            <strong className="text-ink">Hinweis:</strong>{" "}
+            <span className="text-muted">
               Die Werte sind unverbindliche Richtwerte. Tatsächliche Kosten
               hängen von Region, Entsorgungsart (Sperrmüll, Sondermüll) und
               Zugänglichkeit ab. Holen Sie mindestens 2 bis 3 Angebote ein.

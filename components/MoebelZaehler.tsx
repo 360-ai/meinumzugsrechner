@@ -19,13 +19,13 @@ export function MoebelZaehler({
   const inc = () => onChange(Math.min(max, value + 1));
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2">
-      <span className="text-sm font-medium text-slate-800">{label}</span>
+    <div className="flex items-center justify-between gap-3 rounded-lg border border-line bg-white px-3 py-2">
+      <span className="text-sm font-medium text-muted">{label}</span>
       <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={dec}
-          className="touch-target flex items-center justify-center rounded-md border border-slate-300 px-3 text-lg font-semibold hover:bg-slate-50"
+          className="touch-target flex items-center justify-center rounded-md border border-slate-300 px-3 text-lg font-semibold hover:bg-soft"
           aria-label={`${label} verringern`}
         >
           −
@@ -34,7 +34,7 @@ export function MoebelZaehler({
         <button
           type="button"
           onClick={inc}
-          className="touch-target flex items-center justify-center rounded-md bg-accent px-3 text-lg font-semibold text-white hover:opacity-95"
+          className="touch-target flex items-center justify-center rounded-md bg-link px-3 text-lg font-semibold text-white"
           aria-label={`${label} erhöhen`}
         >
           +

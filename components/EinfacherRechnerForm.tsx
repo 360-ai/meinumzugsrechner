@@ -39,9 +39,9 @@ const HAUSHALT_OPTIONS: { value: HaushaltGroesse; label: string }[] = [
 
 const ZIMMER_OPTIONS = Array.from({ length: MAX_ROOM_SELECTION }, (_, i) => i + 1);
 
-const LABEL = "block text-sm font-bold text-[#0D2137]";
+const LABEL = "block text-sm font-bold text-ink";
 const FIELD =
-  "mt-1 h-12 w-full rounded-lg border border-slate-300 bg-white px-3 text-base text-[#0D2137] focus:border-[#0088CC] focus:outline-none focus:ring-2 focus:ring-[#0088CC]/30";
+  "mt-1 h-12 w-full rounded-lg border border-slate-300 bg-white px-3 text-base text-ink focus:border-link focus:outline-none focus:ring-2 focus:ring-link/30";
 
 export function EinfacherRechnerForm({ headingLevel: Heading = "h2" }: { headingLevel?: "h2" | "h3" }) {
   const router = useRouter();
@@ -101,9 +101,9 @@ export function EinfacherRechnerForm({ headingLevel: Heading = "h2" }: { heading
         submit();
       }}
       onChangeCapture={() => trackInteraction()}
-      className="rounded-2xl border border-slate-100 bg-white p-5 text-left shadow-sm sm:p-6"
+      className="rounded-2xl border border-line bg-white p-5 text-left shadow-[0_18px_40px_-24px_rgba(13,33,55,0.35)] sm:p-7"
     >
-      <Heading className="text-lg font-bold text-[#0D2137]">Umzugskosten schnell schätzen</Heading>
+      <Heading className="text-xl font-bold text-ink">Umzugskosten schnell schätzen</Heading>
 
       <div className="mt-4 grid grid-cols-2 gap-4">
         <label className={LABEL}>
@@ -172,14 +172,14 @@ export function EinfacherRechnerForm({ headingLevel: Heading = "h2" }: { heading
 
       <button
         type="submit"
-        className="mt-5 h-12 w-full rounded-full bg-[#FFCC00] px-6 text-base font-bold text-[#0D2137] transition-transform hover:scale-[1.02]"
+        className="mt-5 h-12 w-full rounded-full bg-yellow px-6 text-base font-bold text-ink transition-colors hover:bg-[#F2C200] active:translate-y-px"
       >
         Preisrahmen anzeigen
       </button>
-      <p className="mt-3 text-xs leading-relaxed text-[#5A7A8A]">
+      <p className="mt-3 text-xs leading-relaxed text-muted">
         Kostenlos und unverbindlich. Die Berechnung läuft in Ihrem Browser. Es gelten unsere{" "}
-        <Link href="/agb/" className="text-[#0088CC] underline">Nutzungsbedingungen</Link> und die{" "}
-        <Link href="/datenschutz/" className="text-[#0088CC] underline">Datenschutzhinweise</Link>.
+        <Link href="/agb/" className="text-link underline">Nutzungsbedingungen</Link> und die{" "}
+        <Link href="/datenschutz/" className="text-link underline">Datenschutzhinweise</Link>.
       </p>
     </form>
   );

@@ -1,3 +1,4 @@
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { GuideLayout } from "@/components/GuideLayout";
 import { JsonLd } from "@/components/JsonLd";
 import { UmzugschecklisteClient } from "@/components/UmzugschecklisteClient";
@@ -6,9 +7,9 @@ import { pageCanonical } from "@/lib/site";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
-const PAGE_TITLE = "Vollständige Umzugscheckliste 2027: 48 Aufgaben von A bis Z";
+const PAGE_TITLE = "Vollständige Umzugscheckliste 2027: 50 Aufgaben von A bis Z";
 const PAGE_DESC =
-  "Die komplette Umzugscheckliste mit 48 Aufgaben in 7 Phasen, von der Kündigung bis zur Ummeldung. Zum Abhaken, Ihr Fortschritt wird gespeichert.";
+  "Die komplette Umzugscheckliste mit 50 Aufgaben in 7 Phasen, von der Kündigung bis zur Ummeldung. Zum Abhaken, Ihr Fortschritt wird gespeichert.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   keywords: ["Umzugscheckliste", "Umzug Checkliste PDF", "Umzug planen Liste"],
   ...pageCanonical("/checklisten/umzugscheckliste/"),
   openGraph: {
-    title: "Vollständige Umzugscheckliste 2027: 48 Aufgaben von A bis Z",
+    title: "Vollständige Umzugscheckliste 2027: 50 Aufgaben von A bis Z",
     description: PAGE_DESC,
     url: "/checklisten/umzugscheckliste/",
     type: "article",
@@ -71,7 +72,7 @@ export default function UmzugschecklistePage() {
     <>
       <JsonLd id="ld-umzugscheckliste-faq" data={faqLd} />
       <GuideLayout
-        title="Vollständige Umzugscheckliste: 48 Aufgaben in 7 Phasen"
+        title="Vollständige Umzugscheckliste: 50 Aufgaben in 7 Phasen"
         category="checklisten"
         categoryLabel="Checklisten"
         sections={sections}
@@ -80,12 +81,12 @@ export default function UmzugschecklistePage() {
           description: PAGE_DESC,
         }}
       >
-        <div className="space-y-6">
+        <div className="space-y-10">
 
           {/* Intro */}
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #FF7700" }}>
-            <h2 className="mb-2 text-lg font-bold text-[#0D2137]">Die vollständige Liste, nicht die komprimierte</h2>
-            <p className="text-sm leading-relaxed text-[#5A7A8A]">
+          <div className="border-t border-line pt-8">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Die vollständige Liste, nicht die komprimierte</h2>
+            <p className="leading-relaxed text-muted">
               Diese Checkliste deckt alle 7 Phasen eines Umzugs ab: von der Kündigung 8 Wochen vorher bis zur Ummeldung nach dem Einzug.
               Der Fortschritt wird automatisch im Browser gespeichert. Sie können jederzeit weitermachen.
               Drucken über den Button oben rechts.
@@ -93,13 +94,13 @@ export default function UmzugschecklistePage() {
           </div>
 
           {/* Interaktive Checkliste */}
-          <Suspense fallback={<p className="py-12 text-center text-[#5A7A8A]">Lädt…</p>}>
+          <Suspense fallback={<p className="py-12 text-center text-muted">Lädt…</p>}>
             <UmzugschecklisteClient />
           </Suspense>
 
           {/* Häufig vergessene Punkte */}
-          <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #FF7700" }}>
-            <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Diese 6 Punkte werden am häufigsten vergessen</h2>
+          <div className="border-t border-line pt-8">
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Diese 6 Punkte werden am häufigsten vergessen</h2>
             <ul className="space-y-2">
               {[
                 { label: "Nachsendeauftrag", text: "Muss mindestens 5 Werktage vor dem Umzug bestellt sein, nicht auf den letzten Tag warten." },
@@ -109,9 +110,9 @@ export default function UmzugschecklistePage() {
                 { label: "Online-Shop-Adressen", text: "Amazon, Zalando, eBay & Co. die neue Standardadresse setzen, bevor das erste Paket weggeht." },
                 { label: "Deutsche Rentenversicherung", text: "Wird von fast allen vergessen, obwohl relevant für spätere Rentenbescheide." },
               ].map((item) => (
-                <li key={item.label} className="flex items-start gap-2 text-sm text-[#5A7A8A]">
-                  <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full" style={{ backgroundColor: "#FF7700" }} />
-                  <span><strong className="text-[#0D2137]">{item.label}:</strong> {item.text}</span>
+                <li key={item.label} className="flex items-start gap-3 leading-relaxed text-muted">
+                  <span className="mt-2.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-link" />
+                  <span><strong className="text-ink">{item.label}:</strong> {item.text}</span>
                 </li>
               ))}
             </ul>
@@ -119,24 +120,12 @@ export default function UmzugschecklistePage() {
 
           {/* FAQ */}
           <section>
-            <h2 className="mb-4 text-xl font-bold text-[#0D2137]">Häufige Fragen</h2>
-            <div className="space-y-3">
-              {FAQS.map((faq) => (
-                <details key={faq.question} className="group rounded-2xl border border-slate-100 bg-white shadow-sm">
-                  <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-sm font-semibold text-[#0D2137]">
-                    {faq.question}
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-4 w-4 flex-shrink-0 text-[#FF7700] transition-transform group-open:rotate-180">
-                      <path d="M6 9l6 6 6-6" />
-                    </svg>
-                  </summary>
-                  <p className="px-5 pb-4 text-sm leading-relaxed text-[#5A7A8A]">{faq.answer}</p>
-                </details>
-              ))}
-            </div>
+            <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Häufige Fragen</h2>
+            <FaqAccordion items={FAQS} />
           </section>
 
           {/* CTA */}
-          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-800">
+          <div className="rounded-2xl bg-note p-5 text-sm text-ink">
             <strong>Umzugskosten noch nicht kalkuliert?</strong> Unser{" "}
             <a href="/rechner/" className="font-medium underline">kostenloser Rechner</a> zeigt, was ein Profi-Umzug in Ihrer Region realistisch kostet, ohne Datenweitergabe an Umzugsfirmen.
           </div>

@@ -19,11 +19,11 @@ const CATEGORY_LABELS: Record<Task["category"], string> = {
 };
 
 const CATEGORY_COLORS: Record<Task["category"], string> = {
-  vorbereitung: "#0088CC",
-  beladen: "#FF7700",
+  vorbereitung: "#0076B3",
+  beladen: "#0076B3",
   transport: "#0D2137",
-  entladen: "#FF7700",
-  einrichten: "#0088CC",
+  entladen: "#0076B3",
+  einrichten: "#0076B3",
 };
 
 const DEFAULT_TASKS: Omit<Task, "id" | "done">[] = [
@@ -76,16 +76,15 @@ export function UmzugstagPlaner() {
     <div className="space-y-6">
       {/* Startzeit */}
       <div
-        className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm"
-        style={{ borderLeft: "4px solid #0088CC" }}
+        className="border-t border-line pt-8"
       >
-        <h2 className="mb-3 text-lg font-bold text-[#0D2137]">Startzeit festlegen</h2>
+        <h2 className="mb-3 text-lg font-bold text-ink">Startzeit festlegen</h2>
         <div className="flex items-center gap-3">
-          <label className="text-sm text-[#5A7A8A]">Umzug beginnt um</label>
+          <label className="text-sm text-muted">Umzug beginnt um</label>
           <select
             value={startHour}
             onChange={(e) => setStartHour(Number(e.target.value))}
-            className="rounded-lg border border-slate-200 px-3 py-2 text-sm text-[#0D2137] font-medium"
+            className="rounded-lg border border-line px-3 py-2 text-sm text-ink font-medium"
           >
             {Array.from({ length: 15 }, (_, i) => i + 5).map((h) => (
               <option key={h} value={h}>
@@ -93,11 +92,11 @@ export function UmzugstagPlaner() {
               </option>
             ))}
           </select>
-          <span className="text-[#0D2137] font-bold">:</span>
+          <span className="text-ink font-bold">:</span>
           <select
             value={startMinute}
             onChange={(e) => setStartMinute(Number(e.target.value))}
-            className="rounded-lg border border-slate-200 px-3 py-2 text-sm text-[#0D2137] font-medium"
+            className="rounded-lg border border-line px-3 py-2 text-sm text-ink font-medium"
           >
             {[0, 15, 30, 45].map((m) => (
               <option key={m} value={m}>
@@ -105,29 +104,29 @@ export function UmzugstagPlaner() {
               </option>
             ))}
           </select>
-          <span className="text-sm text-[#5A7A8A]">Uhr</span>
+          <span className="text-sm text-muted">Uhr</span>
         </div>
-        <p className="mt-2 text-xs text-[#5A7A8A]">
+        <p className="mt-2 text-xs text-muted">
           Geschätzte Dauer: ca. {Math.floor(totalMinutes / 60)} Std. {totalMinutes % 60} Min. Fertig um ca.{" "}
-          <strong className="text-[#0D2137]">{formatTime(startTotalMin + totalMinutes)} Uhr</strong>
+          <strong className="text-ink">{formatTime(startTotalMin + totalMinutes)} Uhr</strong>
         </p>
       </div>
 
       {/* Fortschritt */}
-      <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
+      <div className="rounded-2xl border border-line bg-white p-5">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-sm font-bold text-[#0D2137]">Fortschritt</span>
-          <span className="text-sm font-bold" style={{ color: "#0088CC" }}>
+          <span className="text-sm font-bold text-ink">Fortschritt</span>
+          <span className="text-sm font-bold text-link">
             {progress}%
           </span>
         </div>
-        <div className="h-3 w-full rounded-full bg-[#EBF6FD] overflow-hidden">
+        <div className="h-3 w-full rounded-full bg-soft overflow-hidden">
           <div
             className="h-full rounded-full transition-all duration-300"
-            style={{ width: `${progress}%`, backgroundColor: progress === 100 ? "#22c55e" : "#0088CC" }}
+            style={{ width: `${progress}%`, backgroundColor: progress === 100 ? "#22c55e" : "#0076B3" }}
           />
         </div>
-        <p className="mt-2 text-xs text-[#5A7A8A]">
+        <p className="mt-2 text-xs text-muted">
           {tasks.filter((t) => t.done).length} von {tasks.length} Aufgaben erledigt
         </p>
       </div>
@@ -139,13 +138,13 @@ export function UmzugstagPlaner() {
           if (catTasks.length === 0) return null;
 
           return (
-            <div key={cat} className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+            <div key={cat} className="rounded-2xl border border-line bg-white p-6">
               <div className="mb-4 flex items-center gap-2">
                 <span
                   className="inline-block h-3 w-3 rounded-full"
                   style={{ backgroundColor: CATEGORY_COLORS[cat] }}
                 />
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#0D2137]">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-ink">
                   {CATEGORY_LABELS[cat]}
                 </h3>
               </div>
@@ -163,7 +162,7 @@ export function UmzugstagPlaner() {
                         className={`w-full flex items-start gap-3 rounded-xl px-4 py-3 text-left transition-colors ${
                           task.done
                             ? "bg-[#f0fdf4] border border-green-200"
-                            : "bg-[#FAFCFE] border border-slate-100 hover:border-[#0088CC]/30"
+                            : "bg-white border border-line hover:border-link/30"
                         }`}
                       >
                         <span
@@ -191,19 +190,19 @@ export function UmzugstagPlaner() {
                           <span
                             className={`text-sm ${
                               task.done
-                                ? "line-through text-[#5A7A8A]/60"
-                                : "text-[#0D2137] font-medium"
+                                ? "line-through text-muted/60"
+                                : "text-ink font-medium"
                             }`}
                           >
                             {task.label}
                           </span>
                         </div>
                         <div className="flex-shrink-0 text-right">
-                          <span className="text-xs font-medium text-[#0088CC]">
+                          <span className="text-xs font-medium text-link">
                             {taskStart} bis {taskEnd}
                           </span>
                           <br />
-                          <span className="text-xs text-[#5A7A8A]">
+                          <span className="text-xs text-muted">
                             {task.durationMin} Min.
                           </span>
                         </div>

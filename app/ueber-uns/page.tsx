@@ -19,9 +19,9 @@ export const metadata: Metadata = {
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm" style={{ borderLeft: "4px solid #0088CC" }}>
-      <h2 className="mb-3 text-lg font-bold text-[#0D2137]">{title}</h2>
-      <div className="space-y-3 text-sm leading-relaxed text-[#5A7A8A]">{children}</div>
+    <section className="border-t border-line pt-8">
+      <h2 className="mb-3 text-lg font-bold text-ink">{title}</h2>
+      <div className="space-y-3 text-sm leading-relaxed text-muted">{children}</div>
     </section>
   );
 }
@@ -32,28 +32,28 @@ export default function UeberUnsPage() {
       <JsonLd id="ld-ueber-uns" data={webPageOnlySchema({ path: "/ueber-uns/", title: TITLE, description: DESC })} />
       <div className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6">
         <Breadcrumbs items={[{ name: "Über uns", path: "/ueber-uns/" }]} />
-        <h1 className="mb-8 text-3xl font-bold text-[#0D2137]">Über uns</h1>
-        <div className="space-y-6">
+        <h1 className="mb-8 text-3xl font-bold text-ink">Über uns</h1>
+        <div className="space-y-12">
           <Section title="Wer dahintersteckt">
-            <p>meinumzugsrechner.de ist ein Projekt von <strong className="text-[#0D2137]">Denis Schmidt</strong>, 360ai, aus Frankenberg (Eder).</p>
+            <p>meinumzugsrechner.de ist ein Projekt von <strong className="text-ink">Denis Schmidt</strong>, 360ai, aus Frankenberg (Eder).</p>
           </Section>
           <Section title="Warum es die Seite gibt">
             <p>Wer wissen will, was ein Umzug kostet, landet oft in einem Formular und bekommt danach Anrufe. Hier sehen Sie den Preisrahmen sofort und entscheiden selbst, ob und wen Sie anfragen.</p>
           </Section>
           <Section title="Was mit Ihren Angaben passiert">
-            <p>Die Berechnung läuft in Ihrem Browser. Wir verkaufen keine Kontaktdaten und schicken Ihre Umzugsdaten an keine Firma. Mehr dazu im <Link href="/datenschutz/" className="font-medium text-[#0088CC] hover:underline">Datenschutz</Link>.</p>
+            <p>Die Berechnung läuft in Ihrem Browser. Wir verkaufen keine Kontaktdaten und schicken Ihre Umzugsdaten an keine Firma. Mehr dazu im <Link href="/datenschutz/" className="font-medium text-link hover:underline">Datenschutz</Link>.</p>
           </Section>
           <Section title="Wie sich die Seite finanziert">
             <p>Über Affiliate-Links, die als Anzeige gekennzeichnet sind, und über Partnerfirmen. Auf die berechneten Preise hat das keinen Einfluss.</p>
           </Section>
           <Section title="Woher die Zahlen kommen">
-            <p>Aus einem eigenen Rechenmodell, das wir mit veröffentlichten Preisspannen abgleichen. Wie das geht und wo es ungenau wird, steht unter <Link href="/so-rechnen-wir/" className="font-medium text-[#0088CC] hover:underline">So rechnen wir</Link>.</p>
+            <p>Aus einem eigenen Rechenmodell, das wir mit veröffentlichten Preisspannen abgleichen. Wie das geht und wo es ungenau wird, steht unter <Link href="/so-rechnen-wir/" className="font-medium text-link hover:underline">So rechnen wir</Link>.</p>
           </Section>
           <Section title="Fehler gefunden?">
-            <p>Schreiben Sie an <a href="mailto:info@meinumzugsrechner.de" className="font-medium text-[#0088CC] hover:underline">info@meinumzugsrechner.de</a>. Umzugsfirmen finden Infos unter <Link href="/partner/" className="font-medium text-[#0088CC] hover:underline">Partner werden</Link>.</p>
+            <p>Schreiben Sie an <a href="mailto:info@meinumzugsrechner.de" className="font-medium text-link hover:underline">info@meinumzugsrechner.de</a>. Umzugsfirmen finden Infos unter <Link href="/partner/" className="font-medium text-link hover:underline">Partner werden</Link>.</p>
           </Section>
-          <div className="rounded-2xl p-6 text-center" style={{ backgroundColor: "#EBF6FD" }}>
-            <Link href="/rechner/" className="inline-flex rounded-full bg-[#FFCC00] px-8 py-3 font-bold text-[#0D2137]">Umzugskosten berechnen</Link>
+          <div className="rounded-2xl p-6 text-center bg-soft">
+            <Link href="/rechner/" className="inline-flex rounded-full bg-yellow px-8 py-3 font-bold text-ink transition-colors hover:bg-[#F2C200]">Umzugskosten berechnen</Link>
           </div>
         </div>
       </div>

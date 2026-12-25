@@ -244,10 +244,10 @@ export default function EssentialKitPage() {
         description: "Was muss immer griffbereit sein und darf nicht im LKW verschwinden? 8 Kategorien im Überblick.",
       }}
     >
-      <div className="space-y-6">
+      <div className="space-y-10">
 
-        <p className="text-sm text-[#5A7A8A] leading-relaxed">
-          Diese Gegenstände sollten <strong className="text-[#0D2137]">nicht im LKW verschwinden</strong>,
+        <p className="leading-relaxed text-muted">
+          Diese Gegenstände sollten <strong className="text-ink">nicht im LKW verschwinden</strong>,
           sondern jederzeit griffbereit sein, entweder in einer separaten Tasche
           oder im Privatfahrzeug.
         </p>
@@ -256,10 +256,10 @@ export default function EssentialKitPage() {
           {items.map((section) => (
             <div
               key={section.category}
-              className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm"
+              className="rounded-2xl border border-line bg-white p-5"
             >
-              <h3 className="flex items-center gap-2 font-bold text-[#0D2137] mb-3">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl" style={{ backgroundColor: "#EBF6FD", color: "#0088CC" }}>
+              <h3 className="flex items-center gap-2 font-bold text-ink mb-3">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-soft text-link">
                   {section.icon}
                 </span>
                 {section.category}
@@ -267,8 +267,8 @@ export default function EssentialKitPage() {
               <ul className="space-y-2">
                 {section.entries.map((entry) => (
                   <li key={entry}>
-                    <label className="flex items-start gap-2 cursor-pointer text-sm text-[#5A7A8A]">
-                      <input type="checkbox" className="mt-0.5 flex-shrink-0" style={{ accentColor: "#FF7700" }} />
+                    <label className="flex items-start gap-2 cursor-pointer text-sm text-muted">
+                      <input type="checkbox" className="mt-0.5 flex-shrink-0 accent-link" />
                       <span>{entry}</span>
                     </label>
                   </li>
@@ -279,7 +279,7 @@ export default function EssentialKitPage() {
         </div>
 
         {/* Tip box */}
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-800">
+        <div className="rounded-2xl bg-note p-5 text-sm text-ink">
           <strong>Tipp: Die Survival-Tasche:</strong> Packen Sie diese Tasche am Abend vor dem Umzug. Sie enthält alles, was
           Sie in den ersten 24 Stunden benötigen, unabhängig davon, welche
           Kartons wann ausgepackt werden. Stellen Sie sie sichtbar beiseite und

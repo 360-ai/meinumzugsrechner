@@ -51,7 +51,6 @@ export default function MaterialtippsPage() {
     {
       label: "Verpackung",
       icon: <BoxIcon />,
-      color: "#0088CC",
       products: [
         {
           name: "Umzugskartons (25er-Set, zweiwellig)",
@@ -76,7 +75,6 @@ export default function MaterialtippsPage() {
     {
       label: "Schutz",
       icon: <ShieldIcon />,
-      color: "#FF7700",
       products: [
         {
           name: "Möbelschutzdecken (Set)",
@@ -107,7 +105,6 @@ export default function MaterialtippsPage() {
     {
       label: "Werkzeug & Transport",
       icon: <WrenchIcon />,
-      color: "#0D2137",
       products: [
         {
           name: "Möbeltransportgurt (Schultertragegurt)",
@@ -155,21 +152,20 @@ export default function MaterialtippsPage() {
     <div className="mx-auto max-w-5xl px-4 pb-16 pt-10 sm:px-6">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-[#0D2137] sm:text-4xl">
+        <h1 className="text-3xl font-bold text-ink sm:text-4xl">
           Materialtipps für Ihren Umzug
         </h1>
-        <p className="mt-3 text-[#5A7A8A]">
+        <p className="mt-3 text-muted">
           Empfohlenes Material für einen reibungslosen Umzug, kuratiert und verlinkt bei Amazon.
         </p>
       </div>
       <div
-        className="mb-10 rounded-2xl border p-5 text-sm"
-        style={{ borderColor: "#FF770040", backgroundColor: "#FFF3E8" }}
+        className="mb-10 rounded-2xl p-5 text-sm bg-note"
       >
-        <p className="mb-1 font-bold text-[#0D2137]">
+        <p className="mb-1 font-bold text-ink">
           Anzeige · Als Amazon-Partner verdiene ich an qualifizierten Käufen.
         </p>
-        <p className="text-[#5A7A8A] leading-relaxed">
+        <p className="text-muted leading-relaxed">
           meinumzugsrechner.de ist und bleibt kostenlos: kein Konto, kein Formular, keine
           Datenweitergabe. Damit das so bleibt, finanzieren wir uns über Amazon-Partnerlinks auf
           dieser Seite. Wenn Sie über einen unserer Links einkaufen, erhalten wir eine kleine
@@ -185,14 +181,12 @@ export default function MaterialtippsPage() {
           <section key={cat.label}>
             <div className="mb-5 flex items-center gap-3">
               <div
-                className="flex h-10 w-10 items-center justify-center rounded-xl"
-                style={{ backgroundColor: cat.color + "18", color: cat.color }}
+                className="flex h-10 w-10 items-center justify-center text-link"
               >
                 {cat.icon}
               </div>
               <h2
-                className="text-xl font-bold"
-                style={{ color: cat.color }}
+                className="text-2xl font-bold tracking-tight text-ink"
               >
                 {cat.label}
               </h2>
@@ -207,25 +201,24 @@ export default function MaterialtippsPage() {
                   data-umami-event-place="materialtipps"
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  className="group rounded-2xl border border-slate-100 bg-white p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col gap-3"
+                  className="group rounded-2xl border border-line bg-white p-6 transition-colors hover:border-link flex flex-col gap-3"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-bold text-[#0D2137] group-hover:text-[#0088CC] transition-colors">
+                    <h3 className="font-bold text-ink group-hover:text-link transition-colors">
                       {p.name}
                     </h3>
                     <span
-                      className="flex-shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold text-white"
-                      style={{ backgroundColor: cat.color }}
+                      className="flex-shrink-0 rounded-full bg-soft px-2 py-0.5 text-xs font-semibold text-ink"
                     >
                       {p.tag}
                     </span>
                   </div>
-                  <p className="text-sm text-[#5A7A8A]">{p.description}</p>
+                  <p className="text-sm text-muted">{p.description}</p>
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-[#0088CC] group-hover:underline">
+                    <span className="text-sm font-medium text-link group-hover:underline">
                       Bei Amazon ansehen →
                     </span>
-                    <span className="text-[10px] text-slate-400">Anzeige</span>
+                    <span className="text-xs text-muted">Anzeige</span>
                   </div>
                 </a>
               ))}
@@ -235,18 +228,17 @@ export default function MaterialtippsPage() {
       </div>
 
       {/* CTA */}
-      <div className="mt-14 rounded-2xl bg-[#EBF6FD] p-8 text-center">
-        <p className="text-lg font-bold text-[#0D2137] mb-2">
+      <div className="mt-14 rounded-2xl bg-soft p-8 text-center">
+        <p className="text-lg font-bold text-ink mb-2">
           Noch nicht sicher, was Ihr Umzug kostet?
         </p>
-        <p className="text-sm text-[#5A7A8A] mb-4">
+        <p className="text-sm text-muted mb-4">
           Jetzt Umzugskosten als realistischen Preiskorridor schätzen, kostenlos und ohne
           Datenweitergabe an Umzugsfirmen.
         </p>
         <a
           href="/rechner/"
-          className="inline-flex items-center justify-center rounded-full px-8 py-3 text-sm font-bold text-[#0D2137] transition-opacity hover:opacity-90"
-          style={{ backgroundColor: "#FFCC00" }}
+          className="inline-flex items-center justify-center rounded-full px-8 py-3 text-sm font-bold text-ink transition-colors bg-yellow hover:bg-[#F2C200]"
         >
           Zum Umzugskosten-Rechner →
         </a>

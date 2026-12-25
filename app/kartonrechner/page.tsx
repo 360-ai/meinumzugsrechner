@@ -39,35 +39,35 @@ export default function KartonrechnerPage() {
       <JsonLd id="ld-kartonrechner" data={ld} />
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-[#0D2137] sm:text-4xl">
+          <h1 className="text-3xl font-bold text-ink sm:text-4xl">
             Kartonrechner für den Umzug
           </h1>
-          <p className="mt-3 leading-relaxed text-[#5A7A8A]">
+          <p className="mt-3 leading-relaxed text-muted">
             Der Kartonrechner gibt Ihnen in wenigen Klicks einen Richtwert für Ihren
             Kartonbedarf. Statt nur eine pauschale Zimmerzahl zu nutzen, rechnen Sie nach
             Packzonen: Räume, Küche, Bücher, Kleidung, Zerbrechliches und Stauraum.
           </p>
         </div>
-        <Suspense fallback={<p className="py-12 text-center text-[#5A7A8A]">Lädt…</p>}>
+        <Suspense fallback={<p className="py-12 text-center text-muted">Lädt…</p>}>
           <TrackedTool tool="carton"><KartonrechnerClient /></TrackedTool>
         </Suspense>
 
         <section className="mt-10 space-y-4">
-          <h2 className="text-xl font-bold text-[#0D2137]">Wofür der Rechner gut ist</h2>
-          <p className="text-sm leading-relaxed text-[#5A7A8A]">
+          <h2 className="text-xl font-bold text-ink">Wofür der Rechner gut ist</h2>
+          <p className="text-sm leading-relaxed text-muted">
             Der Richtwert hilft vor allem bei der Einkaufsplanung: Wie viele Alltagskartons
             sollten bereitstehen, wie viel Reserve ist sinnvoll und welche Inhalte brauchen eher
             kleine, stabile oder gut gepolsterte Kartons. Gerade bei größeren Haushalten spart das
             unnötige Nachbestellungen kurz vor dem Umzug.
           </p>
-          <p className="text-sm leading-relaxed text-[#5A7A8A]">
+          <p className="text-sm leading-relaxed text-muted">
             Wenn Sie zusätzlich abschätzen möchten, welches Fahrzeug Sie brauchen oder was ein
             professioneller Umzug ungefähr kostet, passen dazu auch unser{" "}
-            <a href="/lkw-rechner/" className="text-[#0088CC] hover:underline">
+            <a href="/lkw-rechner/" className="text-link hover:underline">
               LKW-Rechner
             </a>{" "}
             und der{" "}
-            <a href="/rechner/" className="text-[#0088CC] hover:underline">
+            <a href="/rechner/" className="text-link hover:underline">
               schnelle Umzugskosten-Rechner
             </a>
             .
@@ -75,8 +75,8 @@ export default function KartonrechnerPage() {
         </section>
 
         <section className="mt-10 space-y-4">
-          <h2 className="text-xl font-bold text-[#0D2137]">Praktische Faustregeln</h2>
-          <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#5A7A8A]">
+          <h2 className="text-xl font-bold text-ink">Praktische Faustregeln</h2>
+          <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted">
             <li>Schwere Inhalte lieber auf mehrere kleine, tragbare Kartons verteilen.</li>
             <li>Hängende Kleidung separat planen, wenn sie nicht gefaltet werden soll.</li>
             <li>Glas, Elektronik und Erinnerungsstücke brauchen mehr Polsterraum als gedacht.</li>
@@ -85,7 +85,7 @@ export default function KartonrechnerPage() {
         </section>
 
         <section className="mt-14" id="faq-kartonrechner" aria-labelledby="faq-kartonrechner-h">
-          <h2 id="faq-kartonrechner-h" className="mb-6 text-xl font-bold text-[#0D2137]">
+          <h2 id="faq-kartonrechner-h" className="mb-6 text-xl font-bold text-ink">
             Häufige Fragen zum Kartonbedarf
           </h2>
           <FaqAccordion items={KARTONRECHNER_FAQS} />
