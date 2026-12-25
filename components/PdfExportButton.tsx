@@ -56,7 +56,7 @@ export function PdfExportButton({ form, result, className }: Props) {
       y += 16;
       // Keep the heading with the first lines of its section.
       ensureSpace(85);
-      doc.setDrawColor(0, 136, 204);
+      doc.setDrawColor(0, 118, 179);
       doc.line(margin, y - 16, pageWidth - margin, y - 16);
       addText(title, { size: 13, bold: true, gap: 4 });
     };

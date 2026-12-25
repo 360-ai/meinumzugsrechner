@@ -15,7 +15,7 @@ export function PrintButton({ title, category, categoryLabel, sections }: Props)
     trackAction("guide_pdf");
     if (sections && title && category && categoryLabel) {
       const { generateGuidePdf } = await import("@/lib/generateGuidePdf");
-      generateGuidePdf(title, category, categoryLabel, sections);
+      generateGuidePdf(title, categoryLabel, sections);
     } else {
       window.print();
     }
