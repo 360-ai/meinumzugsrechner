@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GuideCalculatorBox } from "@/components/GuideCalculatorBox";
 import { JsonLd } from "@/components/JsonLd";
 import { PrintButton } from "@/components/PrintButton";
 import { getRelatedGuides } from "@/lib/related-guides";
@@ -66,6 +67,8 @@ export function GuideLayout({ title, category, categoryLabel, children, sections
         </p>
         <p className="text-2xl font-bold text-[#0D2137]">{title}</p>
       </div>
+
+      {articleSeo ? <GuideCalculatorBox path={articleSeo.path} /> : null}
 
       {/* Content */}
       <div className="space-y-6">{children}</div>

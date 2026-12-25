@@ -155,7 +155,8 @@ export default function DatenschutzPage() {
           <p>
             Zusätzlich zählen wir, ob ein Rechner gestartet, welcher Schritt erreicht, eine Eingabe als
             unvollständig gemeldet oder ein Ergebnis angezeigt wurde, ob ein PDF gespeichert oder die
-            E-Mail-Vorlage geöffnet wurde und welcher Amazon- oder Partnerlink angeklickt wurde. Übertragen
+            E-Mail-Vorlage geöffnet wurde, ob ein Hinweis im Ratgeber zum Rechner geführt hat und welcher
+            Amazon- oder Partnerlink angeklickt wurde. Übertragen
             wird nur die jeweilige Kategorie, nicht der Inhalt Ihrer Eingaben und nicht der berechnete Preis.
           </p>
           <p>

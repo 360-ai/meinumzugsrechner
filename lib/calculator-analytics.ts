@@ -1,6 +1,6 @@
 type Mode = "quick" | "detail";
 type Event = "calculator_start" | "calculator_step" | "calculator_validation_error" | "calculator_submit" | "calculator_result";
-export const ACTIONS = ["result_pdf", "guide_pdf", "offer_mail"] as const;
+export const ACTIONS = ["result_pdf", "guide_pdf", "offer_mail", "guide_calculator"] as const;
 export const TOOLS = ["carton", "truck", "clearance", "compare", "moving_day"] as const;
 export type Action = (typeof ACTIONS)[number];
 export type Tool = (typeof TOOLS)[number];
