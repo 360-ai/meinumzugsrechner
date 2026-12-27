@@ -1,5 +1,6 @@
 "use client";
 
+import { AMAZON_HINWEIS, amazonLink } from "@/lib/amazon";
 import { calculateUmzug } from "@/lib/calculate";
 import { trackAction, trackCalculatorEvent } from "@/lib/calculator-analytics";
 import { buildMailtoLink } from "@/lib/export-summary";
@@ -59,6 +60,20 @@ function SelfMove({ volume, showCartons }: { volume: number; showCartons: boolea
         <p>
           Kartonbedarf: <strong className="text-ink">{describeVolume(volume).cartonRange}</strong>.{" "}
           <Link href="/kartonrechner/" className="font-medium text-link hover:underline">Genauer berechnen</Link>
+          <span className="mt-1 block">
+            <a
+              href={AFFILIATE_PRODUCTS[0].href}
+              data-umami-event="affiliate_click"
+              data-umami-event-product={AFFILIATE_PRODUCTS[0].name}
+              data-umami-event-place="kartonbedarf"
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              className="font-medium text-link hover:underline"
+            >
+              Umzugskartons im 25er-Set bei Amazon ansehen
+            </a>{" "}
+            <span className="text-sm">(Anzeige)</span>
+          </span>
         </p>
       )}
       <p>
@@ -216,32 +231,32 @@ const AFFILIATE_PRODUCTS = [
   {
     name: "Umzugskartons (25er Set)",
     desc: "Stabile Kartons in Standardgröße",
-    href: "https://www.amazon.de/dp/B00PB03S5S?th=1&linkCode=ll2&tag=360ai07-21&linkId=daf33927954badc9c41f9b6f511f8880&ref_=as_li_ss_tl",
+    href: amazonLink("B00PB03S5S"),
   },
   {
     name: "Packpapier / Einschlagpapier",
     desc: "Schützt Glas und Porzellan beim Transport",
-    href: "https://www.amazon.de/dp/B00EZNLETE?th=1&linkCode=ll2&tag=360ai07-21&linkId=c6f0137dec88e55dad4d8d7cd4340dfe&ref_=as_li_ss_tl",
+    href: amazonLink("B00EZNLETE"),
   },
   {
     name: "Tesaband-Abroller",
     desc: "Set mit Abroller, verschließt Kartons schnell",
-    href: "https://www.amazon.de/dp/B000Z6F7IY?th=1&linkCode=ll2&tag=360ai07-21&linkId=f267f7b78cfc1ab09414ffdbda3816a5&ref_=as_li_ss_tl",
+    href: amazonLink("B000Z6F7IY"),
   },
   {
     name: "Umzugsdecke / Möbelschutz",
     desc: "Schützt Möbel vor Kratzern beim Transport",
-    href: "https://www.amazon.de/dp/B01MRO5PDS?th=1&linkCode=ll2&tag=360ai07-21&linkId=2b97ce31d5c7d6ee19188b2c2040391f&ref_=as_li_ss_tl",
+    href: amazonLink("B01MRO5PDS"),
   },
   {
     name: "Matratzenhülle",
     desc: "Schützt die Matratze vor Schmutz und Feuchtigkeit",
-    href: "https://www.amazon.de/dp/B0C4LJ1G2L?th=1&linkCode=ll2&tag=360ai07-21&linkId=8173093651701ca711fa75799aec885b&ref_=as_li_ss_tl",
+    href: amazonLink("B0C4LJ1G2L"),
   },
   {
     name: "Möbelroller / Möbelheber",
     desc: "Schwere Möbel einfach verschieben",
-    href: "https://www.amazon.de/dp/B0B3XTLW16?th=1&linkCode=ll2&tag=360ai07-21&linkId=39f564236de8640276eac05f420c0dbb&ref_=as_li_ss_tl",
+    href: amazonLink("B0B3XTLW16"),
   },
 ];
 
@@ -269,7 +284,7 @@ function AffiliateProdukte() {
         ))}
       </ul>
       <p className="text-sm">
-        * Affiliate-Links: Als Amazon-Partner verdienen wir an qualifizierten Käufen. Für Sie ändert sich der Preis nicht.
+        * Affiliate-Links: {AMAZON_HINWEIS} Für Sie ändert sich der Preis nicht.
       </p>
     </Card>
   );

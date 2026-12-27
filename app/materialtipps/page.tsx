@@ -1,3 +1,4 @@
+import { AMAZON_HINWEIS, amazonLink } from "@/lib/amazon";
 import { JsonLd } from "@/components/JsonLd";
 import { webPageOnlySchema } from "@/lib/schema";
 import { pageCanonical } from "@/lib/site";
@@ -41,10 +42,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-// ─── Amazon Partnerprogramm (Tag: 360ai07-21) ────────────────────────────────
-// Links via SiteStripe generiert, bei Produktwechsel neuen Link aus SiteStripe
-// holen und href direkt ersetzen.
-// ─────────────────────────────────────────────────────────────────────────────
+// Partner-ID und Linkaufbau stehen in lib/amazon.ts.
 
 export default function MaterialtippsPage() {
   const categories = [
@@ -56,19 +54,19 @@ export default function MaterialtippsPage() {
           name: "Umzugskartons (25er-Set, zweiwellig)",
           description: "Stabile doppelwellige Kartons mit Grifflöchern, bewährt für Haushaltsumzüge aller Größen.",
           tag: "Bestseller",
-          href: "https://www.amazon.de/dp/B00PB03S5S?th=1&linkCode=ll2&tag=360ai07-21&linkId=daf33927954badc9c41f9b6f511f8880&ref_=as_li_ss_tl",
+          href: amazonLink("B00PB03S5S"),
         },
         {
           name: "Packpapier / Einschlagpapier",
           description: "Unbedrucktes Papier in Industriequalität für Glas, Porzellan und Keramik. Schützt besser als Zeitungspapier.",
           tag: "Empfohlen",
-          href: "https://www.amazon.de/dp/B00EZNLETE?th=1&linkCode=ll2&tag=360ai07-21&linkId=c6f0137dec88e55dad4d8d7cd4340dfe&ref_=as_li_ss_tl",
+          href: amazonLink("B00EZNLETE"),
         },
         {
           name: "Paketband-Abroller (tesa-Set)",
           description: "Abroller mit Paketbändern im Set. Macht das Verschließen schwerer Kartons deutlich schneller und sicherer.",
           tag: "Zeitsparend",
-          href: "https://www.amazon.de/dp/B000Z6F7IY?th=1&linkCode=ll2&tag=360ai07-21&linkId=f267f7b78cfc1ab09414ffdbda3816a5&ref_=as_li_ss_tl",
+          href: amazonLink("B000Z6F7IY"),
         },
       ],
     },
@@ -80,25 +78,25 @@ export default function MaterialtippsPage() {
           name: "Möbelschutzdecken (Set)",
           description: "Gepolsterte Decken für Holzmöbel, Türfronten und empfindliche Oberflächen beim Transport.",
           tag: "Top-Qualität",
-          href: "https://www.amazon.de/dp/B01MRO5PDS?th=1&linkCode=ll2&tag=360ai07-21&linkId=2b97ce31d5c7d6ee19188b2c2040391f&ref_=as_li_ss_tl",
+          href: amazonLink("B01MRO5PDS"),
         },
         {
           name: "Stretchfolie transparent",
           description: "Hält Schubladen und Türen geschlossen, bündelt Stangen, schützt Polstermöbel vor Schmutz.",
           tag: "Vielseitig",
-          href: "https://www.amazon.de/dp/B08GNNDDWH?th=1&linkCode=ll2&tag=360ai07-21&linkId=a921fd7ec6200dd0cad0d1d9d5953c12&ref_=as_li_ss_tl",
+          href: amazonLink("B08GNNDDWH"),
         },
         {
           name: "Luftpolsterfolie (40 cm Breite)",
           description: "Für zerbrechliche Gegenstände, die kein Papier ausreichend schützt: Figuren, Elektronik, Vasen.",
           tag: "Stoßschutz",
-          href: "https://www.amazon.de/dp/B09685PW98?th=1&linkCode=ll2&tag=360ai07-21&linkId=3a53e6122d5c2dfeabdf434fbb895015&ref_=as_li_ss_tl",
+          href: amazonLink("B09685PW98"),
         },
         {
           name: "Matratzenhülle / Matratzenfolie",
           description: "Schützt die Matratze vor Schmutz, Feuchtigkeit und Beschädigungen beim Transport.",
           tag: "Hygieneschutz",
-          href: "https://www.amazon.de/dp/B0C4LJ1G2L?th=1&linkCode=ll2&tag=360ai07-21&linkId=8173093651701ca711fa75799aec885b&ref_=as_li_ss_tl",
+          href: amazonLink("B0C4LJ1G2L"),
         },
       ],
     },
@@ -110,31 +108,31 @@ export default function MaterialtippsPage() {
           name: "Möbeltransportgurt (Schultertragegurt)",
           description: "Verteilt das Gewicht auf Schultern und Hüfte statt auf den Rücken. Hilfreich bei schweren Möbeln.",
           tag: "Rückenschonend",
-          href: "https://www.amazon.de/dp/B0CFPP9GW2?linkCode=ll2&tag=360ai07-21&linkId=188da7fdeee4cbc5b3e808bff4206bf5&ref_=as_li_ss_tl",
+          href: amazonLink("B0CFPP9GW2"),
         },
         {
           name: "Möbelheber / Möbelroller",
           description: "Für glatten Untergrund: Kühlschrank, Waschmaschine oder Schrank mühelos alleine bewegen.",
           tag: "Zeitsparer",
-          href: "https://www.amazon.de/dp/B0B3XTLW16?th=1&linkCode=ll2&tag=360ai07-21&linkId=39f564236de8640276eac05f420c0dbb&ref_=as_li_ss_tl",
+          href: amazonLink("B0B3XTLW16"),
         },
         {
           name: "Spanngurte / Zurrgurte mit Ratsche",
           description: "Sichern Ladung im LKW gegen Verrutschen. Bei Eigenumzug mit Mietfahrzeug Pflicht.",
           tag: "Ladungssicherung",
-          href: "https://www.amazon.de/dp/B09VPD324B?th=1&linkCode=ll2&tag=360ai07-21&linkId=dfa24ee1f8e33eac4c802ff050fabb11&ref_=as_li_ss_tl",
+          href: amazonLink("B09VPD324B"),
         },
         {
           name: "Werkzeugkoffer (bestückt, Alu)",
           description: "Beim Umzug unverzichtbar: Möbel zerlegen, aufbauen, Haken montieren: alles Nötige in einem Koffer.",
           tag: "Komplett-Set",
-          href: "https://www.amazon.de/dp/B005ERFK9U?th=1&linkCode=ll2&tag=360ai07-21&linkId=070920e6d3ff97c656e9ba8eaef38d3c&ref_=as_li_ss_tl",
+          href: amazonLink("B005ERFK9U"),
         },
         {
           name: "Arbeitshandschuhe (ATG MaxiFlex)",
           description: "Rutschfeste Montagehandschuhe für sicheren Grip beim Tragen schwerer Kartons und Möbel.",
           tag: "Griffsicher",
-          href: "https://www.amazon.de/dp/B07B8TNL1J?th=1&linkCode=ll2&tag=360ai07-21&linkId=94694481e16023b6ada3f7dbba3fa38e&ref_=as_li_ss_tl",
+          href: amazonLink("B07B8TNL1J"),
         },
       ],
     },
@@ -163,7 +161,7 @@ export default function MaterialtippsPage() {
         className="mb-10 rounded-2xl p-5 text-sm bg-note"
       >
         <p className="mb-1 font-bold text-ink">
-          Anzeige · Als Amazon-Partner verdiene ich an qualifizierten Käufen.
+          Anzeige · {AMAZON_HINWEIS}
         </p>
         <p className="text-muted leading-relaxed">
           meinumzugsrechner.de ist und bleibt kostenlos: kein Konto, kein Formular, keine
