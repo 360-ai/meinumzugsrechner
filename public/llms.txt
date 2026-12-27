@@ -1,6 +1,6 @@
 # meinumzugsrechner.de
 
-> Kostenloser Umzugskostenrechner für Deutschland. Ohne Anmeldung, ohne Weitergabe der Eingaben an Umzugsfirmen. Betreiber: Denis Schmidt, 360ai, Frankenberg (Eder).
+> Kostenloser Umzugskostenrechner für Deutschland. Ohne Anmeldung, ohne Weitergabe der Eingaben an Umzugsfirmen. Betreiber: Denis Schmidt, desario, Frankenberg (Eder).
 
 Alle Beträge sind Richtwerte aus einem eigenen Rechenmodell, abgeglichen mit veröffentlichten Preisspannen. Sie sind keine Angebote und keine eigene Markterhebung.
 

@@ -31,7 +31,7 @@ export default function ImpressumPage() {
           <p>
             <strong className="text-ink">Denis Schmidt</strong>
             <br />
-            Geschäftlich unter der Bezeichnung <strong>360ai</strong>
+            Geschäftlich unter der Bezeichnung <strong>desario</strong>
             <br />
             Wangershäuser Str. 7
             <br />

@@ -36,7 +36,7 @@ export default function DatenschutzPage() {
           <p>
             Verantwortlich im Sinne der DSGVO ist:
             <br />
-            <strong className="text-ink">Denis Schmidt</strong> (geschäftlich <strong>360ai</strong>)
+            <strong className="text-ink">Denis Schmidt</strong> (geschäftlich <strong>desario</strong>)
             <br />
             Wangershäuser Str. 7, 35066 Frankenberg (Eder), Deutschland
           </p>
@@ -137,7 +137,7 @@ export default function DatenschutzPage() {
         <Section num="7" title="Datensparsame Webanalyse mit Umami">
           <p>
             Diese Website nutzt die selbst gehostete Open-Source-Software <strong>Umami</strong> zur
-            statistischen Auswertung von Seitenaufrufen und einzelnen Nutzungsschritten. Die Umami-Instanz wird von 360ai unter{" "}
+            statistischen Auswertung von Seitenaufrufen und einzelnen Nutzungsschritten. Die Umami-Instanz wird von desario unter{" "}
             <strong>stats.360-ai.org</strong> auf eigener Infrastruktur betrieben.
           </p>
           <p>

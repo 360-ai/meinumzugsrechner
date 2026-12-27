@@ -35,7 +35,7 @@ export default function UeberUnsPage() {
         <h1 className="mb-8 text-3xl font-bold text-ink">Über uns</h1>
         <div className="space-y-12">
           <Section title="Wer dahintersteckt">
-            <p>meinumzugsrechner.de ist ein Projekt von <strong className="text-ink">Denis Schmidt</strong>, 360ai, aus Frankenberg (Eder).</p>
+            <p>meinumzugsrechner.de ist ein Projekt von <strong className="text-ink">Denis Schmidt</strong>, desario, aus Frankenberg (Eder).</p>
           </Section>
           <Section title="Warum es die Seite gibt">
             <p>Wer wissen will, was ein Umzug kostet, landet oft in einem Formular und bekommt danach Anrufe. Hier sehen Sie den Preisrahmen sofort und entscheiden selbst, ob und wen Sie anfragen.</p>

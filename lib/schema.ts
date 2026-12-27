@@ -25,7 +25,7 @@ export function organizationAndWebsiteSchema() {
       {
         "@type": "Organization",
         "@id": ORG_ID,
-        name: "360ai",
+        name: "desario",
         url: origin,
         logo: { "@type": "ImageObject", url: `${origin}/logo.png` },
         brand: { "@type": "Brand", name: SITE_NAME },
