@@ -1,4 +1,5 @@
 import { AMAZON_HINWEIS, amazonLink } from "@/lib/amazon";
+import { AMAZON_BUTTON } from "@/components/AmazonProducts";
 import { JsonLd } from "@/components/JsonLd";
 import { webPageOnlySchema } from "@/lib/schema";
 import { pageCanonical } from "@/lib/site";
@@ -199,23 +200,21 @@ export default function MaterialtippsPage() {
                   data-umami-event-place="materialtipps"
                   target="_blank"
                   rel="noopener noreferrer sponsored"
-                  className="group rounded-2xl border border-line bg-white p-6 transition-colors hover:border-link flex flex-col gap-3"
+                  className="group flex flex-col gap-3 rounded-2xl bg-soft p-6"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-bold text-ink group-hover:text-link transition-colors">
+                    <h3 className="text-lg font-bold leading-snug text-ink">
                       {p.name}
                     </h3>
                     <span
-                      className="flex-shrink-0 rounded-full bg-soft px-2 py-0.5 text-xs font-semibold text-ink"
+                      className="flex-shrink-0 rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-ink"
                     >
                       {p.tag}
                     </span>
                   </div>
                   <p className="text-sm text-muted">{p.description}</p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm font-medium text-link group-hover:underline">
-                      Bei Amazon ansehen →
-                    </span>
+                  <div className="mt-auto flex items-center justify-between gap-3">
+                    <span className={AMAZON_BUTTON}>Bei Amazon ansehen</span>
                     <span className="text-xs text-muted">Anzeige</span>
                   </div>
                 </a>
