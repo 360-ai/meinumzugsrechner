@@ -1,6 +1,6 @@
 "use client";
 
-import { AMAZON_HINWEIS, amazonLink } from "@/lib/amazon";
+import { cartonSetRange } from "@/lib/amazon";
 import { calculateUmzug } from "@/lib/calculate";
 import { trackAction, trackCalculatorEvent } from "@/lib/calculator-analytics";
 import { buildMailtoLink } from "@/lib/export-summary";
@@ -13,6 +13,7 @@ import type { CalculateResult, UmzugFormData } from "@/lib/types";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import { AmazonLink, AmazonProducts } from "./AmazonProducts";
 import { ErgebnisKorridor } from "./ErgebnisKorridor";
 import { PdfExportButton } from "./PdfExportButton";
 
@@ -40,6 +41,8 @@ function describeInput(form: UmzugFormData): string {
 }
 
 function SelfMove({ volume, showCartons }: { volume: number; showCartons: boolean }) {
+  const { cartonRange } = describeVolume(volume);
+  const sets = cartonSetRange(cartonRange);
   return (
     <Card title="Selbst fahren: So viele Touren wären es">
       <ul className="divide-y divide-line border-y border-line">
@@ -58,21 +61,11 @@ function SelfMove({ volume, showCartons }: { volume: number; showCartons: boolea
       </ul>
       {showCartons && (
         <p>
-          Kartonbedarf: <strong className="text-ink">{describeVolume(volume).cartonRange}</strong>.{" "}
+          Kartonbedarf: <strong className="text-ink">{cartonRange}</strong>.{" "}
           <Link href="/kartonrechner/" className="font-medium text-link hover:underline">Genauer berechnen</Link>
           <span className="mt-1 block">
-            <a
-              href={AFFILIATE_PRODUCTS[0].href}
-              data-umami-event="affiliate_click"
-              data-umami-event-product={AFFILIATE_PRODUCTS[0].name}
-              data-umami-event-place="kartonbedarf"
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              className="font-medium text-link hover:underline"
-            >
-              Umzugskartons im 25er-Set bei Amazon ansehen
-            </a>{" "}
-            <span className="text-sm">(Anzeige)</span>
+            {sets && <>Das sind {sets} mit je 25 Stück. </>}
+            <AmazonLink product="kartons" place="kartonbedarf">Umzugskartons bei Amazon ansehen</AmazonLink>
           </span>
         </p>
       )}
@@ -227,65 +220,10 @@ export function ErgebnisClient() {
   );
 }
 
-const AFFILIATE_PRODUCTS = [
-  {
-    name: "Umzugskartons (25er Set)",
-    desc: "Stabile Kartons in Standardgröße",
-    href: amazonLink("B00PB03S5S"),
-  },
-  {
-    name: "Packpapier / Einschlagpapier",
-    desc: "Schützt Glas und Porzellan beim Transport",
-    href: amazonLink("B00EZNLETE"),
-  },
-  {
-    name: "Tesaband-Abroller",
-    desc: "Set mit Abroller, verschließt Kartons schnell",
-    href: amazonLink("B000Z6F7IY"),
-  },
-  {
-    name: "Umzugsdecke / Möbelschutz",
-    desc: "Schützt Möbel vor Kratzern beim Transport",
-    href: amazonLink("B01MRO5PDS"),
-  },
-  {
-    name: "Matratzenhülle",
-    desc: "Schützt die Matratze vor Schmutz und Feuchtigkeit",
-    href: amazonLink("B0C4LJ1G2L"),
-  },
-  {
-    name: "Möbelroller / Möbelheber",
-    desc: "Schwere Möbel einfach verschieben",
-    href: amazonLink("B0B3XTLW16"),
-  },
-];
-
 function AffiliateProdukte() {
   return (
     <Card title="Material für den Umzug">
-      <p className="text-sm">Anzeige</p>
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {AFFILIATE_PRODUCTS.map((p) => (
-          <li key={p.name}>
-            <a
-              href={p.href}
-              data-umami-event="affiliate_click"
-              data-umami-event-product={p.name}
-              data-umami-event-place="ergebnis"
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              className="block h-full rounded-xl border border-line p-4 transition-colors hover:border-link"
-            >
-              <strong className="block text-ink">{p.name} *</strong>
-              <span className="block text-sm">{p.desc}</span>
-              <span className="mt-1 block text-sm font-bold text-link">Bei Amazon ansehen</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p className="text-sm">
-        * Affiliate-Links: {AMAZON_HINWEIS} Für Sie ändert sich der Preis nicht.
-      </p>
+      <AmazonProducts products={["kartons", "packpapier", "klebeband", "decken", "matratze", "roller"]} place="ergebnis" />
     </Card>
   );
 }

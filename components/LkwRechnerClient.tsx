@@ -8,6 +8,7 @@ import {
 } from "@/lib/move-logistics";
 import Link from "next/link";
 import { useState } from "react";
+import { AmazonProducts } from "./AmazonProducts";
 
 type InputMode = "zimmer" | "m3";
 
@@ -152,6 +153,14 @@ export function LkwRechnerClient() {
             );
           })}
         </div>
+      </div>
+
+      <div>
+        <h2 className="mb-2 text-lg font-bold text-ink">Ladung sichern und Möbel schützen</h2>
+        <p className="mb-4 text-sm leading-relaxed text-muted">
+          Fragen Sie beim Vermieter nach, ob Gurte und Decken dabei sind. Falls nicht, planen Sie beides vor der Fahrt ein.
+        </p>
+        <AmazonProducts products={["spanngurte", "decken", "roller"]} place="lkw-rechner" />
       </div>
 
       <div

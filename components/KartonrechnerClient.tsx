@@ -10,8 +10,10 @@ import {
   type WohndauerLevel,
 } from "@/lib/carton-estimate";
 import { MAX_ROOM_SELECTION } from "@/lib/move-logistics";
+import { cartonSets } from "@/lib/amazon";
 import Link from "next/link";
 import { useState } from "react";
+import { AmazonProducts } from "./AmazonProducts";
 
 type CounterKey = "rooms" | "bookMeters" | "kitchenCabinets" | "wardrobeMeters";
 
@@ -126,6 +128,8 @@ export function KartonrechnerClient() {
   };
 
   const estimate = calculateCartonEstimate(state);
+  const standardCartons = estimate.total - estimate.breakdown.heavy - estimate.breakdown.wardrobe;
+  const sets = cartonSets(standardCartons);
   const load = describeCartonLoad(estimate.total);
   const activeHousehold = HOUSEHOLD_OPTIONS.find((o) => o.value === state.householdLevel);
 
@@ -272,6 +276,16 @@ export function KartonrechnerClient() {
             );
           })}
         </div>
+      </div>
+
+      <div>
+        <h2 className="mb-2 text-lg font-bold text-ink">Passendes Material</h2>
+        <p className="mb-4 text-sm leading-relaxed text-muted">
+          Für {standardCartons} Alltags- und Schutzkartons samt Reserve brauchen Sie{" "}
+          <strong className="text-ink">{sets === 1 ? "1 Set" : `${sets} Sets`} mit je 25 Kartons</strong>. Für Bücher
+          und Werkzeug nehmen Sie besser kleinere Kartons, Kleiderboxen kommen extra dazu.
+        </p>
+        <AmazonProducts products={["kartons", "packpapier", "klebeband"]} place="kartonrechner" />
       </div>
 
       <div>

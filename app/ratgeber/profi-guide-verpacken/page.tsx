@@ -1,3 +1,4 @@
+import { AmazonProducts } from "@/components/AmazonProducts";
 import { GuideLayout } from "@/components/GuideLayout";
 import type { GuideSection } from "@/lib/generateGuidePdf";
 import { pageCanonical } from "@/lib/site";
@@ -223,6 +224,16 @@ export default function ProfiGuideVerpackenPage() {
               <span>Priorität beim Auspacken (z. B. &bdquo;Tag 1&ldquo;, &bdquo;später&ldquo;)</span>
             </li>
           </ul>
+        </div>
+
+        {/* Material */}
+        <div className="border-t border-line pt-8">
+          <h2 className="mb-4 text-xl font-bold text-ink sm:text-2xl">Material zum Packen</h2>
+          <p className="mb-4 leading-relaxed text-muted">
+            Wie viele Kartons Sie brauchen, zeigt der{" "}
+            <a href="/kartonrechner/" className="font-medium text-link hover:underline">Kartonrechner</a>.
+          </p>
+          <AmazonProducts products={["kartons", "packpapier", "klebeband"]} place="ratgeber-verpacken" />
         </div>
 
       </div>

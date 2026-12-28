@@ -87,7 +87,8 @@ export default function DatenschutzPage() {
 
         <Section num="4" title="Affiliate-Links (Amazon Partnerprogramm)">
           <p>
-            Diese Website nimmt am Amazon-Partnerprogramm teil. Auf den Seiten /materialtipps/ und /ergebnis/
+            Diese Website nimmt am Amazon-Partnerprogramm teil. Auf mehreren Seiten, zum Beispiel den
+            Materialtipps, der Ergebnisseite, dem Karton- und LKW-Rechner sowie in Checklisten und Ratgebern,
             sind Produkte bei Amazon verlinkt. Beim Klick auf einen solchen Link und bei einem anschließenden
             Kauf erhalten wir eine Provision; der Preis für Sie ändert sich dadurch nicht.
           </p>

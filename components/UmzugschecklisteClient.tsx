@@ -1,6 +1,8 @@
 "use client";
 
+import { AMAZON_HINWEIS } from "@/lib/amazon";
 import { useEffect, useState } from "react";
+import { AmazonLink } from "./AmazonProducts";
 
 const STORAGE_KEY = "umzug-checkliste-v1";
 
@@ -217,6 +219,12 @@ export function UmzugschecklisteClient() {
                   <div className={checked[item.id] ? "opacity-50" : ""}>
                     <p className="text-sm font-semibold text-ink">{item.label}</p>
                     <p className="mt-0.5 text-xs leading-relaxed text-muted">{item.text}</p>
+                    {item.id === "p2-material" && (
+                      <p className="no-print mt-1 text-xs leading-relaxed text-muted">
+                        <AmazonLink product="kartons" place="umzugscheckliste">Umzugskartons bei Amazon ansehen</AmazonLink>
+                        . {AMAZON_HINWEIS}
+                      </p>
+                    )}
                   </div>
                 </li>
               ))}
