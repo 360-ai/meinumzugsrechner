@@ -22,9 +22,9 @@ const BUTTON_OUTLINE =
 const BUTTON_PRIMARY =
   "touch-target inline-flex flex-shrink-0 items-center justify-center rounded-full bg-yellow px-7 py-3 font-bold text-ink transition-colors hover:bg-[#F2C200]";
 
-function Card({ title, children }: { title: string; children: ReactNode }) {
+function Card({ title, id, children }: { title: string; id?: string; children: ReactNode }) {
   return (
-    <section className="border-t-2 border-ink pt-6">
+    <section id={id} className="scroll-mt-28 border-t-2 border-ink pt-6">
       <h2 className="mb-4 text-2xl font-extrabold [text-wrap:wrap] tracking-[-0.02em] text-ink">{title}</h2>
       <div className="space-y-5 leading-relaxed text-muted">{children}</div>
     </section>
@@ -198,6 +198,8 @@ export function ErgebnisClient() {
         <Link href={isQuick ? "/rechner/" : "/rechner/?mode=detail"} className={BUTTON_OUTLINE}>Angaben ändern</Link>
       </div>
 
+      <MaterialJump cartonRange={isQuick ? describeVolume(result.meta.volumenM3Schaetzung).cartonRange : null} />
+
       {isQuick && (
         <div className="flex flex-col items-start gap-5 rounded-2xl bg-soft p-6 sm:flex-row sm:items-center sm:justify-between sm:px-10">
           <p className="leading-relaxed text-muted">
@@ -220,9 +222,27 @@ export function ErgebnisClient() {
   );
 }
 
+/** Kurzer Weg vom Ergebnis zum Material ganz unten. Der Kartonbedarf steht nur bei der Schnellschätzung fest. */
+function MaterialJump({ cartonRange }: { cartonRange: string | null }) {
+  const cartons = cartonRange?.replace(/ plus .*/, "");
+  return (
+    <div className="no-print flex flex-col items-start gap-4 border-y border-line py-5 sm:flex-row sm:items-center sm:justify-between">
+      <p className="leading-relaxed text-muted">
+        <strong className="block text-lg text-ink">
+          {cartons ? `Sie brauchen ${cartons}` : "Schon Kartons und Material besorgt?"}
+        </strong>
+        Dazu Packpapier, Klebeband und Decken zum Schutz der Möbel.
+      </p>
+      <a href="#material" data-umami-event="material_jump" className={BUTTON_PRIMARY}>
+        Kartons und Material ansehen ↓
+      </a>
+    </div>
+  );
+}
+
 function AffiliateProdukte() {
   return (
-    <Card title="Material für den Umzug">
+    <Card id="material" title="Material für den Umzug">
       <AmazonProducts products={["kartons", "packpapier", "klebeband", "decken", "matratze", "roller"]} place="ergebnis" />
     </Card>
   );
