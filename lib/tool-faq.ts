@@ -4,6 +4,21 @@ const EIGHTY = { ...HOME_SIZES[2], flaeche: 80 };
 
 export const KARTONRECHNER_FAQS: { question: string; answer: string }[] = [
   {
+    question: "Wie viele Umzugskartons brauche ich für eine 3-Zimmer-Wohnung?",
+    answer:
+      "Rechnen Sie mit etwa 50 bis 75 Umzugskartons. Ohne Keller und mit wenigen Büchern reicht oft der untere Wert, bei einem vollen Haushalt mit Kindern eher der obere.",
+  },
+  {
+    question: "Wie viele Umzugskartons brauche ich für eine 2-Zimmer-Wohnung?",
+    answer:
+      "Für 2 Zimmer sind etwa 35 bis 55 Umzugskartons üblich. Für ein WG-Zimmer oder ein kleines Studio genügen meist 10 bis 20.",
+  },
+  {
+    question: "Wie schwer darf ein Umzugskarton sein?",
+    answer:
+      "Mehr als 15 bis 20 kg sollte ein gepackter Karton nicht wiegen. Packen Sie Bücher deshalb in kleine Kartons und füllen Sie große nur mit leichten Dingen.",
+  },
+  {
     question: "Wie genau ist der Kartonrechner?",
     answer:
       "Der Rechner liefert einen praxistauglichen Richtwert aus Packzonen, Haushaltsprofil, schweren Inhalten, Kleidung und Stauraum. Er ersetzt keine Inventarliste, hilft aber beim Einkauf und plant eine Reserve automatisch mit ein.",
@@ -21,6 +36,11 @@ export const KARTONRECHNER_FAQS: { question: string; answer: string }[] = [
 ];
 
 export const LKW_RECHNER_FAQS: { question: string; answer: string }[] = [
+  {
+    question: "Wie groß muss der Umzugswagen sein?",
+    answer:
+      "Als Richtwert gelten rund 11 m³ für 1 Zimmer, 23 m³ für 2 Zimmer, 34 m³ für 3 Zimmer und 48 m³ für 4 Zimmer. Volle Keller, Garagen und große Schränke brauchen zusätzlichen Platz.",
+  },
   {
     question: "Reicht ein Transporter für meinen Umzug?",
     answer: "Für ein WG-Zimmer oder eine kleine 1-Zimmer-Wohnung meist ja. Ein 3,5-Tonner fasst je nach Aufbau etwa 10 bis 20 m³. Bei 2 Zimmern sind oft zwei Fahrten nötig, bei 3 Zimmern (rund 34 m³) lohnt sich ein größerer LKW oder eine Firma. Achten Sie auch auf die Nutzlast.",

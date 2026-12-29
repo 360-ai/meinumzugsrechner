@@ -278,7 +278,7 @@ export function KartonrechnerClient() {
         </div>
       </div>
 
-      <div>
+      <div id="material" className="scroll-mt-24">
         <h2 className="mb-2 text-lg font-bold text-ink">Passendes Material</h2>
         <p className="mb-4 text-sm leading-relaxed text-muted">
           Für {standardCartons} Alltags- und Schutzkartons samt Reserve brauchen Sie{" "}

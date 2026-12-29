@@ -130,6 +130,40 @@ export function estimateRoomVolume(zimmer: number): number {
   return Math.round(raw * 10) / 10;
 }
 
+export type HomeSizeRow = {
+  label: string;
+  area: string;
+  volumeM3: number;
+  cartonRange: string;
+  oneTrip: string | null;
+  classBTrips: number;
+};
+
+const HOME_SIZE_LABELS = [
+  { zimmer: 1, label: "1 Zimmer", area: "ca. 30 m²" },
+  { zimmer: 2, label: "2 Zimmer", area: "ca. 55 m²" },
+  { zimmer: 3, label: "3 Zimmer", area: "ca. 75 m²" },
+  { zimmer: 4, label: "4 Zimmer", area: "ca. 100 m²" },
+  { zimmer: 5, label: "Haus, 5 Zimmer", area: "ca. 130 m²" },
+];
+
+/** Richtwerte je Wohnungsgröße für die Tabellen im Karton- und LKW-Rechner. */
+export function homeSizeRows(): HomeSizeRow[] {
+  return HOME_SIZE_LABELS.map(({ zimmer, label, area }) => {
+    const volumeM3 = estimateRoomVolume(zimmer);
+    const trips = estimateTruckTrips(volumeM3);
+    const classB = trips.filter((entry) => entry.truck.fsk === "B");
+    return {
+      label,
+      area,
+      volumeM3,
+      cartonRange: describeVolume(volumeM3).cartonRange.replace(/^ca\. | Kartons.*$/g, ""),
+      oneTrip: trips.find((entry) => entry.fitsOneTrip)?.truck.name ?? null,
+      classBTrips: Math.min(...classB.map((entry) => entry.fahrten)),
+    };
+  });
+}
+
 export function estimateQuickMoveVolume(input: QuickVolumeInput): number {
   return estimateVolumeFromQuickInput(input.wohnflaecheM2, input.zimmer, input.haushaltGroesse);
 }

@@ -82,6 +82,7 @@ export default function ErsteEigeneWohnungPage() {
       sections={sections}
       faqs={ERSTE_WOHNUNG_FAQS}
       links={[
+        { href: "/kartonrechner/", label: "Umzugskartons berechnen" },
         { href: "/ratgeber/studentenumzug/", label: "Umzug für Studierende" },
         { href: "/ratgeber/ummelden/", label: "Ummelden" },
         { href: "/checklisten/uebergabeprotokoll/", label: "Übergabeprotokoll" },
